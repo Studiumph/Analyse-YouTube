@@ -1,0 +1,308 @@
+
+import sqlite3
+import uuid
+from datetime import datetime, timezone
+
+
+def datenbank_verbindung_herstellen():
+    verbindung = sqlite3.connect("youtube_analyse.db")
+    verbindung.execute("PRAGMA foreign_keys = ON")
+    return verbindung
+
+# Tabelle zu den Metadaten eines Videos
+def videos_tabelle_erstellen():
+    verbindung = datenbank_verbindung_herstellen()
+    cursor = verbindung.cursor()
+
+    cursor.execute("""
+        CREATE TABLE IF NOT EXISTS videos (
+            video_id INTEGER PRIMARY KEY AUTOINCREMENT,
+            url TEXT NOT NULL UNIQUE,
+            titel TEXT,
+            kanal TEXT,
+            instrument TEXT,
+            status TEXT NOT NULL DEFAULT 'neu'
+        )
+    """)
+
+    verbindung.commit()
+    verbindung.close()
+
+# Tabelle zu Beobachtunegn
+def beobachtungen_tabelle_erstellen():
+    verbindung = datenbank_verbindung_herstellen()
+    cursor = verbindung.cursor()
+
+    cursor.execute("""
+        CREATE TABLE IF NOT EXISTS beobachtungen (
+            beobachtung_id INTEGER PRIMARY KEY AUTOINCREMENT,
+            video_id INTEGER NOT NULL,
+            kompetenz TEXT NOT NULL,
+            ergebnis TEXT,
+            beleg TEXT,
+            startzeit TEXT,
+            endzeit TEXT,
+            bezug TEXT NOT NULL DEFAULT 'abschnitt',
+            sicherheit REAL,
+            pruefstatus TEXT NOT NULL DEFAULT 'automatisch',
+            pruefgrund TEXT,
+            FOREIGN KEY (video_id) REFERENCES videos(video_id)
+        )
+    """)
+
+    verbindung.commit()
+    verbindung.close()
+
+def youtube_id_spalte_ergaenzen():
+    verbindung = datenbank_verbindung_herstellen()
+    cursor = verbindung.cursor()
+
+    # Prüfen, welche Spalten bereits existieren
+    cursor.execute("PRAGMA table_info(videos)")
+    vorhandene_spalten = [spalte[1] for spalte in cursor.fetchall()]
+
+    if "youtube_id" not in vorhandene_spalten:
+        cursor.execute("""
+            ALTER TABLE videos
+            ADD COLUMN youtube_id TEXT
+        """)
+
+    verbindung.commit()
+    verbindung.close()
+
+    print("Die Datenbankstruktur wurde überprüft.")
+
+
+from urllib.parse import urlparse, parse_qs
+import re
+
+
+def youtube_id_aus_link_lesen(url):
+    url = url.strip()
+
+    # Falls kein Schema angegeben wurde, ergänzen wir https://
+    if not url.startswith(("http://", "https://")):
+        url = "https://" + url
+
+    parsed_url = urlparse(url)
+    host = parsed_url.netloc.lower().split(":")[0]
+
+    video_id = None
+
+    if host in ("youtube.com", "www.youtube.com", "m.youtube.com"):
+        if parsed_url.path == "/watch":
+            parameter = parse_qs(parsed_url.query)
+            video_id = parameter.get("v", [None])[0]
+
+        elif parsed_url.path.startswith("/shorts/"):
+            video_id = parsed_url.path.split("/")[2]
+
+        elif parsed_url.path.startswith("/live/"):
+            video_id = parsed_url.path.split("/")[2]
+
+    elif host in ("youtu.be", "www.youtu.be"):
+        video_id = parsed_url.path.strip("/").split("/")[0]
+
+    # YouTube-Video-IDs bestehen normalerweise aus 11 Zeichen.
+    if video_id and re.fullmatch(r"[A-Za-z0-9_-]{11}", video_id):
+        return video_id
+
+    return None
+
+
+def youtube_id_eindeutig_machen():
+    verbindung = datenbank_verbindung_herstellen()
+    cursor = verbindung.cursor()
+
+    # Prüfen, ob bereits doppelte YouTube-IDs gespeichert sind
+    cursor.execute("""
+        SELECT youtube_id, COUNT(*)
+        FROM videos
+        WHERE youtube_id IS NOT NULL
+        GROUP BY youtube_id
+        HAVING COUNT(*) > 1
+    """)
+
+    doppelte_ids = cursor.fetchall()
+
+    if doppelte_ids:
+        print("Achtung: Es gibt bereits doppelte YouTube-IDs:")
+        for youtube_id, anzahl in doppelte_ids:
+            print(youtube_id, "-", anzahl, "Einträge")
+        verbindung.close()
+        return
+
+    # Jede nicht-leere YouTube-ID darf nur einmal vorkommen
+    cursor.execute("""
+        CREATE UNIQUE INDEX IF NOT EXISTS idx_videos_youtube_id
+        ON videos (youtube_id)
+        WHERE youtube_id IS NOT NULL
+    """)
+
+    verbindung.commit()
+    verbindung.close()
+
+    print("Duplikatschutz für YouTube-IDs ist eingerichtet.")
+
+
+
+
+
+def video_hinzufuegen(url, titel=None):
+    youtube_id = youtube_id_aus_link_lesen(url)
+
+    if youtube_id is None:
+        print("Kein gültiger einzelner YouTube-Videolink.")
+        return
+
+    verbindung = datenbank_verbindung_herstellen()
+    cursor = verbindung.cursor()
+
+    try:
+        cursor.execute(
+            "SELECT video_id FROM videos WHERE youtube_id = ?",
+            (youtube_id,)
+        )
+
+        vorhandenes_video = cursor.fetchone()
+
+        if vorhandenes_video:
+            print(
+                "Dieses Video ist bereits gespeichert. "
+                "Datenbank-ID:",
+                vorhandenes_video[0]
+            )
+            return
+
+        hinzugefuegt_am = aktuellen_utc_zeitstempel_lesen()
+        neue_uuid = str(uuid.uuid4())
+
+        cursor.execute("""
+            INSERT INTO videos (
+                url,
+                youtube_id,
+                titel,
+                hinzugefuegt_am,
+                uuid
+            )
+            VALUES (?, ?, ?, ?, ?)
+        """, (
+            url,
+            youtube_id,
+            titel,
+            hinzugefuegt_am,
+            neue_uuid,
+        ))
+
+        verbindung.commit()
+
+        print(
+            "Video wurde gespeichert. Datenbank-ID:",
+            cursor.lastrowid
+        )
+
+    except sqlite3.IntegrityError:
+        print(
+            "Das Video konnte nicht gespeichert werden, "
+            "möglicherweise ist der Link bereits vorhanden."
+        )
+
+    finally:
+        verbindung.close()
+
+
+
+def zeitstempel_spalten_ergaenzen():
+    verbindung = datenbank_verbindung_herstellen()
+    cursor = verbindung.cursor()
+
+    try:
+        cursor.execute("PRAGMA table_info(videos)")
+        vorhandene_spalten = {
+            spalte[1] for spalte in cursor.fetchall()
+        }
+
+        if "hinzugefuegt_am" not in vorhandene_spalten:
+            cursor.execute("""
+                ALTER TABLE videos
+                ADD COLUMN hinzugefuegt_am TEXT
+            """)
+
+        if "zuletzt_analysiert_am" not in vorhandene_spalten:
+            cursor.execute("""
+                ALTER TABLE videos
+                ADD COLUMN zuletzt_analysiert_am TEXT
+            """)
+
+        verbindung.commit()
+
+    finally:
+        verbindung.close()
+
+
+def aktuellen_utc_zeitstempel_lesen():
+    return datetime.now(timezone.utc).isoformat(timespec="seconds")
+
+
+def analysezeitpunkt_speichern(video_id):
+    verbindung = datenbank_verbindung_herstellen()
+
+    try:
+        verbindung.execute("""
+            UPDATE videos
+            SET zuletzt_analysiert_am = ?
+            WHERE video_id = ?
+        """, (
+            aktuellen_utc_zeitstempel_lesen(),
+            video_id,
+        ))
+
+        verbindung.commit()
+
+    finally:
+        verbindung.close()
+
+
+
+def uuid_spalte_ergaenzen():
+    verbindung = datenbank_verbindung_herstellen()
+    cursor = verbindung.cursor()
+
+    try:
+        cursor.execute("PRAGMA table_info(videos)")
+        vorhandene_spalten = {
+            spalte[1] for spalte in cursor.fetchall()
+        }
+
+        if "uuid" not in vorhandene_spalten:
+            cursor.execute("""
+                ALTER TABLE videos
+                ADD COLUMN uuid TEXT
+            """)
+
+        cursor.execute("""
+            CREATE UNIQUE INDEX IF NOT EXISTS
+            idx_videos_uuid
+            ON videos(uuid)
+            WHERE uuid IS NOT NULL
+        """)
+
+        cursor.execute("""
+            SELECT video_id
+            FROM videos
+            WHERE uuid IS NULL
+        """)
+
+        videos_ohne_uuid = cursor.fetchall()
+
+        for (video_id,) in videos_ohne_uuid:
+            cursor.execute("""
+                UPDATE videos
+                SET uuid = ?
+                WHERE video_id = ?
+            """, (str(uuid.uuid4()), video_id))
+
+        verbindung.commit()
+
+    finally:
+        verbindung.close()
