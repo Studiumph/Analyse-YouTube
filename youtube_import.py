@@ -1,4 +1,8 @@
 import yt_dlp
+import csv
+import os
+from datetime import datetime, timezone
+
 from database import video_hinzufuegen
 
 
@@ -289,6 +293,76 @@ def ausgewaehlte_videos_metadaten_pruefen(videos):
     return gepruefte_videos
 
 
+def warteschlange_aktualisieren(
+    videos,
+    dateipfad="youtube_warteschlange.csv",
+):
+    spalten = [
+        "youtube_id",
+        "url",
+        "titel",
+        "fehlerstatus",
+        "fehlergrund",
+        "letzter_pruefversuch",
+        "erneut_pruefen",
+    ]
+
+    vorhandene_eintraege = {}
+
+    if os.path.exists(dateipfad):
+        with open(dateipfad, "r", newline="", encoding="utf-8-sig") as datei:
+            leser = csv.DictReader(datei)
+
+            for eintrag in leser:
+                youtube_id = eintrag.get("youtube_id")
+                if youtube_id:
+                    vorhandene_eintraege[youtube_id] = eintrag
+
+    zeitpunkt = datetime.now(timezone.utc).isoformat()
+
+    for video in videos:
+        youtube_id = video.get("youtube_id")
+        if not youtube_id:
+            continue
+
+        if video.get("verfuegbar") is True:
+            # Erfolgreich geprüft: aus der Warteschlange entfernen.
+            vorhandene_eintraege.pop(youtube_id, None)
+            continue
+
+        status = video.get("status") or "unbekannter_fehler"
+
+        # Ein noch nicht geprüfter Eintrag ist kein bestätigter Fehler.
+        grund = video.get("grund") or (
+            "Verfügbarkeit konnte noch nicht geprüft werden."
+        )
+
+        vorhandene_eintraege[youtube_id] = {
+            "youtube_id": youtube_id,
+            "url": video.get("url", ""),
+            "titel": video.get("titel") or "",
+            "fehlerstatus": status,
+            "fehlergrund": grund,
+            "letzter_pruefversuch": zeitpunkt,
+            "erneut_pruefen": "ja",
+        }
+
+    with open(dateipfad, "w", newline="", encoding="utf-8") as datei:
+        schreiber = csv.DictWriter(datei, fieldnames=spalten)
+        schreiber.writeheader()
+
+        for eintrag in vorhandene_eintraege.values():
+            schreiber.writerow({
+                spalte: eintrag.get(spalte, "")
+                for spalte in spalten
+            })
+
+    print(
+        f"Warteschlange aktualisiert: "
+        f"{len(vorhandene_eintraege)} Eintrag/Einträge."
+    )
+
+
 
 def ausgewaehlte_videos_speichern(videos):
     if not videos:
@@ -303,17 +377,20 @@ def ausgewaehlte_videos_speichern(videos):
     print("Es findet noch keine Analyse statt.")
 
     nicht_abrufbar = [
-            video for video in videos
-            if video.get("verfuegbar") is False
-        ]
-    
+        video for video in videos
+        if video.get("verfuegbar") is False
+    ]
+    nicht_geprueft = [
+        video for video in videos
+        if video.get("status") == "nicht_geprueft"
+    ]
+
     if nicht_abrufbar:
-            print(
-                f"Achtung: {len(nicht_abrufbar)} Video(s) "
-                "waren bei der Prüfung nicht abrufbar."
-            )
-            print("Diese Videos werden nicht automatisch ausgeschlossen.")
-    
+        print(f"Nicht abrufbar: {len(nicht_abrufbar)}")
+
+    if nicht_geprueft:
+        print(f"Noch nicht geprüft: {len(nicht_geprueft)}")
+
     bestaetigung = input(
         "\nMöchtest du diese Videos wirklich speichern? (ja/nein): "
     ).strip().lower()
@@ -322,14 +399,15 @@ def ausgewaehlte_videos_speichern(videos):
         print("Speichern abgebrochen. Die Datenbank wurde nicht verändert.")
         return
 
+    # Warteschlange vor dem Speichern aktualisieren.
+    warteschlange_aktualisieren(videos)
+
     for video in videos:
-            titel = video.get("titel")
-    
-            if video.get("verfuegbar") and video.get("titel"):
-                titel = video["titel"]
-    
-            video_hinzufuegen(video["url"], titel)
-    
+        video_hinzufuegen(
+            video["url"],
+            video.get("titel"),
+        )
+
     print("\nSpeichervorgang abgeschlossen.")
 
 def playlist_import_starten(url):

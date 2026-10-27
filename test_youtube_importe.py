@@ -1,4 +1,7 @@
-
+import csv
+import os
+import tempfile
+import youtube_import
 import youtube_import
 from youtube_import import youtube_fehlerstatus_bestimmen
 
@@ -92,3 +95,67 @@ try:
 finally:
     youtube_import.video_metadaten_pruefen = alte_prueffunktion
 
+
+# Test der Warteschlange mit einer temporären CSV-Datei.
+
+with tempfile.TemporaryDirectory() as testordner:
+    csv_pfad = os.path.join(
+        testordner,
+        "youtube_warteschlange.csv",
+    )
+
+    testvideos = [
+        {
+            "youtube_id": "test_video_1",
+            "url": "https://www.youtube.com/watch?v=test_video_1",
+            "titel": "Video mit Bot-Prüfung",
+            "verfuegbar": False,
+            "status": "bot_pruefung",
+            "grund": "Bot-Prüfung erforderlich",
+        },
+        {
+            "youtube_id": "test_video_2",
+            "url": "https://www.youtube.com/watch?v=test_video_2",
+            "titel": "Noch nicht geprüft",
+            "verfuegbar": None,
+            "status": "nicht_geprueft",
+            "grund": "Prüfung nach Schutzmeldung gestoppt",
+        },
+    ]
+
+    youtube_import.warteschlange_aktualisieren(
+        testvideos,
+        csv_pfad,
+    )
+
+    # Wiederholung darf keine Duplikate erzeugen.
+    youtube_import.warteschlange_aktualisieren(
+        testvideos,
+        csv_pfad,
+    )
+
+    with open(csv_pfad, newline="", encoding="utf-8") as datei:
+        eintraege = list(csv.DictReader(datei))
+
+    assert len(eintraege) == 2
+    assert eintraege[0]["fehlerstatus"] == "bot_pruefung"
+    assert eintraege[1]["fehlerstatus"] == "nicht_geprueft"
+
+    # Erfolgreich geprüftes Video aus der Warteschlange entfernen.
+    youtube_import.warteschlange_aktualisieren(
+        [{
+            **testvideos[0],
+            "verfuegbar": True,
+            "status": "abrufbar",
+        }],
+        csv_pfad,
+    )
+
+    with open(csv_pfad, newline="", encoding="utf-8") as datei:
+        eintraege = list(csv.DictReader(datei))
+
+    assert len(eintraege) == 1
+    assert eintraege[0]["youtube_id"] == "test_video_2"
+
+print("\nWarteschlangentest erfolgreich.")
+print("Keine Netzwerkzugriffe und keine Datenbankänderungen.")
