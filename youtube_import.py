@@ -54,15 +54,35 @@ def videos_zur_pruefung_anzeigen(videos):
         print(f"   YouTube-ID: {video['youtube_id']}")
         print(f"   Link: {video['url']}")
 
+def nummern_aus_eingabe_lesen(eingabe, erlaubte_nummern):
+    nummern = set()
 
+    for teil in eingabe.split(","):
+        teil = teil.strip()
+
+        if not teil:
+            raise ValueError("Leerer Abschnitt in der Eingabe.")
+
+        if "-" in teil:
+            start, ende = map(int, teil.split("-", 1))
+
+            if start > ende:
+                raise ValueError("Der Nummernbereich ist ungültig.")
+
+            nummern.update(range(start, ende + 1))
+        else:
+            nummern.add(int(teil))
+
+    if not nummern.issubset(erlaubte_nummern):
+        raise ValueError("Mindestens eine Nummer existiert nicht.")
+
+    return nummern
 
 def videos_zur_auswahl_anbieten(videos):
     print("\n" + "=" * 60)
     print("VIDEO-IMPORT: AUSWAHL")
     print("=" * 60)
-
     print(f"\nInsgesamt gefunden: {len(videos)} Videos")
-
 
     videos_zur_pruefung_anzeigen(videos)
 
@@ -85,136 +105,42 @@ def videos_zur_auswahl_anbieten(videos):
         return []
 
     alle_nummern = set(range(1, len(videos) + 1))
-    ausgewaehlte_nummern = set()
 
-    if eingabe == "alle":
-        ausgewaehlte_nummern = alle_nummern.copy()
+    try:
+        if eingabe == "alle":
+            ausgewaehlte_nummern = alle_nummern.copy()
 
-    elif eingabe.startswith("ohne "):
-        auszuschliessen = eingabe[5:].strip()
-
-        try:
-            teile = auszuschliessen.split(",")
-            auszuschliessende_nummern = set()
-
-            for teil in teile:
-                teil = teil.strip()
-
-                if "-" in teil:
-                    start, ende = map(int, teil.split("-", 1))
-
-                    if start > ende:
-                        raise ValueError
-
-                    auszuschliessende_nummern.update(
-                        range(start, ende + 1)
-                    )
-                else:
-                    auszuschliessende_nummern.add(int(teil))
-
-            if not auszuschliessende_nummern.issubset(alle_nummern):
-                raise ValueError
-
+        elif eingabe.startswith("ohne "):
+            auszuschliessende_nummern = nummern_aus_eingabe_lesen(
+                eingabe[5:].strip(),
+                alle_nummern,
+            )
             ausgewaehlte_nummern = (
                 alle_nummern - auszuschliessende_nummern
             )
 
-        except ValueError:
-            print("Ungültige Eingabe. Bitte Nummern oder Bereiche verwenden.")
-            return []
+        else:
+            ausgewaehlte_nummern = nummern_aus_eingabe_lesen(
+                eingabe,
+                alle_nummern,
+            )
 
-    else:
-        try:
-            teile = eingabe.split(",")
-
-            for teil in teile:
-                teil = teil.strip()
-
-                if "-" in teil:
-                    start, ende = map(int, teil.split("-", 1))
-
-                    if start > ende:
-                        raise ValueError
-
-                    ausgewaehlte_nummern.update(
-                        range(start, ende + 1)
-                    )
-                else:
-                    ausgewaehlte_nummern.add(int(teil))
-
-            if not ausgewaehlte_nummern.issubset(alle_nummern):
-                raise ValueError
-
-        except ValueError:
-            print("Ungültige Eingabe oder nicht vorhandene Videonummer.")
-            print("Bitte halte dich an die Beispiele oben.")
-            return []
+    except ValueError as fehler:
+        print(f"Ungültige Auswahl: {fehler}")
+        print("Bitte halte dich an die Beispiele oben.")
+        return []
 
     ausgewaehlte_videos = [
         videos[nummer - 1]
         for nummer in sorted(ausgewaehlte_nummern)
     ]
 
-    print(f"\nAusgewählt: {len(ausgewaehlte_videos)} von {len(videos)} Videos.")
-
-    if ausgewaehlte_videos:
-        print("\nDiese Videos wurden ausgewählt:")
-        for nummer in sorted(ausgewaehlte_nummern):
-            print(f"  {nummer}. {videos[nummer - 1]['titel']}")
+    print(
+        f"\nAusgewählt: {len(ausgewaehlte_videos)} "
+        f"von {len(videos)} Videos."
+    )
 
     return ausgewaehlte_videos
-
-
-
-def ausgewaehlte_videos_speichern(videos):
-    if not videos:
-        print("Keine Videos zum Speichern ausgewählt.")
-        return
-
-    print("\n" + "=" * 50)
-    print("BESTÄTIGUNG VOR DEM SPEICHERN")
-    print("=" * 50)
-    print(f"Du hast {len(videos)} Videos ausgewählt.")
-    print("Es werden nur die ausgewählten Videos gespeichert.")
-    print("Es findet noch keine Analyse statt.")
-
-    bestaetigung = input(
-        "\nMöchtest du diese Videos wirklich speichern? (ja/nein): "
-    ).strip().lower()
-
-    if bestaetigung != "ja":
-        print("Speichern abgebrochen. Die Datenbank wurde nicht verändert.")
-        return
-
-    for video in videos:
-        video_hinzufuegen(
-            video["url"],
-            video.get("titel")
-        )
-
-    print("\nSpeichervorgang abgeschlossen.")
-
-
-def playlist_import_starten(url):
-    try:
-        videos = playlist_auslesen(url)
-    except Exception as fehler:
-        print("Die Playlist konnte nicht ausgelesen werden.")
-        print("Grund:", fehler)
-        return
-
-    if not videos:
-        print("Es wurden keine Videos gefunden.")
-        return
-
-    ausgewaehlte_videos = videos_zur_auswahl_anbieten(videos)
-
-    if not ausgewaehlte_videos:
-        print("Der Import wurde ohne Auswahl beendet.")
-        return
-
-    ausgewaehlte_videos_speichern(ausgewaehlte_videos)
-
 
 def video_metadaten_pruefen(video):
     optionen = {
@@ -247,3 +173,113 @@ def video_metadaten_pruefen(video):
             "verfuegbar": False,
             "grund": str(fehler),
         }
+
+
+def ausgewaehlte_videos_metadaten_pruefen(videos):
+    print("\n" + "=" * 60)
+    print("METADATEN- UND VERFÜGBARKEITSPRÜFUNG")
+    print("=" * 60)
+    print("Die Videos werden einzeln geprüft. Es wird nichts heruntergeladen.")
+
+    gepruefte_videos = []
+
+    for nummer, video in enumerate(videos, start=1):
+        print(
+            f"\nPrüfe Video {nummer} von {len(videos)}: "
+            f"{video.get('titel') or video['youtube_id']}"
+        )
+
+        metadaten = video_metadaten_pruefen(video)
+        geprueftes_video = {**video, **metadaten}
+        gepruefte_videos.append(geprueftes_video)
+
+        if metadaten.get("verfuegbar"):
+            print("Status: abrufbar")
+            print(f"Titel: {metadaten.get('titel') or 'Unbekannt'}")
+            print(f"Kanal: {metadaten.get('kanal') or 'Unbekannt'}")
+        else:
+            print("Status: derzeit nicht abrufbar")
+            print(f"Grund: {metadaten.get('grund') or 'Unbekannt'}")
+            print("Das Video bleibt in der Auswahl erhalten.")
+
+    anzahl_abrufbar = sum(
+        video.get("verfuegbar") is True
+        for video in gepruefte_videos
+    )
+    anzahl_nicht_abrufbar = len(gepruefte_videos) - anzahl_abrufbar
+
+    print("\nZusammenfassung:")
+    print(f"Abrufbar: {anzahl_abrufbar}")
+    print(f"Nicht abrufbar: {anzahl_nicht_abrufbar}")
+
+    return gepruefte_videos
+
+
+def ausgewaehlte_videos_speichern(videos):
+    if not videos:
+        print("Keine Videos zum Speichern ausgewählt.")
+        return
+
+    print("\n" + "=" * 50)
+    print("BESTÄTIGUNG VOR DEM SPEICHERN")
+    print("=" * 50)
+    print(f"Du hast {len(videos)} Videos ausgewählt.")
+    print("Es werden nur die ausgewählten Videos gespeichert.")
+    print("Es findet noch keine Analyse statt.")
+
+    nicht_abrufbar = [
+            video for video in videos
+            if video.get("verfuegbar") is False
+        ]
+    
+    if nicht_abrufbar:
+            print(
+                f"Achtung: {len(nicht_abrufbar)} Video(s) "
+                "waren bei der Prüfung nicht abrufbar."
+            )
+            print("Diese Videos werden nicht automatisch ausgeschlossen.")
+    
+    bestaetigung = input(
+        "\nMöchtest du diese Videos wirklich speichern? (ja/nein): "
+    ).strip().lower()
+
+    if bestaetigung != "ja":
+        print("Speichern abgebrochen. Die Datenbank wurde nicht verändert.")
+        return
+
+    for video in videos:
+            titel = video.get("titel")
+    
+            if video.get("verfuegbar") and video.get("titel"):
+                titel = video["titel"]
+    
+            video_hinzufuegen(video["url"], titel)
+    
+    print("\nSpeichervorgang abgeschlossen.")
+
+def playlist_import_starten(url):
+    try:
+        videos = playlist_auslesen(url)
+    except Exception as fehler:
+        print("Die Playlist konnte nicht ausgelesen werden.")
+        print("Grund:", fehler)
+        return
+
+    if not videos:
+        print("Es wurden keine Videos gefunden.")
+        return
+
+    ausgewaehlte_videos = videos_zur_auswahl_anbieten(videos)
+
+    if not ausgewaehlte_videos:
+        print("Der Import wurde ohne Auswahl beendet.")
+        return
+
+    gepruefte_videos = ausgewaehlte_videos_metadaten_pruefen(
+        ausgewaehlte_videos
+    )
+
+    ausgewaehlte_videos_speichern(gepruefte_videos)
+
+
+
