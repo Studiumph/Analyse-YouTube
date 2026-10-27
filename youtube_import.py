@@ -142,6 +142,44 @@ def videos_zur_auswahl_anbieten(videos):
 
     return ausgewaehlte_videos
 
+
+def youtube_fehlerstatus_bestimmen(fehlertext):
+    text = fehlertext.lower()
+
+    if (
+        "sign in to confirm" in text
+        or "confirm you're not a bot" in text
+        or "confirm you’re not a bot" in text
+    ):
+        return "bot_pruefung"
+
+    if (
+        "429" in text
+        or "too many requests" in text
+        or "rate-limit" in text
+        or "rate limit" in text
+    ):
+        return "rate_limit"
+
+    if (
+        "private video" in text
+        or "video is private" in text
+        or "members-only" in text
+        or "join this channel" in text
+    ):
+        return "zugriff_beschraenkt"
+
+    if (
+        "video unavailable" in text
+        or "this video is unavailable" in text
+        or "has been removed" in text
+        or "account associated with this video has been terminated" in text
+    ):
+        return "nicht_verfuegbar"
+
+    return "unbekannter_fehler"
+
+
 def video_metadaten_pruefen(video):
     optionen = {
         "skip_download": True,
@@ -169,50 +207,87 @@ def video_metadaten_pruefen(video):
         }
 
     except Exception as fehler:
+        fehlertext = str(fehler)
+
         return {
             "verfuegbar": False,
-            "grund": str(fehler),
+            "status": youtube_fehlerstatus_bestimmen(fehlertext),
+            "grund": fehlertext,
         }
+
+
 
 
 def ausgewaehlte_videos_metadaten_pruefen(videos):
     print("\n" + "=" * 60)
     print("METADATEN- UND VERFÜGBARKEITSPRÜFUNG")
     print("=" * 60)
-    print("Die Videos werden einzeln geprüft. Es wird nichts heruntergeladen.")
+    print("Es wird nichts heruntergeladen.")
 
     gepruefte_videos = []
+    abrufe_stoppen = False
 
     for nummer, video in enumerate(videos, start=1):
-        print(
-            f"\nPrüfe Video {nummer} von {len(videos)}: "
-            f"{video.get('titel') or video['youtube_id']}"
-        )
+        titel = video.get("titel") or video["youtube_id"]
+
+        if abrufe_stoppen:
+            geprueftes_video = {
+                **video,
+                "verfuegbar": None,
+                "status": "nicht_geprueft",
+                "grund": (
+                    "Nicht geprüft, da weitere Einzelabrufe "
+                    "wegen einer YouTube-Schutzmeldung gestoppt wurden."
+                ),
+            }
+            gepruefte_videos.append(geprueftes_video)
+            print(f"\nVideo {nummer}: {titel}")
+            print("Status: nicht geprüft – keine weitere Anfrage")
+            continue
+
+        print(f"\nPrüfe Video {nummer} von {len(videos)}: {titel}")
 
         metadaten = video_metadaten_pruefen(video)
         geprueftes_video = {**video, **metadaten}
         gepruefte_videos.append(geprueftes_video)
 
-        if metadaten.get("verfuegbar"):
+        status = metadaten.get("status")
+
+        if metadaten.get("verfuegbar") is True:
             print("Status: abrufbar")
             print(f"Titel: {metadaten.get('titel') or 'Unbekannt'}")
             print(f"Kanal: {metadaten.get('kanal') or 'Unbekannt'}")
         else:
-            print("Status: derzeit nicht abrufbar")
+            print(f"Status: {status or 'unbekannter_fehler'}")
             print(f"Grund: {metadaten.get('grund') or 'Unbekannt'}")
-            print("Das Video bleibt in der Auswahl erhalten.")
+
+        if status in ("bot_pruefung", "rate_limit"):
+            abrufe_stoppen = True
+            print(
+                "Schutzmeldung erkannt. "
+                "Weitere Einzelabrufe werden gestoppt."
+            )
 
     anzahl_abrufbar = sum(
         video.get("verfuegbar") is True
         for video in gepruefte_videos
     )
-    anzahl_nicht_abrufbar = len(gepruefte_videos) - anzahl_abrufbar
+    anzahl_nicht_geprueft = sum(
+        video.get("status") == "nicht_geprueft"
+        for video in gepruefte_videos
+    )
+    anzahl_nicht_abrufbar = sum(
+        video.get("verfuegbar") is False
+        for video in gepruefte_videos
+    )
 
     print("\nZusammenfassung:")
     print(f"Abrufbar: {anzahl_abrufbar}")
     print(f"Nicht abrufbar: {anzahl_nicht_abrufbar}")
+    print(f"Nicht geprüft: {anzahl_nicht_geprueft}")
 
     return gepruefte_videos
+
 
 
 def ausgewaehlte_videos_speichern(videos):

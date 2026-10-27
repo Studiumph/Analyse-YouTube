@@ -1,36 +1,94 @@
 
-from youtube_import import (
-    playlist_auslesen,
-    video_metadaten_pruefen,
-)
+import youtube_import
+from youtube_import import youtube_fehlerstatus_bestimmen
 
-test_url = (
-    "https://www.youtube.com/watch"
-    "?v=Tm4ZJWTQXng"
-    "&list=PLE248-wQeZu8QaJYOzjxG5VLGN6zlIRGM"
-)
+testfaelle = [
+    (
+        "Sign in to confirm you're not a bot",
+        "bot_pruefung",
+    ),
+    (
+        "HTTP Error 429: Too Many Requests",
+        "rate_limit",
+    ),
+    (
+        "This is a private video",
+        "zugriff_beschraenkt",
+    ),
+    (
+        "This video is unavailable",
+        "nicht_verfuegbar",
+    ),
+    (
+        "Ein nicht näher beschriebener Fehler",
+        "unbekannter_fehler",
+    ),
+]
 
-print("Lese Playlist aus ...")
-videos = playlist_auslesen(test_url)
+for fehlertext, erwartet in testfaelle:
+    ergebnis = youtube_fehlerstatus_bestimmen(fehlertext)
 
-print(f"Playlist-Videos gefunden: {len(videos)}")
+    print(f"{fehlertext}")
+    print(f"  Erwartet: {erwartet}")
+    print(f"  Ergebnis: {ergebnis}")
 
-if not videos:
-    raise RuntimeError("Die Playlist enthält keine auslesbaren Videos.")
+    assert ergebnis == erwartet, (
+        f"Fehler bei {fehlertext!r}: "
+        f"{ergebnis!r} statt {erwartet!r}"
+    )
 
-test_video = videos[0]
+print("\nAlle Tests erfolgreich. Es wurden keine Netzwerkzugriffe ausgeführt.")
 
-print("\nPrüfe das erste Video:")
-print("Playlist-Titel:", test_video["titel"])
-print("YouTube-ID:", test_video["youtube_id"])
 
-ergebnis = video_metadaten_pruefen(test_video)
+# Test: Nach einer Bot-Prüfung dürfen keine weiteren
+# Einzelabrufe stattfinden.
 
-print("\nErgebnis der Metadatenprüfung:")
-for schluessel, wert in ergebnis.items():
-    print(f"{schluessel}: {wert}")
+testvideos = [
+    {"youtube_id": "video_a", "titel": "Testvideo A"},
+    {"youtube_id": "video_b", "titel": "Testvideo B"},
+    {"youtube_id": "video_c", "titel": "Testvideo C"},
+]
 
-assert "verfuegbar" in ergebnis
-assert ergebnis.get("grund") is None or not ergebnis["verfuegbar"]
+aufgerufene_ids = []
 
-print("\nTest abgeschlossen. Es wurde nichts gespeichert.")
+def metadaten_simulieren(video):
+    aufgerufene_ids.append(video["youtube_id"])
+
+    if video["youtube_id"] == "video_a":
+        return {
+            "verfuegbar": True,
+            "status": "abrufbar",
+            "titel": "Testvideo A",
+            "kanal": "Testkanal",
+            "grund": None,
+        }
+
+    return {
+        "verfuegbar": False,
+        "status": "bot_pruefung",
+        "grund": "Sign in to confirm you're not a bot",
+    }
+
+alte_prueffunktion = youtube_import.video_metadaten_pruefen
+
+try:
+    youtube_import.video_metadaten_pruefen = metadaten_simulieren
+
+    ergebnis = youtube_import.ausgewaehlte_videos_metadaten_pruefen(
+        testvideos
+    )
+
+    assert len(ergebnis) == 3
+    assert aufgerufene_ids == ["video_a", "video_b"]
+    assert ergebnis[0]["verfuegbar"] is True
+    assert ergebnis[1]["status"] == "bot_pruefung"
+    assert ergebnis[2]["status"] == "nicht_geprueft"
+    assert ergebnis[2]["verfuegbar"] is None
+
+    print("\nAbbruchtest erfolgreich.")
+    print("Alle drei Videos blieben in der Ergebnisliste.")
+    print("Nach der Bot-Prüfung erfolgte kein weiterer Einzelabruf.")
+
+finally:
+    youtube_import.video_metadaten_pruefen = alte_prueffunktion
+
