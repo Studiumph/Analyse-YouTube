@@ -363,6 +363,79 @@ def warteschlange_aktualisieren(
     )
 
 
+def warteschlange_erneut_pruefen(
+    dateipfad="youtube_warteschlange.csv",
+):
+    if not os.path.exists(dateipfad):
+        print("Es gibt noch keine Warteschlange.")
+        return []
+
+    with open(
+        dateipfad, "r", newline="", encoding="utf-8-sig"
+    ) as datei:
+        leser = csv.DictReader(datei)
+        videos = list(leser)
+
+    if not videos:
+        print("Die Warteschlange ist leer.")
+        return []
+
+    print("\n" + "=" * 60)
+    print("WIEDERHOLUNGSPRÜFUNG")
+    print("=" * 60)
+    print(f"In der Warteschlange: {len(videos)} Video(s)")
+
+    for nummer, video in enumerate(videos, start=1):
+        print(f"\n{nummer}. {video.get('titel') or video['youtube_id']}")
+        print(f"   Status: {video.get('fehlerstatus') or 'unbekannt'}")
+        print(f"   Grund: {video.get('fehlergrund') or 'Kein Grund angegeben'}")
+
+    bestaetigung = input(
+        "\nMöchtest du diese Videos erneut prüfen? (ja/nein): "
+    ).strip().lower()
+
+    if bestaetigung != "ja":
+        print("Prüfung abgebrochen. Die Warteschlange bleibt unverändert.")
+        return []
+
+    gepruefte_videos = []
+
+    for nummer, video in enumerate(videos, start=1):
+        titel = video.get("titel") or video["youtube_id"]
+
+        print(f"\nPrüfe Video {nummer} von {len(videos)}: {titel}")
+
+        metadaten = video_metadaten_pruefen(video)
+        ergebnis = {**video, **metadaten}
+        gepruefte_videos.append(ergebnis)
+
+        status = ergebnis.get("status")
+
+        if ergebnis.get("verfuegbar") is True:
+            print("Status: abrufbar")
+            print(f"Titel: {ergebnis.get('titel') or 'Unbekannt'}")
+
+        else:
+            print(f"Status: {status or 'unbekannter_fehler'}")
+            print(f"Grund: {ergebnis.get('grund') or 'Unbekannt'}")
+
+        if status in ("bot_pruefung", "rate_limit"):
+            print(
+                "Schutzmeldung erkannt. "
+                "Weitere Einzelabrufe werden gestoppt."
+            )
+            break
+
+    # Nur tatsächlich geprüfte Videos aktualisieren.
+    # Erfolgreiche Videos werden entfernt; Fehler bleiben erhalten.
+    warteschlange_aktualisieren(
+        gepruefte_videos,
+        dateipfad=dateipfad,
+    )
+
+    print("\nWiederholungsprüfung abgeschlossen.")
+    return gepruefte_videos
+
 
 def ausgewaehlte_videos_speichern(videos):
     if not videos:
