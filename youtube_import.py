@@ -479,6 +479,7 @@ def ausgewaehlte_videos_speichern(videos):
         video_hinzufuegen(
             video["url"],
             video.get("titel"),
+            video.get("kanal"),
         )
 
     print("\nSpeichervorgang abgeschlossen.")

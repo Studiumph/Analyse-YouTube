@@ -148,7 +148,8 @@ def youtube_id_eindeutig_machen():
 
 
 
-def video_hinzufuegen(url, titel=None):
+
+def video_hinzufuegen(url, titel=None, kanal=None):
     youtube_id = youtube_id_aus_link_lesen(url)
 
     if youtube_id is None:
@@ -182,14 +183,16 @@ def video_hinzufuegen(url, titel=None):
                 url,
                 youtube_id,
                 titel,
+                kanal,
                 hinzugefuegt_am,
                 uuid
             )
-            VALUES (?, ?, ?, ?, ?)
+            VALUES (?, ?, ?, ?, ?, ?)
         """, (
             url,
             youtube_id,
             titel,
+            kanal,
             hinzugefuegt_am,
             neue_uuid,
         ))
@@ -206,6 +209,35 @@ def video_hinzufuegen(url, titel=None):
             "Das Video konnte nicht gespeichert werden, "
             "möglicherweise ist der Link bereits vorhanden."
         )
+
+    finally:
+        verbindung.close()
+
+
+def kanalname_ergaenzen(video_id, kanal):
+    verbindung = datenbank_verbindung_herstellen()
+    cursor = verbindung.cursor()
+
+    try:
+        cursor.execute(
+            """
+            UPDATE videos
+            SET kanal = ?
+            WHERE video_id = ?
+              AND (kanal IS NULL OR kanal = '')
+            """,
+            (kanal, video_id),
+        )
+
+        verbindung.commit()
+
+        if cursor.rowcount == 1:
+            print(f"Kanalname für Video {video_id} ergänzt.")
+        else:
+            print(
+                f"Video {video_id} wurde nicht geändert. "
+                "Es existiert nicht oder hat bereits einen Kanalnamen."
+            )
 
     finally:
         verbindung.close()
