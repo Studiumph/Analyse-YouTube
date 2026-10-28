@@ -1,6 +1,10 @@
 
 from kernkompetenz import Kernkompetenz
 from youtube_import import warteschlange_erneut_pruefen
+from youtube_import import (
+    warteschlange_erneut_pruefen,
+    playlist_import_starten,
+)
 
 
 def kernkompetenzen_abfragen():
@@ -37,6 +41,7 @@ def hauptmenue():
         print("YOUTUBE-ANALYSE")
         print("=" * 45)
         print("1 – Kernkompetenzen abfragen")
+        print("2 – YouTube-Playlist importieren")
         print("4 – Videos erneut prüfen")
         print("Q – Beenden")
 
@@ -44,6 +49,13 @@ def hauptmenue():
 
         if befehl == "1":
             kernkompetenzen_abfragen()
+        elif befehl == "2":
+            url = input("YouTube-Playlist-URL: ").strip()
+
+            if url:
+                playlist_import_starten(url)
+            else:
+                print("Keine URL eingegeben.")
 
         elif befehl == "4":
             warteschlange_erneut_pruefen()
