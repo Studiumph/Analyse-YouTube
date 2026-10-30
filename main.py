@@ -1,16 +1,16 @@
-from database import videos_aus_datenbank_lesen
 from kernkompetenz import Kernkompetenz
-from database import einzelnes_video_aus_datenbank_lesen
-from youtube_import import (
-    warteschlange_erneut_pruefen,
-    playlist_import_starten,
+
+from database import (
+    videos_aus_datenbank_lesen,
+    einzelnes_video_aus_datenbank_lesen,
+    instrument_zuordnen,
 )
+
 from youtube_import import (
     warteschlange_erneut_pruefen,
     playlist_import_starten,
     einzelnes_video_importieren,
 )
-
 
 def kernkompetenzen_abfragen():
     kernkompetenzen = [
@@ -132,7 +132,58 @@ def einzelnes_video_anzeigen():
         print("Beleg:", beobachtung[3])
         print("Zeitbereich:", beobachtung[4], "-", beobachtung[5])
         print("Prüfstatus:", beobachtung[8])
-        
+
+def instrument_fuer_video_auswaehlen():
+    videos = videos_aus_datenbank_lesen()
+
+    if not videos:
+        print("\nEs sind noch keine Videos gespeichert.")
+        return
+
+    print("\n--- Gespeicherte Videos ---")
+
+    for video in videos:
+        video_id, titel, kanal, youtube_id, status, hinzugefuegt_am = video
+
+        print(f"\n[{video_id}] {titel or 'Unbekannter Titel'}")
+        print(f"     Kanal: {kanal or 'Unbekannt'}")
+
+    eingabe = input(
+        "\nDatenbank-ID des Videos: "
+    ).strip()
+
+    if not eingabe.isdigit():
+        print("Bitte gib eine gültige Datenbank-ID ein.")
+        return
+
+    video_id = int(eingabe)
+
+    video, _ = einzelnes_video_aus_datenbank_lesen(video_id)
+
+    if video is None:
+        print(f"Kein Video mit der ID {video_id} gefunden.")
+        return
+
+    print(f"\nAusgewähltes Video: {video[4]}")
+    print(f"Bisheriges Instrument: {video[6] or 'Nicht angegeben'}")
+
+    instrument = input(
+        "\nWelches Instrument soll zugeordnet werden? "
+    ).strip()
+
+    if not instrument:
+        print("Keine Eingabe. Es wurde nichts geändert.")
+        return
+
+    bestaetigung = input(
+        f"Instrument '{instrument}' zuordnen? (ja/nein): "
+    ).strip().casefold()
+
+    if bestaetigung == "ja":
+        instrument_zuordnen(video_id, instrument)
+    else:
+        print("Änderung abgebrochen.")
+
 def hauptmenue():
     while True:
         print("\n" + "=" * 45)
@@ -144,6 +195,7 @@ def hauptmenue():
         print("4 – Videos anzeigen")
         print("5 – Videos erneut prüfen")
         print("6 – Einzelnes Video anzeigen")
+        print("7 – Instrument einem Video zuordnen")
         print("Q – Beenden")
 
         befehl = input("\nWas möchtest du tun? ").strip().casefold()
@@ -174,6 +226,8 @@ def hauptmenue():
             warteschlange_erneut_pruefen()
         elif befehl == "6":
             einzelnes_video_anzeigen()
+        elif befehl == "7":
+            instrument_fuer_video_auswaehlen()
         elif befehl == "q":
             print("Programm beendet.")
             break

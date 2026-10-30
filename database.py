@@ -83,6 +83,39 @@ def einzelnes_video_aus_datenbank_lesen(video_id):
     finally:
         verbindung.close()
 
+
+def instrument_zuordnen(video_id, instrument):
+    instrument = instrument.strip()
+
+    if not instrument:
+        print("Es wurde kein Instrument eingegeben.")
+        return False
+
+    verbindung = datenbank_verbindung_herstellen()
+    cursor = verbindung.cursor()
+
+    try:
+        cursor.execute("""
+            UPDATE videos
+            SET instrument = ?
+            WHERE video_id = ?
+        """, (instrument, video_id))
+
+        if cursor.rowcount == 0:
+            print(f"Kein Video mit der Datenbank-ID {video_id} gefunden.")
+            return False
+
+        verbindung.commit()
+
+        print(
+            f"Instrument '{instrument}' wurde dem Video "
+            f"mit der ID {video_id} zugeordnet."
+        )
+        return True
+
+    finally:
+        verbindung.close()
+
 # Tabelle zu den Metadaten eines Videos
 def videos_tabelle_erstellen():
     verbindung = datenbank_verbindung_herstellen()
