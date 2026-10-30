@@ -33,6 +33,55 @@ def videos_aus_datenbank_lesen():
     finally:
         verbindung.close()
 
+def einzelnes_video_aus_datenbank_lesen(video_id):
+    verbindung = datenbank_verbindung_herstellen()
+    cursor = verbindung.cursor()
+
+    try:
+        cursor.execute("""
+            SELECT
+                video_id,
+                uuid,
+                url,
+                youtube_id,
+                titel,
+                kanal,
+                instrument,
+                status,
+                hinzugefuegt_am,
+                zuletzt_analysiert_am
+            FROM videos
+            WHERE video_id = ?
+        """, (video_id,))
+
+        video = cursor.fetchone()
+
+        if video is None:
+            return None, []
+
+        cursor.execute("""
+            SELECT
+                beobachtung_id,
+                kompetenz,
+                ergebnis,
+                beleg,
+                startzeit,
+                endzeit,
+                bezug,
+                sicherheit,
+                pruefstatus,
+                pruefgrund
+            FROM beobachtungen
+            WHERE video_id = ?
+            ORDER BY beobachtung_id
+        """, (video_id,))
+
+        beobachtungen = cursor.fetchall()
+
+        return video, beobachtungen
+
+    finally:
+        verbindung.close()
 
 # Tabelle zu den Metadaten eines Videos
 def videos_tabelle_erstellen():

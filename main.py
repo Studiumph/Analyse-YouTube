@@ -1,5 +1,6 @@
 from database import videos_aus_datenbank_lesen
 from kernkompetenz import Kernkompetenz
+from database import einzelnes_video_aus_datenbank_lesen
 from youtube_import import (
     warteschlange_erneut_pruefen,
     playlist_import_starten,
@@ -57,6 +58,81 @@ def videos_anzeigen():
         print(f"Status: {status}")
         print(f"Hinzugefügt am: {hinzugefuegt_am or 'Unbekannt'}")
 
+def einzelnes_video_anzeigen():
+    videos = videos_aus_datenbank_lesen()
+
+    if not videos:
+        print("\nEs sind noch keine Videos gespeichert.")
+        return
+
+    print("\n--- Gespeicherte Videos ---")
+
+    for video in videos:
+        video_id, titel, kanal, youtube_id, status, hinzugefuegt_am = video
+
+        print(f"\n[{video_id}] {titel or 'Unbekannter Titel'}")
+        print(f"     Kanal: {kanal or 'Unbekannt'}")
+        print(f"     Status: {status}")
+
+    eingabe = input(
+        "\nWelche Datenbank-ID möchtest du anzeigen? "
+    ).strip()
+
+    if not eingabe.isdigit():
+        print("Bitte gib eine gültige Datenbank-ID ein.")
+        return
+
+    video_id = int(eingabe)
+
+    video, beobachtungen = einzelnes_video_aus_datenbank_lesen(
+        video_id
+    )
+
+    if video is None:
+        print(f"Es wurde kein Video mit der ID {video_id} gefunden.")
+        return
+
+    (
+        video_id,
+        uuid,
+        url,
+        youtube_id,
+        titel,
+        kanal,
+        instrument,
+        status,
+        hinzugefuegt_am,
+        zuletzt_analysiert_am,
+    ) = video
+
+    print("\n" + "=" * 50)
+    print("DETAILS ZUM VIDEO")
+    print("=" * 50)
+
+    print(f"Datenbank-ID: {video_id}")
+    print(f"UUID: {uuid}")
+    print(f"Titel: {titel or 'Unbekannt'}")
+    print(f"Kanal: {kanal or 'Unbekannt'}")
+    print(f"Instrument: {instrument or 'Nicht angegeben'}")
+    print(f"YouTube-ID: {youtube_id}")
+    print(f"URL: {url}")
+    print(f"Status: {status}")
+    print(f"Hinzugefügt am: {hinzugefuegt_am or 'Unbekannt'}")
+    print(
+        "Zuletzt analysiert am: "
+        f"{zuletzt_analysiert_am or 'Noch nicht analysiert'}"
+    )
+
+    print(f"\nAnzahl der Beobachtungen: {len(beobachtungen)}")
+
+    for beobachtung in beobachtungen:
+        print("\nBeobachtung:", beobachtung[0])
+        print("Kompetenz:", beobachtung[1])
+        print("Ergebnis:", beobachtung[2])
+        print("Beleg:", beobachtung[3])
+        print("Zeitbereich:", beobachtung[4], "-", beobachtung[5])
+        print("Prüfstatus:", beobachtung[8])
+        
 def hauptmenue():
     while True:
         print("\n" + "=" * 45)
@@ -67,6 +143,7 @@ def hauptmenue():
         print("3 – Einzelnes Video importieren")
         print("4 – Videos anzeigen")
         print("5 – Videos erneut prüfen")
+        print("6 – Einzelnes Video anzeigen")
         print("Q – Beenden")
 
         befehl = input("\nWas möchtest du tun? ").strip().casefold()
@@ -95,7 +172,8 @@ def hauptmenue():
 
         elif befehl == "5":
             warteschlange_erneut_pruefen()
-
+        elif befehl == "6":
+            einzelnes_video_anzeigen()
         elif befehl == "q":
             print("Programm beendet.")
             break
