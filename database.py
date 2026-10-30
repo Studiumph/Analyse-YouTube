@@ -9,6 +9,31 @@ def datenbank_verbindung_herstellen():
     verbindung.execute("PRAGMA foreign_keys = ON")
     return verbindung
 
+
+def videos_aus_datenbank_lesen():
+    verbindung = datenbank_verbindung_herstellen()
+    cursor = verbindung.cursor()
+
+    try:
+        cursor.execute("""
+            SELECT
+                video_id,
+                titel,
+                kanal,
+                youtube_id,
+                status,
+                hinzugefuegt_am
+            FROM videos
+            ORDER BY video_id
+        """)
+
+        videos = cursor.fetchall()
+        return videos
+
+    finally:
+        verbindung.close()
+
+
 # Tabelle zu den Metadaten eines Videos
 def videos_tabelle_erstellen():
     verbindung = datenbank_verbindung_herstellen()

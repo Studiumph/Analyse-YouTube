@@ -1,4 +1,4 @@
-
+from database import videos_aus_datenbank_lesen
 from kernkompetenz import Kernkompetenz
 from youtube_import import (
     warteschlange_erneut_pruefen,
@@ -33,6 +33,24 @@ def kernkompetenzen_abfragen():
     for name, antwort in ergebnisse.items():
         print(f"{name}: {antwort}")
 
+def videos_anzeigen():
+    videos = videos_aus_datenbank_lesen()
+
+    if not videos:
+        print("\nEs sind noch keine Videos gespeichert.")
+        return
+
+    print("\n--- Gespeicherte Videos ---")
+
+    for video in videos:
+        video_id, titel, kanal, youtube_id, status, hinzugefuegt_am = video
+
+        print(f"\nDatenbank-ID: {video_id}")
+        print(f"Titel: {titel or 'Unbekannt'}")
+        print(f"Kanal: {kanal or 'Unbekannt'}")
+        print(f"YouTube-ID: {youtube_id}")
+        print(f"Status: {status}")
+        print(f"Hinzugefügt am: {hinzugefuegt_am or 'Unbekannt'}")
 
 def hauptmenue():
     while True:
@@ -63,7 +81,7 @@ def hauptmenue():
             print("Der Einzelimport wird als Nächstes eingerichtet.")
 
         elif befehl == "4":
-            print("Die Videoanzeige wird als Nächstes eingerichtet.")
+            videos_anzeigen()
 
         elif befehl == "5":
             warteschlange_erneut_pruefen()
