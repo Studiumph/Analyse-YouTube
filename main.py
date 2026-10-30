@@ -1,6 +1,5 @@
 
 from kernkompetenz import Kernkompetenz
-from youtube_import import warteschlange_erneut_pruefen
 from youtube_import import (
     warteschlange_erneut_pruefen,
     playlist_import_starten,
@@ -42,13 +41,16 @@ def hauptmenue():
         print("=" * 45)
         print("1 – Kernkompetenzen abfragen")
         print("2 – YouTube-Playlist importieren")
-        print("4 – Videos erneut prüfen")
+        print("3 – Einzelnes Video importieren")
+        print("4 – Videos anzeigen")
+        print("5 – Videos erneut prüfen")
         print("Q – Beenden")
 
         befehl = input("\nWas möchtest du tun? ").strip().casefold()
 
         if befehl == "1":
             kernkompetenzen_abfragen()
+
         elif befehl == "2":
             url = input("YouTube-Playlist-URL: ").strip()
 
@@ -57,7 +59,13 @@ def hauptmenue():
             else:
                 print("Keine URL eingegeben.")
 
+        elif befehl == "3":
+            print("Der Einzelimport wird als Nächstes eingerichtet.")
+
         elif befehl == "4":
+            print("Die Videoanzeige wird als Nächstes eingerichtet.")
+
+        elif befehl == "5":
             warteschlange_erneut_pruefen()
 
         elif befehl == "q":
