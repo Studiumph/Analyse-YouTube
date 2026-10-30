@@ -4,6 +4,11 @@ from youtube_import import (
     warteschlange_erneut_pruefen,
     playlist_import_starten,
 )
+from youtube_import import (
+    warteschlange_erneut_pruefen,
+    playlist_import_starten,
+    einzelnes_video_importieren,
+)
 
 
 def kernkompetenzen_abfragen():
@@ -78,7 +83,12 @@ def hauptmenue():
                 print("Keine URL eingegeben.")
 
         elif befehl == "3":
-            print("Der Einzelimport wird als Nächstes eingerichtet.")
+            url = input("YouTube-Video-URL: ").strip()
+
+            if url:
+                einzelnes_video_importieren(url)
+            else:
+                print("Keine URL eingegeben.")
 
         elif befehl == "4":
             videos_anzeigen()

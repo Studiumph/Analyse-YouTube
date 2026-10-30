@@ -509,4 +509,34 @@ def playlist_import_starten(url):
     ausgewaehlte_videos_speichern(gepruefte_videos)
 
 
+def einzelnes_video_importieren(url):
+    if not url:
+        print("Keine URL eingegeben.")
+        return
+
+    video = {
+        "url": url,
+        "titel": None,
+        "kanal": None,
+    }
+
+    print("\nVideo wird geprüft ...")
+
+    pruefergebnis = video_metadaten_pruefen(video)
+
+    video.update(pruefergebnis)
+
+    if video.get("verfuegbar"):
+        print("\nVideo erfolgreich geprüft.")
+        print("Titel:", video.get("titel") or "Unbekannt")
+        print("Kanal:", video.get("kanal") or "Unbekannt")
+    else:
+        print("\nDas Video konnte nicht erfolgreich geprüft werden.")
+        print("Status:", video.get("status", "unbekannt"))
+        print("Grund:", video.get("grund", "Keine nähere Angabe"))
+
+    ausgewaehlte_videos_speichern([video])
+
+
+
 
