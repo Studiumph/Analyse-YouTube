@@ -445,3 +445,11 @@ def uuid_spalte_ergaenzen():
 
     finally:
         verbindung.close()
+
+def datenbank_initialisieren():
+    videos_tabelle_erstellen()
+    beobachtungen_tabelle_erstellen()
+    youtube_id_spalte_ergaenzen()
+    zeitstempel_spalten_ergaenzen()
+    uuid_spalte_ergaenzen()
+    youtube_id_eindeutig_machen()

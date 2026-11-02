@@ -1,6 +1,7 @@
 from kernkompetenz import Kernkompetenz
 
 from database import (
+    datenbank_initialisieren,
     videos_aus_datenbank_lesen,
     einzelnes_video_aus_datenbank_lesen,
     instrument_zuordnen,
@@ -240,4 +241,5 @@ def hauptmenue():
 
 
 if __name__ == "__main__":
+    datenbank_initialisieren()
     hauptmenue()
