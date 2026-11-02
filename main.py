@@ -4,7 +4,9 @@ from database import (
     datenbank_initialisieren,
     videos_aus_datenbank_lesen,
     einzelnes_video_aus_datenbank_lesen,
-    instrument_zuordnen,
+    instrumente_eines_videos_lesen,
+    instrument_zu_video_hinzufuegen,
+    instrument_aus_video_entfernen,
 )
 
 from youtube_import import (
@@ -135,6 +137,14 @@ def einzelnes_video_anzeigen():
         print("Prüfstatus:", beobachtung[8])
 
 def instrument_fuer_video_auswaehlen():
+    instrumente = [
+        "Geige",
+        "Banjo",
+        "Klavier / Keyboard",
+        "Gitarre",
+        "Ukulele",
+    ]
+
     videos = videos_aus_datenbank_lesen()
 
     if not videos:
@@ -149,9 +159,7 @@ def instrument_fuer_video_auswaehlen():
         print(f"\n[{video_id}] {titel or 'Unbekannter Titel'}")
         print(f"     Kanal: {kanal or 'Unbekannt'}")
 
-    eingabe = input(
-        "\nDatenbank-ID des Videos: "
-    ).strip()
+    eingabe = input("\nDatenbank-ID des Videos: ").strip()
 
     if not eingabe.isdigit():
         print("Bitte gib eine gültige Datenbank-ID ein.")
@@ -165,26 +173,81 @@ def instrument_fuer_video_auswaehlen():
         print(f"Kein Video mit der ID {video_id} gefunden.")
         return
 
-    print(f"\nAusgewähltes Video: {video[4]}")
-    print(f"Bisheriges Instrument: {video[6] or 'Nicht angegeben'}")
+    print(f"\nAusgewähltes Video: {video[4] or 'Unbekannter Titel'}")
 
-    instrument = input(
-        "\nWelches Instrument soll zugeordnet werden? "
-    ).strip()
+    while True:
+        zugeordnete_instrumente = instrumente_eines_videos_lesen(video_id)
 
-    if not instrument:
-        print("Keine Eingabe. Es wurde nichts geändert.")
-        return
+        print("\n--- Zugeordnete Unterrichtsinstrumente ---")
 
-    bestaetigung = input(
-        f"Instrument '{instrument}' zuordnen? (ja/nein): "
-    ).strip().casefold()
+        if zugeordnete_instrumente:
+            for instrument in zugeordnete_instrumente:
+                print(f"- {instrument}")
+        else:
+            print("Noch keine Instrumente zugeordnet.")
 
-    if bestaetigung == "ja":
-        instrument_zuordnen(video_id, instrument)
-    else:
-        print("Änderung abgebrochen.")
+        print("\n--- Instrumente verwalten ---")
 
+        for nummer, instrument in enumerate(instrumente, start=1):
+            status = (
+                "zugeordnet"
+                if instrument in zugeordnete_instrumente
+                else "nicht zugeordnet"
+            )
+
+            print(f"{nummer} – {instrument} ({status})")
+
+        print("0 – Zurück zum Hauptmenü")
+
+        auswahl = input("\nAuswahl: ").strip()
+
+        if auswahl == "0":
+            print("Zurück zum Hauptmenü.")
+            return
+
+        if not auswahl.isdigit() or not 1 <= int(auswahl) <= len(instrumente):
+            print("Bitte wähle eine gültige Nummer.")
+            continue
+
+        instrument = instrumente[int(auswahl) - 1]
+
+        if instrument in zugeordnete_instrumente:
+            bestaetigung = input(
+                f"Zuordnung '{instrument}' entfernen? (ja/nein): "
+            ).strip().casefold()
+
+            if bestaetigung == "ja":
+                erfolg = instrument_aus_video_entfernen(
+                    video_id,
+                    instrument
+                )
+
+                if erfolg:
+                    print(f"'{instrument}' wurde entfernt.")
+                else:
+                    print("Die Zuordnung konnte nicht entfernt werden.")
+
+            else:
+                print("Keine Änderung vorgenommen.")
+
+        else:
+            bestaetigung = input(
+                f"'{instrument}' diesem Video zuordnen? (ja/nein): "
+            ).strip().casefold()
+
+            if bestaetigung == "ja":
+                erfolg = instrument_zu_video_hinzufuegen(
+                    video_id,
+                    instrument
+                )
+
+                if erfolg:
+                    print(f"'{instrument}' wurde hinzugefügt.")
+                else:
+                    print("Die Zuordnung besteht bereits.")
+
+            else:
+                print("Keine Änderung vorgenommen.")
 def hauptmenue():
     while True:
         print("\n" + "=" * 45)
