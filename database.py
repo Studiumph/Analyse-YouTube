@@ -510,6 +510,60 @@ def bestehende_instrumente_uebernehmen():
     finally:
         verbindung.close()
 
+def instrumente_eines_videos_lesen(video_id):
+    verbindung = datenbank_verbindung_herstellen()
+    cursor = verbindung.cursor()
+
+    try:
+        cursor.execute("""
+            SELECT instrument
+            FROM video_instrumente
+            WHERE video_id = ?
+            ORDER BY instrument
+        """, (video_id,))
+
+        return [zeile[0] for zeile in cursor.fetchall()]
+
+    finally:
+        verbindung.close()
+
+
+def instrument_zu_video_hinzufuegen(video_id, instrument):
+    verbindung = datenbank_verbindung_herstellen()
+    cursor = verbindung.cursor()
+
+    try:
+        cursor.execute("""
+            INSERT OR IGNORE INTO video_instrumente (
+                video_id,
+                instrument
+            )
+            VALUES (?, ?)
+        """, (video_id, instrument))
+
+        verbindung.commit()
+        return cursor.rowcount > 0
+
+    finally:
+        verbindung.close()
+
+def instrument_aus_video_entfernen(video_id, instrument):
+    verbindung = datenbank_verbindung_herstellen()
+    cursor = verbindung.cursor()
+
+    try:
+        cursor.execute("""
+            DELETE FROM video_instrumente
+            WHERE video_id = ?
+            AND instrument = ?
+        """, (video_id, instrument))
+
+        verbindung.commit()
+        return cursor.rowcount > 0
+
+    finally:
+        verbindung.close()
+
 def datenbank_initialisieren():
     videos_tabelle_erstellen()
     beobachtungen_tabelle_erstellen()

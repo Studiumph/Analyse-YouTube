@@ -1,6 +1,9 @@
 from database import (
     datenbank_verbindung_herstellen,
     uuid_spalte_ergaenzen,
+    instrumente_eines_videos_lesen,
+    instrument_zu_video_hinzufuegen,
+    instrument_aus_video_entfernen,
 )
 
 uuid_spalte_ergaenzen()
@@ -28,3 +31,22 @@ cursor.execute("""
 print("\nVideos ohne UUID:", cursor.fetchone()[0])
 
 verbindung.close()
+
+
+
+video_id = 11
+
+print("\nBisherige Instrumente:")
+print(instrumente_eines_videos_lesen(video_id))
+
+print("\nGeige hinzufügen:")
+print(instrument_zu_video_hinzufuegen(video_id, "Geige"))
+
+print("\nInstrumente nach dem Hinzufügen:")
+print(instrumente_eines_videos_lesen(video_id))
+
+print("\nGeige wieder entfernen:")
+print(instrument_aus_video_entfernen(video_id, "Geige"))
+
+print("\nAbschließende Instrumentliste:")
+print(instrumente_eines_videos_lesen(video_id))
