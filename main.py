@@ -10,6 +10,8 @@ from database import (
     musikrichtungen_eines_videos_lesen,
     musikrichtung_zu_video_hinzufuegen,
     musikrichtung_aus_video_entfernen,
+    beobachtung_hinzufuegen,
+    analysezeitpunkt_speichern,
 )
 
 from youtube_import import (
@@ -19,31 +21,125 @@ from youtube_import import (
 )
 
 def kernkompetenzen_abfragen():
-    kernkompetenzen = [
-        Kernkompetenz(
-            "Blattspielen",
-            "Werden Noten oder Tabulaturen während der Übung eingeblendet?",
-            "ja_nein"
-        ),
-        Kernkompetenz(
-            "Rhythmus",
-            "Werden rhythmische Besonderheiten erklärt?",
-            "ja_nein"
+    kompetenzen = {
+        "Blattspielen": [
+            "Werden Noten oder Tabulaturen eingeblendet?",
+            "Wird das Verstehen und die Umsetzung der Noten oder Tabulaturen erklärt?",
+            "Gibt es im Zusatzmaterial Noten, auf die verwiesen wird?",
+        ],
+        "Nach Gehör arbeiten": [
+            "Wird vorgespielt und anschließend zum Nachspielen aufgefordert?",
+            "Wird der Schüler aufgefordert, ein Intervall zu hören?",
+        ],
+        "Rhythmus": [
+            "Wird erklärt, dass man auf den Rhythmus achten muss?",
+            "Wird eine rhythmische Grundübung durchgeführt?",
+        ],
+        "Üben / Übestrategien": [
+            "Wird erklärt, wie man eine bestimmte Passage üben soll?",
+            "Werden Hausaufgaben gegeben?",
+            "Wird erklärt, wie man das Üben zu Hause aufbauen kann?",
+        ],
+        "Technische Anforderungen des Instruments": [
+            "Wird die Körperhaltung erklärt oder korrigiert?",
+            "Wird die Haltung der Hände erklärt oder korrigiert?",
+            "Werden Fingersätze oder die Positionierung der Finger erklärt?",
+            "Wird eine instrumentenspezifische Spieltechnik erklärt oder vorgeführt?",
+        ],
+        "Künstlerisches Ausdrucksvermögen": [
+            "Werden Dynamik, Lautstärke oder Betonung erklärt?",
+            "Wird die musikalische Interpretation eines Stückes erläutert?",
+            "Werden unterschiedliche Ausdrucksmöglichkeiten vorgespielt oder verglichen?",
+            "Wird zum Experimentieren mit Ausdruck und Gestaltung aufgefordert?",
+            "Werden Phrasierung, Artikulation oder musikalischer Charakter thematisiert?",
+        ],
+    }
+
+    videos = videos_aus_datenbank_lesen()
+
+    if not videos:
+        print("\nEs sind noch keine Videos gespeichert.")
+        return
+
+    print("\n--- Video für die Analyse auswählen ---")
+
+    for video in videos:
+        video_id, titel, kanal, youtube_id, status, hinzugefuegt_am = video
+        print(
+            f"[{video_id}] {titel or 'Unbekannter Titel'} "
+            f"– {kanal or 'Unbekannter Kanal'}"
         )
-    ]
 
-    ergebnisse = {}
+    eingabe = input(
+        "\nDatenbank-ID des Videos (0 = Abbrechen): "
+    ).strip()
 
-    for kompetenz in kernkompetenzen:
-        antwort = input(
-            f"{kompetenz.name}: {kompetenz.beschreibung} (ja/nein): "
-        )
-        ergebnisse[kompetenz.name] = antwort
+    if eingabe == "0":
+        return
 
-    print("\n--- Analyseergebnisse ---")
+    if not eingabe.isdigit():
+        print("Bitte gib eine gültige Datenbank-ID ein.")
+        return
 
-    for name, antwort in ergebnisse.items():
-        print(f"{name}: {antwort}")
+    video_id = int(eingabe)
+    video, _ = einzelnes_video_aus_datenbank_lesen(video_id)
+
+    if video is None:
+        print(f"Kein Video mit der ID {video_id} gefunden.")
+        return
+
+    print(f"\nAnalyse für: {video[4] or 'Unbekannter Titel'}")
+
+    for kompetenz, detailmerkmale in kompetenzen.items():
+        print(f"\n{'=' * 50}")
+        print(kompetenz)
+        print("=" * 50)
+
+        for detailmerkmal in detailmerkmale:
+            print(f"\n{detailmerkmal}")
+
+            while True:
+                ergebnis = input(
+                    "Ergebnis (Ja/Nein/Nicht beurteilbar): "
+                ).strip().casefold()
+
+                if ergebnis == "ja":
+                    ergebnis = "Ja"
+                    break
+                elif ergebnis == "nein":
+                    ergebnis = "Nein"
+                    break
+                elif ergebnis == "nicht beurteilbar":
+                    ergebnis = "Nicht beurteilbar"
+                    break
+                else:
+                    print(
+                        "Bitte gib Ja, Nein oder Nicht beurteilbar ein."
+                    )
+
+            startzeit = input(
+                "Startzeit im Video (optional, z. B. 01:23): "
+            ).strip() or None
+
+            endzeit = input(
+                "Endzeit im Video (optional, z. B. 02:10): "
+            ).strip() or None
+
+            beobachtung_hinzufuegen(
+                video_id=video_id,
+                kompetenz=kompetenz,
+                detailmerkmal=detailmerkmal,
+                ergebnis=ergebnis,
+                beleg=None,
+                startzeit=startzeit,
+                endzeit=endzeit,
+            )
+
+            print(f"Gespeichert: {ergebnis}")
+
+    analysezeitpunkt_speichern(video_id)
+
+    print("\nDie Analyse wurde vollständig gespeichert.")
 
 def videos_anzeigen():
     videos = videos_aus_datenbank_lesen()
@@ -144,18 +240,22 @@ def einzelnes_video_anzeigen():
     print(f"UUID: {uuid}")
     print(f"Titel: {titel or 'Unbekannt'}")
     print(f"Kanal: {kanal or 'Unbekannt'}")
+
     print(
         f"Unterrichtsinstrumente: "
         f"{', '.join(instrumente) if instrumente else 'Noch nicht zugeordnet'}"
     )
+
     print(
         f"Musikrichtungen: "
         f"{', '.join(musikrichtungen) if musikrichtungen else 'Noch nicht zugeordnet'}"
     )
+
     print(f"YouTube-ID: {youtube_id}")
     print(f"URL: {url}")
     print(f"Status: {status}")
     print(f"Hinzugefügt am: {hinzugefuegt_am or 'Unbekannt'}")
+
     print(
         "Zuletzt analysiert am: "
         f"{zuletzt_analysiert_am or 'Noch nicht analysiert'}"
@@ -163,13 +263,58 @@ def einzelnes_video_anzeigen():
 
     print(f"\nAnzahl der Beobachtungen: {len(beobachtungen)}")
 
+    aktuelle_kompetenz = None
+    kompetenz_ergebnisse = {}
+
     for beobachtung in beobachtungen:
-        print("\nBeobachtung:", beobachtung[0])
-        print("Kompetenz:", beobachtung[1])
-        print("Ergebnis:", beobachtung[2])
-        print("Beleg:", beobachtung[3])
-        print("Zeitbereich:", beobachtung[4], "-", beobachtung[5])
-        print("Prüfstatus:", beobachtung[8])
+        (
+            beobachtung_id,
+            kompetenz,
+            detailmerkmal,
+            ergebnis,
+            beleg,
+            startzeit,
+            endzeit,
+            bezug,
+            sicherheit,
+            pruefstatus,
+            pruefgrund,
+        ) = beobachtung
+
+        if kompetenz not in kompetenz_ergebnisse:
+            kompetenz_ergebnisse[kompetenz] = []
+
+        kompetenz_ergebnisse[kompetenz].append(ergebnis)
+
+        if kompetenz != aktuelle_kompetenz:
+            print(f"\n--- {kompetenz} ---")
+            aktuelle_kompetenz = kompetenz
+
+        print(f"\n{detailmerkmal}")
+        print(f"Ergebnis: {ergebnis}")
+
+        if startzeit or endzeit:
+            print(
+                f"Zeitbereich: {startzeit or 'Unbekannt'} "
+                f"- {endzeit or 'Unbekannt'}"
+            )
+
+    print("\n" + "=" * 50)
+    print("ZUSAMMENFASSUNG DER KERNKOMPETENZEN")
+    print("=" * 50)
+
+    for kompetenz, ergebnisse in kompetenz_ergebnisse.items():
+
+        if "Ja" in ergebnisse:
+            gesamt_ergebnis = "Ja"
+
+        elif "Nicht beurteilbar" in ergebnisse:
+            gesamt_ergebnis = "Nicht beurteilbar"
+
+        else:
+            gesamt_ergebnis = "Nein"
+
+        print(f"{kompetenz}: {gesamt_ergebnis}")
 
 def video_kategorien_verwalten():
     instrumente = [

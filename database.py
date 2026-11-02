@@ -63,6 +63,7 @@ def einzelnes_video_aus_datenbank_lesen(video_id):
             SELECT
                 beobachtung_id,
                 kompetenz,
+                detailmerkmal,
                 ergebnis,
                 beleg,
                 startzeit,
@@ -82,7 +83,6 @@ def einzelnes_video_aus_datenbank_lesen(video_id):
 
     finally:
         verbindung.close()
-
 
 def instrument_zuordnen(video_id, instrument):
     instrument = instrument.strip()
