@@ -537,6 +537,177 @@ def einzelnes_video_importieren(url):
 
     ausgewaehlte_videos_speichern([video])
 
+def einzulesen_links_lesen(dateipfad="einzulesen.md"):
+    if not os.path.exists(dateipfad):
+        print(f"Die Datei {dateipfad} wurde nicht gefunden.")
+        return []
 
+    with open(dateipfad, "r", encoding="utf-8") as datei:
+        zeilen = datei.readlines()
+
+    abschnitt = None
+    links = []
+
+    for zeile in zeilen:
+        text = zeile.strip()
+
+        if text.startswith("#"):
+            ueberschrift = text.lstrip("#").strip().casefold()
+
+            if "playlist" in ueberschrift:
+                abschnitt = "playlist"
+            elif "einzelne videos" in ueberschrift:
+                abschnitt = "video"
+            else:
+                abschnitt = None
+
+            continue
+
+        if abschnitt and text.startswith("http"):
+            links.append({
+                "url": text,
+                "typ": abschnitt,
+            })
+
+    return links
+
+
+def link_aus_einzulesen_datei_entfernen(
+    url,
+    dateipfad="einzulesen.md",
+):
+    with open(dateipfad, "r", encoding="utf-8") as datei:
+        zeilen = datei.readlines()
+
+    entfernt = False
+    neue_zeilen = []
+
+    for zeile in zeilen:
+        if not entfernt and zeile.strip() == url:
+            entfernt = True
+            continue
+
+        neue_zeilen.append(zeile)
+
+    if entfernt:
+        temporaerer_pfad = dateipfad + ".tmp"
+
+        with open(
+            temporaerer_pfad, "w", encoding="utf-8"
+        ) as datei:
+            datei.writelines(neue_zeilen)
+
+        os.replace(temporaerer_pfad, dateipfad)
+
+    return entfernt
+
+
+def einzeln_video_verarbeiten(url):
+    video = {
+        "url": url,
+        "titel": None,
+        "kanal": None,
+    }
+
+    print("\nEinzelnes Video wird verarbeitet ...")
+
+    ergebnis = video_metadaten_pruefen(video)
+    video.update(ergebnis)
+
+    # Fehlgeschlagene Videos in die Warteschlange aufnehmen.
+    if video.get("verfuegbar") is not True:
+        warteschlange_aktualisieren([video])
+        raise RuntimeError(
+            "Video nicht erfolgreich geprüft. "
+            "Eintrag wurde in die Warteschlange aufgenommen."
+        )
+
+    # Nur erfolgreich geprüfte Videos speichern.
+    video_hinzufuegen(
+        video["url"],
+        video.get("titel"),
+        video.get("kanal"),
+    )
+
+
+def playlist_verarbeiten(url):
+    print("\nPlaylist wird ausgelesen ...")
+
+    videos = playlist_auslesen(url)
+
+    if not videos:
+        raise ValueError("Die Playlist enthält keine auslesbaren Videos.")
+
+    print(f"Gefunden: {len(videos)} Videos")
+
+    gepruefte_videos = ausgewaehlte_videos_metadaten_pruefen(
+        videos
+    )
+
+    warteschlange_aktualisieren(gepruefte_videos)
+
+    for video in gepruefte_videos:
+        video_hinzufuegen(
+            video["url"],
+            video.get("titel"),
+            video.get("kanal"),
+        )
+
+
+def einzulesen_datei_abarbeiten(
+    dateipfad="einzulesen.md",
+):
+    links = einzulesen_links_lesen(dateipfad)
+
+    if not links:
+        print("\nKeine Links zum Einlesen gefunden.")
+        return
+
+    print("\n" + "=" * 60)
+    print("EINGABE-WARTESCHLANGE")
+    print("=" * 60)
+    print(f"Zu verarbeitende Links: {len(links)}")
+    print("Abbrechen jederzeit mit Strg + C.")
+    print("Der aktuelle Link bleibt bei einem Abbruch erhalten.")
+
+    for nummer, eintrag in enumerate(links, start=1):
+        url = eintrag["url"]
+        typ = eintrag["typ"]
+
+        print(f"\n{'=' * 60}")
+        print(f"Link {nummer} von {len(links)}")
+        print(f"Typ: {typ}")
+        print(url)
+        print("=" * 60)
+
+        try:
+            if typ == "playlist":
+                playlist_verarbeiten(url)
+
+            elif typ == "video":
+                einzeln_video_verarbeiten(url)
+
+            # Erst nach vollständiger Verarbeitung entfernen.
+            link_aus_einzulesen_datei_entfernen(
+                url,
+                dateipfad,
+            )
+
+            print("\nLink erfolgreich abgearbeitet und entfernt.")
+
+        except KeyboardInterrupt:
+            print("\n\nVerarbeitung durch dich abgebrochen.")
+            print("Der aktuelle Link bleibt in einzulesen.md.")
+            print("Bereits abgeschlossene Links bleiben entfernt.")
+            return
+
+        except Exception as fehler:
+            print("\nFehler bei der Verarbeitung:")
+            print(fehler)
+            print("Der Link bleibt für einen späteren Versuch erhalten.")
+
+    print("\n" + "=" * 60)
+    print("EINGABE-WARTESCHLANGE ABGEARBEITET")
+    print("=" * 60)
 
 

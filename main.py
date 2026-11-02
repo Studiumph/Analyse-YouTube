@@ -18,6 +18,7 @@ from youtube_import import (
     warteschlange_erneut_pruefen,
     playlist_import_starten,
     einzelnes_video_importieren,
+    einzulesen_datei_abarbeiten,
 )
 
 def kernkompetenzen_abfragen():
@@ -474,6 +475,7 @@ def hauptmenue():
         print("5 – Videos erneut prüfen")
         print("6 – Einzelnes Video anzeigen")
         print("7 – Video-Kategorien verwalten")
+        print("8 – Eingabedatei abarbeiten")
         print("Q – Beenden")
 
         befehl = input("\nWas möchtest du tun? ").strip().casefold()
@@ -506,6 +508,8 @@ def hauptmenue():
             einzelnes_video_anzeigen()
         elif befehl == "7":
             video_kategorien_verwalten()
+        elif befehl == "8":
+            einzulesen_datei_abarbeiten()
         elif befehl == "q":
             print("Programm beendet.")
             break
