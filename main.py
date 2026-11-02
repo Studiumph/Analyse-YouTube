@@ -58,12 +58,20 @@ def videos_anzeigen():
         video_id, titel, kanal, youtube_id, status, hinzugefuegt_am = video
 
         instrumente = instrumente_eines_videos_lesen(video_id)
+        musikrichtungen = musikrichtungen_eines_videos_lesen(video_id)
 
         print(f"\nDatenbank-ID: {video_id}")
         print(f"Titel: {titel or 'Unbekannt'}")
         print(f"Kanal: {kanal or 'Unbekannt'}")
         print(f"YouTube-ID: {youtube_id}")
-        print(f"Unterrichtsinstrumente: {', '.join(instrumente) if instrumente else 'Noch nicht zugeordnet'}")
+        print(
+            f"Unterrichtsinstrumente: "
+            f"{', '.join(instrumente) if instrumente else 'Noch nicht zugeordnet'}"
+        )
+        print(
+            f"Musikrichtungen: "
+            f"{', '.join(musikrichtungen) if musikrichtungen else 'Noch nicht zugeordnet'}"
+        )
         print(f"Status: {status}")
         print(f"Hinzugefügt am: {hinzugefuegt_am or 'Unbekannt'}")
 
@@ -80,15 +88,18 @@ def einzelnes_video_anzeigen():
         video_id, titel, kanal, youtube_id, status, hinzugefuegt_am = video
 
         instrumente = instrumente_eines_videos_lesen(video_id)
-        instrument_text = (
-            ", ".join(instrumente)
-            if instrumente
-            else "Noch nicht zugeordnet"
-        )
+        musikrichtungen = musikrichtungen_eines_videos_lesen(video_id)
 
         print(f"\n[{video_id}] {titel or 'Unbekannter Titel'}")
         print(f"     Kanal: {kanal or 'Unbekannt'}")
-        print(f"     Unterrichtsinstrumente: {instrument_text}")
+        print(
+            f"     Unterrichtsinstrumente: "
+            f"{', '.join(instrumente) if instrumente else 'Noch nicht zugeordnet'}"
+        )
+        print(
+            f"     Musikrichtungen: "
+            f"{', '.join(musikrichtungen) if musikrichtungen else 'Noch nicht zugeordnet'}"
+        )
         print(f"     Status: {status}")
 
     eingabe = input(
@@ -123,11 +134,7 @@ def einzelnes_video_anzeigen():
     ) = video
 
     instrumente = instrumente_eines_videos_lesen(video_id)
-    instrument_text = (
-        ", ".join(instrumente)
-        if instrumente
-        else "Noch nicht zugeordnet"
-    )
+    musikrichtungen = musikrichtungen_eines_videos_lesen(video_id)
 
     print("\n" + "=" * 50)
     print("DETAILS ZUM VIDEO")
@@ -137,7 +144,14 @@ def einzelnes_video_anzeigen():
     print(f"UUID: {uuid}")
     print(f"Titel: {titel or 'Unbekannt'}")
     print(f"Kanal: {kanal or 'Unbekannt'}")
-    print(f"Unterrichtsinstrumente: {instrument_text}")
+    print(
+        f"Unterrichtsinstrumente: "
+        f"{', '.join(instrumente) if instrumente else 'Noch nicht zugeordnet'}"
+    )
+    print(
+        f"Musikrichtungen: "
+        f"{', '.join(musikrichtungen) if musikrichtungen else 'Noch nicht zugeordnet'}"
+    )
     print(f"YouTube-ID: {youtube_id}")
     print(f"URL: {url}")
     print(f"Status: {status}")
@@ -156,6 +170,7 @@ def einzelnes_video_anzeigen():
         print("Beleg:", beobachtung[3])
         print("Zeitbereich:", beobachtung[4], "-", beobachtung[5])
         print("Prüfstatus:", beobachtung[8])
+
 def video_kategorien_verwalten():
     instrumente = [
         "Geige",
