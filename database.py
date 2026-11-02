@@ -446,6 +446,70 @@ def uuid_spalte_ergaenzen():
     finally:
         verbindung.close()
 
+
+def video_instrumente_tabelle_erstellen():
+    verbindung = datenbank_verbindung_herstellen()
+    cursor = verbindung.cursor()
+
+    try:
+        cursor.execute("""
+            CREATE TABLE IF NOT EXISTS video_instrumente (
+                video_instrument_id INTEGER PRIMARY KEY AUTOINCREMENT,
+                video_id INTEGER NOT NULL,
+                instrument TEXT NOT NULL CHECK (
+                    instrument IN (
+                        'Geige',
+                        'Banjo',
+                        'Klavier / Keyboard',
+                        'Gitarre',
+                        'Ukulele'
+                    )
+                ),
+                FOREIGN KEY (video_id) REFERENCES videos(video_id),
+                UNIQUE (video_id, instrument)
+            )
+        """)
+
+        verbindung.commit()
+
+    finally:
+        verbindung.close()
+
+def bestehende_instrumente_uebernehmen():
+    verbindung = datenbank_verbindung_herstellen()
+    cursor = verbindung.cursor()
+
+    try:
+        cursor.execute("""
+            INSERT OR IGNORE INTO video_instrumente (
+                video_id,
+                instrument
+            )
+            SELECT
+                video_id,
+                instrument
+            FROM videos
+            WHERE instrument IN (
+                'Geige',
+                'Banjo',
+                'Klavier / Keyboard',
+                'Gitarre',
+                'Ukulele'
+            )
+        """)
+
+        uebernommene_zuordnungen = cursor.rowcount
+
+        verbindung.commit()
+
+        print(
+            f"{uebernommene_zuordnungen} bestehende "
+            "Instrumentzuordnung(en) übernommen."
+        )
+
+    finally:
+        verbindung.close()
+
 def datenbank_initialisieren():
     videos_tabelle_erstellen()
     beobachtungen_tabelle_erstellen()
@@ -453,3 +517,5 @@ def datenbank_initialisieren():
     zeitstempel_spalten_ergaenzen()
     uuid_spalte_ergaenzen()
     youtube_id_eindeutig_machen()
+    video_instrumente_tabelle_erstellen()
+    bestehende_instrumente_uebernehmen()
