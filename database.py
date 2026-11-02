@@ -654,9 +654,85 @@ def instrument_aus_video_entfernen(video_id, instrument):
     finally:
         verbindung.close()
 
+def detailmerkmal_spalte_ergaenzen():
+    verbindung = datenbank_verbindung_herstellen()
+    cursor = verbindung.cursor()
+
+    try:
+        cursor.execute("PRAGMA table_info(beobachtungen)")
+        vorhandene_spalten = {
+            spalte[1] for spalte in cursor.fetchall()
+        }
+
+        if "detailmerkmal" not in vorhandene_spalten:
+            cursor.execute("""
+                ALTER TABLE beobachtungen
+                ADD COLUMN detailmerkmal TEXT
+            """)
+
+        verbindung.commit()
+
+    finally:
+        verbindung.close()
+
+
+def beobachtung_hinzufuegen(
+    video_id,
+    kompetenz,
+    detailmerkmal,
+    ergebnis,
+    beleg=None,
+    startzeit=None,
+    endzeit=None
+):
+    erlaubte_ergebnisse = [
+        "Ja",
+        "Nein",
+        "Nicht beurteilbar"
+    ]
+
+    if ergebnis not in erlaubte_ergebnisse:
+        raise ValueError("Ungültiges Beobachtungsergebnis.")
+
+    verbindung = datenbank_verbindung_herstellen()
+    cursor = verbindung.cursor()
+
+    try:
+        cursor.execute("""
+            INSERT INTO beobachtungen (
+                video_id,
+                kompetenz,
+                detailmerkmal,
+                ergebnis,
+                beleg,
+                startzeit,
+                endzeit,
+                bezug,
+                pruefstatus
+            )
+            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
+        """, (
+            video_id,
+            kompetenz,
+            detailmerkmal,
+            ergebnis,
+            beleg,
+            startzeit,
+            endzeit,
+            "abschnitt",
+            "manuell"
+        ))
+
+        verbindung.commit()
+        return cursor.lastrowid
+
+    finally:
+        verbindung.close()
+
 def datenbank_initialisieren():
     videos_tabelle_erstellen()
     beobachtungen_tabelle_erstellen()
+    detailmerkmal_spalte_ergaenzen()
     youtube_id_spalte_ergaenzen()
     zeitstempel_spalten_ergaenzen()
     uuid_spalte_ergaenzen()
