@@ -1,6 +1,6 @@
-
 import sqlite3
 import uuid
+import re
 from datetime import datetime, timezone
 
 
@@ -617,6 +617,50 @@ def instrumente_eines_videos_lesen(video_id):
     finally:
         verbindung.close()
 
+def instrument_aus_titel_erkennen(titel):
+    if not titel:
+        return None
+
+    titel = titel.casefold()
+
+    instrument_suchbegriffe = {
+        "Geige": [
+            r"\bgeige\b",
+            r"\bvioline\b",
+            r"\bviolin\b",
+            r"\bfiddle\b",
+        ],
+        "Banjo": [
+            r"\bbanjo\b",
+        ],
+        "Klavier / Keyboard": [
+            r"\bklavier\b",
+            r"\bpiano\b",
+            r"\bkeyboard\b",
+            r"\bkeyboards\b",
+        ],
+        "Gitarre": [
+            r"\bgitarre\b",
+            r"\bguitar\b",
+        ],
+        "Ukulele": [
+            r"\bukulele\b",
+            r"\buke\b",
+        ],
+    }
+
+    gefundene_instrumente = []
+
+    for instrument, suchbegriffe in instrument_suchbegriffe.items():
+        for suchbegriff in suchbegriffe:
+            if re.search(suchbegriff, titel):
+                gefundene_instrumente.append(instrument)
+                break
+
+    if len(gefundene_instrumente) == 1:
+        return gefundene_instrumente[0]
+
+    return None
 
 def instrument_zu_video_hinzufuegen(video_id, instrument):
     verbindung = datenbank_verbindung_herstellen()
