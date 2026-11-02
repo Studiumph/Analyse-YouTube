@@ -4,6 +4,9 @@ from database import (
     instrumente_eines_videos_lesen,
     instrument_zu_video_hinzufuegen,
     instrument_aus_video_entfernen,
+    musikrichtungen_eines_videos_lesen,
+    musikrichtung_zu_video_hinzufuegen,
+    musikrichtung_aus_video_entfernen,
 )
 
 uuid_spalte_ergaenzen()
@@ -50,3 +53,19 @@ print(instrument_aus_video_entfernen(video_id, "Geige"))
 
 print("\nAbschließende Instrumentliste:")
 print(instrumente_eines_videos_lesen(video_id))
+
+
+print("\nBisherige Musikrichtungen:")
+print(musikrichtungen_eines_videos_lesen(10))
+
+print("\nBluegrass hinzufügen:")
+print(musikrichtung_zu_video_hinzufuegen(10, "Bluegrass"))
+
+print("\nMusikrichtungen nach dem Hinzufügen:")
+print(musikrichtungen_eines_videos_lesen(10))
+
+print("\nBluegrass wieder entfernen:")
+print(musikrichtung_aus_video_entfernen(10, "Bluegrass"))
+
+print("\nAbschließende Musikrichtungen:")
+print(musikrichtungen_eines_videos_lesen(10))

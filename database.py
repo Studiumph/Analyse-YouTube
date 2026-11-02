@@ -475,6 +475,96 @@ def video_instrumente_tabelle_erstellen():
     finally:
         verbindung.close()
 
+
+def video_musikrichtungen_tabelle_erstellen():
+    verbindung = datenbank_verbindung_herstellen()
+    cursor = verbindung.cursor()
+
+    try:
+        cursor.execute("""
+            CREATE TABLE IF NOT EXISTS video_musikrichtungen (
+                video_musikrichtung_id INTEGER PRIMARY KEY AUTOINCREMENT,
+                video_id INTEGER NOT NULL,
+                musikrichtung TEXT NOT NULL CHECK (
+                    musikrichtung IN (
+                        'Bluegrass',
+                        'Country',
+                        'Folk / Traditional',
+                        'Klassik',
+                        'Jazz',
+                        'Blues',
+                        'Pop / Rock',
+                        'Sonstige'
+                    )
+                ),
+                FOREIGN KEY (video_id) REFERENCES videos(video_id),
+                UNIQUE (video_id, musikrichtung)
+            )
+        """)
+
+        verbindung.commit()
+
+    finally:
+        verbindung.close()
+
+def musikrichtungen_eines_videos_lesen(video_id):
+    verbindung = datenbank_verbindung_herstellen()
+
+    try:
+        cursor = verbindung.cursor()
+
+        cursor.execute("""
+            SELECT musikrichtung
+            FROM video_musikrichtungen
+            WHERE video_id = ?
+            ORDER BY musikrichtung
+        """, (video_id,))
+
+        return [zeile[0] for zeile in cursor.fetchall()]
+
+    finally:
+        verbindung.close()
+
+
+def musikrichtung_zu_video_hinzufuegen(video_id, musikrichtung):
+    verbindung = datenbank_verbindung_herstellen()
+
+    try:
+        cursor = verbindung.cursor()
+
+        cursor.execute("""
+            INSERT OR IGNORE INTO video_musikrichtungen (
+                video_id,
+                musikrichtung
+            )
+            VALUES (?, ?)
+        """, (video_id, musikrichtung))
+
+        verbindung.commit()
+        return cursor.rowcount > 0
+
+    finally:
+        verbindung.close()
+
+
+def musikrichtung_aus_video_entfernen(video_id, musikrichtung):
+    verbindung = datenbank_verbindung_herstellen()
+
+    try:
+        cursor = verbindung.cursor()
+
+        cursor.execute("""
+            DELETE FROM video_musikrichtungen
+            WHERE video_id = ?
+            AND musikrichtung = ?
+        """, (video_id, musikrichtung))
+
+        verbindung.commit()
+        return cursor.rowcount > 0
+
+    finally:
+        verbindung.close()
+
 def bestehende_instrumente_uebernehmen():
     verbindung = datenbank_verbindung_herstellen()
     cursor = verbindung.cursor()
@@ -573,3 +663,4 @@ def datenbank_initialisieren():
     youtube_id_eindeutig_machen()
     video_instrumente_tabelle_erstellen()
     bestehende_instrumente_uebernehmen()
+    video_musikrichtungen_tabelle_erstellen()
