@@ -501,7 +501,6 @@ def hauptmenue():
 
         elif befehl == "4":
             videos_anzeigen()
-
         elif befehl == "5":
             warteschlange_erneut_pruefen()
         elif befehl == "6":
