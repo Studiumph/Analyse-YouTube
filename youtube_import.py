@@ -2,7 +2,10 @@ import yt_dlp
 import csv
 import os
 from datetime import datetime, timezone
-from database import video_hinzufuegen
+from database import (
+    video_hinzufuegen,
+    youtube_id_aus_link_lesen,
+)
 from video_analyse import transkript_abrufen
 
 
@@ -185,6 +188,9 @@ def youtube_fehlerstatus_bestimmen(fehlertext):
 
 
 def video_metadaten_pruefen(video):
+    url = video["url"]
+    youtube_id = video.get("youtube_id") or youtube_id_aus_link_lesen(url)
+
     optionen = {
         "skip_download": True,
         "quiet": True,
@@ -194,17 +200,19 @@ def video_metadaten_pruefen(video):
 
     try:
         with yt_dlp.YoutubeDL(optionen) as ydl:
-            info = ydl.extract_info(video["url"], download=False)
+            info = ydl.extract_info(url, download=False)
 
         if info is None:
             return {
                 "verfuegbar": False,
+                "youtube_id": youtube_id,
+                "status": "unbekannter_fehler",
                 "grund": "Keine Videoinformationen erhalten.",
             }
 
         return {
             "verfuegbar": True,
-            "youtube_id": info.get("id"),
+            "youtube_id": info.get("id") or youtube_id,
             "titel": info.get("title"),
             "kanal": info.get("channel") or info.get("uploader"),
             "grund": None,
@@ -215,6 +223,7 @@ def video_metadaten_pruefen(video):
 
         return {
             "verfuegbar": False,
+            "youtube_id": youtube_id,
             "status": youtube_fehlerstatus_bestimmen(fehlertext),
             "grund": fehlertext,
         }
@@ -490,7 +499,7 @@ def ausgewaehlte_videos_speichern(videos):
     print("BESTÄTIGUNG VOR DEM SPEICHERN")
     print("=" * 50)
     print(f"Du hast {len(videos)} Videos ausgewählt.")
-    print("Es werden nur die ausgewählten Videos gespeichert.")
+    print("Es werden nur erfolgreich geprüfte Videos gespeichert.")
     print("Es findet noch keine Analyse statt.")
 
     nicht_abrufbar = [
@@ -499,7 +508,7 @@ def ausgewaehlte_videos_speichern(videos):
     ]
     nicht_geprueft = [
         video for video in videos
-        if video.get("status") == "nicht_geprueft"
+        if video.get("verfuegbar") is None
     ]
 
     if nicht_abrufbar:
@@ -508,18 +517,26 @@ def ausgewaehlte_videos_speichern(videos):
     if nicht_geprueft:
         print(f"Noch nicht geprüft: {len(nicht_geprueft)}")
 
+    abrufbare_videos = [
+        video for video in videos
+        if video.get("verfuegbar") is True
+    ]
+
+    print(f"Erfolgreich geprüft: {len(abrufbare_videos)}")
+
     bestaetigung = input(
-        "\nMöchtest du diese Videos wirklich speichern? (ja/nein): "
+        "\nMöchtest du diese Videos wirklich verarbeiten? (ja/nein): "
     ).strip().lower()
 
     if bestaetigung != "ja":
         print("Speichern abgebrochen. Die Datenbank wurde nicht verändert.")
         return
 
-    # Warteschlange vor dem Speichern aktualisieren.
+    # Fehlgeschlagene Videos aufnehmen und erfolgreiche entfernen.
     warteschlange_aktualisieren(videos)
 
-    for video in videos:
+    # Ausschließlich erfolgreich geprüfte Videos speichern.
+    for video in abrufbare_videos:
         video_hinzufuegen(
             video["url"],
             video.get("titel"),
@@ -691,6 +708,9 @@ def playlist_verarbeiten(url):
     warteschlange_aktualisieren(gepruefte_videos)
 
     for video in gepruefte_videos:
+        if video.get("verfuegbar") is not True:
+            continue
+
         video_hinzufuegen(
             video["url"],
             video.get("titel"),
