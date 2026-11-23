@@ -2,14 +2,15 @@ from database import (
     einzelnes_video_aus_datenbank_lesen,
     instrument_aus_titel_erkennen,
     instrument_zu_video_hinzufuegen,
+    transkript_speichern,
 )
 
 from youtube_transcript_api import YouTubeTranscriptApi
 
-def transkript_abrufen(youtube_id):
+def transkript_abrufen(youtube_id, video_id):
     """
     Sucht verfügbare Original-Untertitel auf Deutsch oder Englisch
-    und gibt das Transkript mit Zeitstempeln aus.
+    und speichert das Transkript mit Zeitstempeln in der Datenbank.
     """
 
     api = YouTubeTranscriptApi()
@@ -28,8 +29,13 @@ def transkript_abrufen(youtube_id):
 
         if len(passende_spuren) > 1:
             print("\nEs wurden mehrere Original-Untertitelspuren gefunden:")
+
             for nummer, spur in enumerate(passende_spuren, start=1):
-                art = "automatisch erstellt" if spur.is_generated else "manuell erstellt"
+                art = (
+                    "automatisch erstellt"
+                    if spur.is_generated
+                    else "manuell erstellt"
+                )
                 print(f"{nummer}. {spur.language} ({spur.language_code}, {art})")
 
             print("Die passende Originalsprache muss noch ausgewählt werden.")
@@ -37,8 +43,15 @@ def transkript_abrufen(youtube_id):
 
         spur = passende_spuren[0]
 
-        print("\nOriginalsprache:", spur.language)
-        print("Untertitelart:", "automatisch erstellt" if spur.is_generated else "manuell erstellt")
+        sprache = spur.language
+        untertitelart = (
+            "automatisch"
+            if spur.is_generated
+            else "manuell"
+        )
+
+        print("\nOriginalsprache:", sprache)
+        print("Untertitelart:", untertitelart)
 
         transkript = spur.fetch()
 
@@ -47,6 +60,13 @@ def transkript_abrufen(youtube_id):
 
         for eintrag in transkript:
             print(f"[{eintrag.start:.1f}s] {eintrag.text}")
+
+        transkript_speichern(
+            video_id,
+            sprache,
+            untertitelart,
+            transkript,
+        )
 
     except Exception as fehler:
         print("\nTranskript konnte nicht abgerufen werden:")
@@ -78,7 +98,7 @@ def video_analysieren(video_id):
     else:
         print("Kein eindeutiges Instrument im Titel erkannt.")
 
-    transkript_abrufen(youtube_id)
+    transkript_abrufen(youtube_id, video_id)
 
 
 if __name__ == "__main__":

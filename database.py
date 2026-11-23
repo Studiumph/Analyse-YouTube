@@ -773,6 +773,68 @@ def beobachtung_hinzufuegen(
     finally:
         verbindung.close()
 
+def transkripte_tabelle_erstellen():
+    verbindung = datenbank_verbindung_herstellen()
+    cursor = verbindung.cursor()
+
+    try:
+        cursor.execute("""
+            CREATE TABLE IF NOT EXISTS transkripte (
+                transkript_id INTEGER PRIMARY KEY AUTOINCREMENT,
+                video_id INTEGER NOT NULL,
+                sprache TEXT NOT NULL,
+                untertitelart TEXT NOT NULL,
+                text TEXT NOT NULL,
+                startzeit REAL NOT NULL,
+                endzeit REAL NOT NULL,
+                FOREIGN KEY (video_id) REFERENCES videos(video_id),
+                UNIQUE (video_id, sprache, startzeit, endzeit)
+            )
+        """)
+
+        verbindung.commit()
+        print("Transkripttabelle wurde überprüft.")
+
+    finally:
+        verbindung.close()
+
+def transkript_speichern(
+    video_id,
+    sprache,
+    untertitelart,
+    transkript
+):
+    verbindung = datenbank_verbindung_herstellen()
+    cursor = verbindung.cursor()
+
+    try:
+        for eintrag in transkript:
+            cursor.execute("""
+                INSERT OR IGNORE INTO transkripte (
+                    video_id,
+                    sprache,
+                    untertitelart,
+                    text,
+                    startzeit,
+                    endzeit
+                )
+                VALUES (?, ?, ?, ?, ?, ?)
+            """, (
+                video_id,
+                sprache,
+                untertitelart,
+                eintrag.text,
+                eintrag.start,
+                eintrag.start + eintrag.duration
+            ))
+
+        verbindung.commit()
+        print("Transkript wurde in der Datenbank gespeichert.")
+
+    finally:
+        verbindung.close()
+        
+
 def datenbank_initialisieren():
     videos_tabelle_erstellen()
     beobachtungen_tabelle_erstellen()
@@ -784,3 +846,4 @@ def datenbank_initialisieren():
     video_instrumente_tabelle_erstellen()
     bestehende_instrumente_uebernehmen()
     video_musikrichtungen_tabelle_erstellen()
+    transkripte_tabelle_erstellen()
