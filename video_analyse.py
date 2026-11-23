@@ -3,6 +3,7 @@ from database import (
     instrument_aus_titel_erkennen,
     instrument_zu_video_hinzufuegen,
     transkript_speichern,
+    transkript_aus_datenbank_lesen,
 )
 
 from youtube_transcript_api import YouTubeTranscriptApi
@@ -107,7 +108,64 @@ def transkript_abrufen(youtube_id, video_id):
     except Exception as fehler:
         print("\nTranskript konnte nicht abgerufen werden:")
         print(fehler)
-        
+
+
+def analyse_daten_vorbereiten(video_id):
+    """
+    Bereitet Regelwerk, Videoinformationen und Transkript
+    für die spätere Übergabe an die KI vor.
+    """
+
+    # Videodaten aus der Datenbank laden.
+    video, beobachtungen = einzelnes_video_aus_datenbank_lesen(video_id)
+
+    if video is None:
+        print(f"Kein Video mit der Datenbank-ID {video_id} gefunden.")
+        return None
+
+    titel = video[4]
+    youtube_id = video[3]
+
+    # Regelwerk aus der Markdown-Datei laden.
+    try:
+        with open("analyse_regelwerk.md", "r", encoding="utf-8") as datei:
+            regelwerk = datei.read()
+
+    except FileNotFoundError:
+        print("Die Datei analyse_regelwerk.md wurde nicht gefunden.")
+        return None
+
+    # Gespeichertes Transkript laden.
+    transkript_abschnitte = transkript_aus_datenbank_lesen(video_id)
+
+    if not transkript_abschnitte:
+        print("Kein gespeichertes Transkript für dieses Video gefunden.")
+        return None
+
+    # Transkriptabschnitte zu einem Text zusammensetzen.
+    transkript_text = "\n".join(
+        f"[{startzeit:.1f}s] {text}"
+        for sprache, untertitelart, text, startzeit, endzeit
+        in transkript_abschnitte
+    )
+
+    # Alle Informationen zusammenstellen.
+    analyse_daten = {
+        "video_id": video_id,
+        "youtube_id": youtube_id,
+        "titel": titel,
+        "regelwerk": regelwerk,
+        "transkript": transkript_text,
+    }
+
+    print("\nAnalysedaten erfolgreich vorbereitet.")
+    print("Videotitel:", titel)
+    print("Transkriptabschnitte:", len(transkript_abschnitte))
+    print("Regelwerk-Zeichen:", len(regelwerk))
+    print("Transkript-Zeichen:", len(transkript_text))
+
+    return analyse_daten
+
 def video_analysieren(video_id):
     """
     Analysiert ein gespeichertes YouTube-Video.
