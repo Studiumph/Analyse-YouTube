@@ -1,6 +1,7 @@
 from database import einzelnes_video_aus_datenbank_lesen
 from video_analyse import transkript_abrufen
 from database import transkript_aus_datenbank_lesen
+from video_analyse import analyse_daten_vorbereiten
 
 
 video_id = 42
@@ -46,3 +47,24 @@ def test_transkript_aus_datenbank_lesen():
 
 
 test_transkript_aus_datenbank_lesen()
+
+
+# Test: Analysedaten für die KI vorbereiten
+
+def test_analyse_daten_vorbereiten():
+    video_id = 42
+
+    daten = analyse_daten_vorbereiten(video_id)
+
+    assert daten is not None
+    assert daten["video_id"] == video_id
+    assert daten["youtube_id"] == "VP421aCL-5s"
+    assert daten["titel"]
+    assert daten["regelwerk"]
+    assert daten["transkript"]
+
+    print("\nVorbereitungstest erfolgreich.")
+
+
+test_analyse_daten_vorbereiten()
+
