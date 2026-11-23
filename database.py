@@ -835,8 +835,31 @@ def transkript_speichern(
 
     finally:
         verbindung.close()
-        
 
+def transkript_aus_datenbank_lesen(video_id):
+    """Liest alle gespeicherten Transkriptabschnitte eines Videos."""
+    verbindung = datenbank_verbindung_herstellen()
+
+    try:
+        cursor = verbindung.cursor()
+
+        cursor.execute("""
+            SELECT
+                sprache,
+                untertitelart,
+                text,
+                startzeit,
+                endzeit
+            FROM transkripte
+            WHERE video_id = ?
+            ORDER BY startzeit
+        """, (video_id,))
+
+        return cursor.fetchall()
+
+    finally:
+        verbindung.close()
+        
 def analysen_tabelle_erstellen():
     """Speichert den automatisierten Analyselauf eines Videos."""
     verbindung = datenbank_verbindung_herstellen()
