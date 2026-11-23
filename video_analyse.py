@@ -9,10 +9,11 @@ from youtube_transcript_api import YouTubeTranscriptApi
 
 def transkript_abrufen(youtube_id, video_id):
     """
-    Sucht verfügbare Original-Untertitel auf Deutsch oder Englisch
-    und speichert das Transkript mit Zeitstempeln in der Datenbank.
+    Sucht Original-Untertitel auf Deutsch oder Englisch.
+    Manuell erstellte Untertitel werden bevorzugt.
+    Wenn keine manuellen Untertitel verfügbar sind,
+    werden automatisch erstellte verwendet.
     """
-
     api = YouTubeTranscriptApi()
 
     try:
@@ -24,33 +25,68 @@ def transkript_abrufen(youtube_id, video_id):
         ]
 
         if not passende_spuren:
-            print("\nKein Originaltranskript auf Deutsch oder Englisch verfügbar.")
+            print(
+                "\nKein Originaltranskript auf Deutsch oder Englisch verfügbar."
+            )
             return
 
-        if len(passende_spuren) > 1:
-            print("\nEs wurden mehrere Original-Untertitelspuren gefunden:")
+        # Manuelle Untertitel bevorzugen.
+        manuelle_spuren = [
+            spur for spur in passende_spuren
+            if not spur.is_generated
+        ]
 
-            for nummer, spur in enumerate(passende_spuren, start=1):
-                art = (
-                    "automatisch erstellt"
-                    if spur.is_generated
-                    else "manuell erstellt"
-                )
-                print(f"{nummer}. {spur.language} ({spur.language_code}, {art})")
+        if manuelle_spuren:
+            auswahl = manuelle_spuren
+            print("\nManuell erstellte Untertitel werden bevorzugt.")
+        else:
+            auswahl = passende_spuren
+            print(
+                "\nKeine manuellen Untertitel gefunden. "
+                "Automatische Untertitel werden verwendet."
+            )
 
-            print("Die passende Originalsprache muss noch ausgewählt werden.")
-            return
+        # Deutsch gegenüber Englisch bevorzugen.
+        deutsche_spuren = [
+            spur for spur in auswahl
+            if spur.language_code.split("-")[0] == "de"
+        ]
 
-        spur = passende_spuren[0]
+        if deutsche_spuren:
+            auswahl = deutsche_spuren
+
+        if len(auswahl) > 1:
+            print("\nMehrere gleichrangige Untertitelspuren gefunden:")
+
+            for nummer, spur in enumerate(auswahl, start=1):
+                print(f"{nummer}. {spur.language} ({spur.language_code})")
+
+            print("Bitte die passende Spur auswählen.")
+
+            while True:
+                eingabe = input("Deine Auswahl: ").strip()
+
+                try:
+                    nummer = int(eingabe)
+
+                    if 1 <= nummer <= len(auswahl):
+                        spur = auswahl[nummer - 1]
+                        break
+
+                except ValueError:
+                    pass
+
+                print("Bitte eine gültige Nummer eingeben.")
+
+        else:
+            spur = auswahl[0]
 
         sprache = spur.language
         untertitelart = (
-            "automatisch"
-            if spur.is_generated
-            else "manuell"
+            "automatisch" if spur.is_generated else "manuell"
         )
 
-        print("\nOriginalsprache:", sprache)
+        print("\nAusgewählte Originalsprache:", sprache)
         print("Untertitelart:", untertitelart)
 
         transkript = spur.fetch()
@@ -71,7 +107,7 @@ def transkript_abrufen(youtube_id, video_id):
     except Exception as fehler:
         print("\nTranskript konnte nicht abgerufen werden:")
         print(fehler)
-
+        
 def video_analysieren(video_id):
     """
     Analysiert ein gespeichertes YouTube-Video.
