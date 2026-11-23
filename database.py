@@ -253,15 +253,12 @@ def youtube_id_eindeutig_machen():
 
 
 
-
-
-
 def video_hinzufuegen(url, titel=None, kanal=None):
     youtube_id = youtube_id_aus_link_lesen(url)
 
     if youtube_id is None:
         print("Kein gültiger einzelner YouTube-Videolink.")
-        return
+        return None
 
     verbindung = datenbank_verbindung_herstellen()
     cursor = verbindung.cursor()
@@ -275,12 +272,15 @@ def video_hinzufuegen(url, titel=None, kanal=None):
         vorhandenes_video = cursor.fetchone()
 
         if vorhandenes_video:
+            video_id = vorhandenes_video[0]
+
             print(
                 "Dieses Video ist bereits gespeichert. "
                 "Datenbank-ID:",
-                vorhandenes_video[0]
+                video_id
             )
-            return
+
+            return video_id
 
         hinzugefuegt_am = aktuellen_utc_zeitstempel_lesen()
         neue_uuid = str(uuid.uuid4())
@@ -306,16 +306,18 @@ def video_hinzufuegen(url, titel=None, kanal=None):
 
         verbindung.commit()
 
+        video_id = cursor.lastrowid
+
         print(
             "Video wurde gespeichert. Datenbank-ID:",
-            cursor.lastrowid
+            video_id
         )
 
-    except sqlite3.IntegrityError:
-        print(
-            "Das Video konnte nicht gespeichert werden, "
-            "möglicherweise ist der Link bereits vorhanden."
-        )
+        return video_id
+
+    except sqlite3.IntegrityError as fehler:
+        print("Das Video konnte nicht gespeichert werden:", fehler)
+        return None
 
     finally:
         verbindung.close()

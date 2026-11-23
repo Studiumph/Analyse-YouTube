@@ -2,8 +2,8 @@ import yt_dlp
 import csv
 import os
 from datetime import datetime, timezone
-
 from database import video_hinzufuegen
+from video_analyse import transkript_abrufen
 
 
 def playlist_auslesen(url):
@@ -407,33 +407,77 @@ def warteschlange_erneut_pruefen(
 
         metadaten = video_metadaten_pruefen(video)
         ergebnis = {**video, **metadaten}
-        gepruefte_videos.append(ergebnis)
-
-        status = ergebnis.get("status")
 
         if ergebnis.get("verfuegbar") is True:
             print("Status: abrufbar")
             print(f"Titel: {ergebnis.get('titel') or 'Unbekannt'}")
 
+            try:
+                url = ergebnis.get("url") or (
+                    f"https://www.youtube.com/watch?v={ergebnis['youtube_id']}"
+                )
+
+                video_id = video_hinzufuegen(
+                    url,
+                    ergebnis.get("titel"),
+                    ergebnis.get("kanal"),
+                )
+
+                if video_id is None:
+                    raise RuntimeError(
+                        "Das Video konnte nicht in der Datenbank gespeichert werden."
+                    )
+
+                print("\nRufe das Transkript ab ...")
+                transkript_abrufen(
+                    ergebnis["youtube_id"],
+                    video_id,
+                )
+
+                print("Videoimport abgeschlossen.")
+
+            except Exception as fehler:
+                ergebnis["verfuegbar"] = False
+                ergebnis["status"] = "datenbank_fehler"
+                ergebnis["grund"] = str(fehler)
+
+                print("Import fehlgeschlagen:")
+                print(fehler)
+
         else:
-            print(f"Status: {status or 'unbekannter_fehler'}")
+            print(
+                f"Status: {ergebnis.get('status') or 'unbekannter_fehler'}"
+            )
             print(f"Grund: {ergebnis.get('grund') or 'Unbekannt'}")
 
-        if status in ("bot_pruefung", "rate_limit"):
+        gepruefte_videos.append(ergebnis)
+
+        # Warteschlange nach jedem Video aktualisieren.
+        # So bleiben bereits erfolgreich importierte Videos auch
+        # bei einem späteren Abbruch aus der Warteschlange entfernt.
+        warteschlange_aktualisieren(
+            [ergebnis],
+            dateipfad=dateipfad,
+        )
+
+        if ergebnis.get("status") in ("bot_pruefung", "rate_limit"):
             print(
                 "Schutzmeldung erkannt. "
                 "Weitere Einzelabrufe werden gestoppt."
             )
             break
 
-    # Nur tatsächlich geprüfte Videos aktualisieren.
-    # Erfolgreiche Videos werden entfernt; Fehler bleiben erhalten.
-    warteschlange_aktualisieren(
-        gepruefte_videos,
-        dateipfad=dateipfad,
+    erfolgreich = sum(
+        1 for video in gepruefte_videos
+        if video.get("verfuegbar") is True
     )
 
+    fehlgeschlagen = len(gepruefte_videos) - erfolgreich
+
     print("\nWiederholungsprüfung abgeschlossen.")
+    print(f"Erfolgreich importiert: {erfolgreich}")
+    print(f"Weiterhin in der Warteschlange: {fehlgeschlagen}")
+
     return gepruefte_videos
 
 
