@@ -837,6 +837,88 @@ def transkript_speichern(
         verbindung.close()
         
 
+def analysen_tabelle_erstellen():
+    """Speichert den automatisierten Analyselauf eines Videos."""
+    verbindung = datenbank_verbindung_herstellen()
+    cursor = verbindung.cursor()
+
+    cursor.execute("""
+        CREATE TABLE IF NOT EXISTS analysen (
+            analyse_id INTEGER PRIMARY KEY AUTOINCREMENT,
+            video_id INTEGER NOT NULL UNIQUE,
+            regelwerk_version TEXT NOT NULL DEFAULT '1.1',
+            status TEXT NOT NULL DEFAULT 'offen'
+                CHECK (status IN (
+                    'offen',
+                    'laeuft',
+                    'erfolgreich',
+                    'fehlgeschlagen'
+                )),
+            anbieter TEXT,
+            modell TEXT,
+            gestartet_am TEXT,
+            abgeschlossen_am TEXT,
+            fehler TEXT,
+            FOREIGN KEY (video_id)
+                REFERENCES videos(video_id)
+                ON DELETE CASCADE
+        )
+    """)
+
+    verbindung.commit()
+    verbindung.close()
+
+
+def analyse_ergebnisse_tabelle_erstellen():
+    """Speichert die 16 Einzelbewertungen einer Analyse."""
+    verbindung = datenbank_verbindung_herstellen()
+    cursor = verbindung.cursor()
+
+    cursor.execute("""
+        CREATE TABLE IF NOT EXISTS analyse_ergebnisse (
+            analyse_ergebnis_id INTEGER PRIMARY KEY AUTOINCREMENT,
+            analyse_id INTEGER NOT NULL,
+            kompetenz TEXT NOT NULL,
+            detailmerkmal TEXT NOT NULL,
+            ergebnis TEXT NOT NULL
+                CHECK (ergebnis IN (
+                    'Ja',
+                    'Nein',
+                    'Nicht beurteilbar'
+                )),
+            begruendung TEXT,
+            FOREIGN KEY (analyse_id)
+                REFERENCES analysen(analyse_id)
+                ON DELETE CASCADE,
+            UNIQUE (analyse_id, detailmerkmal)
+        )
+    """)
+
+    verbindung.commit()
+    verbindung.close()
+
+
+def analyse_fundstellen_tabelle_erstellen():
+    """Speichert Textbelege und Zeitangaben zu Einzelbewertungen."""
+    verbindung = datenbank_verbindung_herstellen()
+    cursor = verbindung.cursor()
+
+    cursor.execute("""
+        CREATE TABLE IF NOT EXISTS analyse_fundstellen (
+            fundstelle_id INTEGER PRIMARY KEY AUTOINCREMENT,
+            analyse_ergebnis_id INTEGER NOT NULL,
+            beleg_text TEXT NOT NULL,
+            startzeit REAL,
+            endzeit REAL,
+            FOREIGN KEY (analyse_ergebnis_id)
+                REFERENCES analyse_ergebnisse(analyse_ergebnis_id)
+                ON DELETE CASCADE
+        )
+    """)
+
+    verbindung.commit()
+    verbindung.close()
+
 def datenbank_initialisieren():
     videos_tabelle_erstellen()
     beobachtungen_tabelle_erstellen()
@@ -849,3 +931,7 @@ def datenbank_initialisieren():
     bestehende_instrumente_uebernehmen()
     video_musikrichtungen_tabelle_erstellen()
     transkripte_tabelle_erstellen()
+    analysen_tabelle_erstellen()
+    analyse_ergebnisse_tabelle_erstellen()
+    analyse_fundstellen_tabelle_erstellen()
+
