@@ -482,7 +482,110 @@ def diagramm_instrumente_erstellen():
 
     print("Diagramm 3 wurde erfolgreich erstellt.")
 
+def diagramm_musikrichtungen_erstellen():
+    """Erstellt ein Ringdiagramm zur Verteilung der Musikrichtungen."""
+
+    verbindung = sqlite3.connect(DATENBANK)
+    cursor = verbindung.cursor()
+
+    cursor.execute("""
+        SELECT musikrichtung, COUNT(DISTINCT video_id)
+        FROM video_musikrichtungen
+        GROUP BY musikrichtung
+    """)
+
+    daten = dict(cursor.fetchall())
+    verbindung.close()
+
+    musikrichtungen = [
+        "Bluegrass",
+        "Country",
+        "Folk / Traditional",
+        "Klassik",
+        "Jazz",
+        "Blues",
+        "Pop / Rock",
+        "Sonstige"
+    ]
+
+    werte = [daten.get(musikrichtung, 0) for musikrichtung in musikrichtungen]
+
+    # Musikrichtungen ohne Zuordnungen ausblenden
+    musikrichtungen_mit_videos = [
+        (musikrichtung, wert)
+        for musikrichtung, wert in zip(musikrichtungen, werte)
+        if wert > 0
+    ]
+
+    if not musikrichtungen_mit_videos:
+        print("Keine Musikrichtungszuordnungen vorhanden.")
+        return
+
+    musikrichtungen = [eintrag[0] for eintrag in musikrichtungen_mit_videos]
+    werte = [eintrag[1] for eintrag in musikrichtungen_mit_videos]
+
+    gesamt = sum(werte)
+
+    graustufen = [
+        "#333333", "#505050", "#696969", "#828282",
+        "#999999", "#adadad", "#c2c2c2", "#d6d6d6"
+    ]
+
+    fig, ax = plt.subplots(figsize=(9, 7))
+
+    ax.pie(
+        werte,
+        labels=None,
+        colors=graustufen[:len(werte)],
+        startangle=90,
+        wedgeprops={"width": 0.4, "edgecolor": "white"},
+        autopct=lambda prozent: (
+            f"{int(round(prozent * gesamt / 100))}\n({prozent:.1f} %)"
+        ),
+        pctdistance=0.8,
+        textprops={"fontsize": 10, "color": "white"}
+    )
+
+    # Gesamtzahl in der Mitte
+    ax.text(
+        0,
+        0,
+        f"{gesamt}\nZuordnungen",
+        ha="center",
+        va="center",
+        fontsize=16,
+        fontweight="bold"
+    )
+
+    ax.legend(
+        musikrichtungen,
+        title="Musikrichtungen",
+        loc="center left",
+        bbox_to_anchor=(1, 0.5)
+    )
+
+    ax.set_title(
+        "Verteilung der Musikrichtungen",
+        fontsize=14,
+        pad=15
+    )
+
+    plt.tight_layout()
+
+    AUSGABE_ORDNER.mkdir(exist_ok=True)
+
+    plt.savefig(
+        AUSGABE_ORDNER / "04_musikrichtungen.png",
+        dpi=300,
+        bbox_inches="tight"
+    )
+
+    plt.close()
+
+    print("Diagramm 4 wurde erfolgreich erstellt.")
+
 if __name__ == "__main__":
     diagramm_kernkompetenzen_erstellen()
     diagramm_detailmerkmale_erstellen()
     diagramm_instrumente_erstellen()
+    diagramm_musikrichtungen_erstellen()
