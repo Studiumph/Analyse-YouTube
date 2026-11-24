@@ -1,5 +1,6 @@
 import sqlite3
 from pathlib import Path
+from matplotlib.ticker import MaxNLocator
 
 import matplotlib.pyplot as plt
 
@@ -176,6 +177,7 @@ def diagramm_kernkompetenzen_erstellen():
     )
 
     ax.set_xlabel("Anzahl der Videos")
+    ax.xaxis.set_major_locator(MaxNLocator(integer=True))
     ax.set_ylabel("Kernkompetenz")
 
     ax.set_xlim(left=0)
