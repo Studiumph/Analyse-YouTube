@@ -173,6 +173,168 @@ def diagramm_kernkompetenzen_erstellen():
     print("Diagramm 1 wurde erfolgreich erstellt.")
     print(AUSGABE_ORDNER / "01_kernkompetenzen.png")
 
+def kernkompetenzen_alle_auswerten():
+    """Fasst alle drei Bewertungsoptionen je Video und Kernkompetenz zusammen."""
+
+    verbindung = sqlite3.connect(DATENBANK)
+
+    try:
+        daten = verbindung.execute("""
+            SELECT video_id, kompetenz, ergebnis
+            FROM beobachtungen
+            WHERE kompetenz != 'Blattspielen'
+        """).fetchall()
+    finally:
+        verbindung.close()
+
+    gruppiert = {}
+
+    for video_id, kompetenz, ergebnis in daten:
+        schluessel = (video_id, kompetenz)
+        gruppiert.setdefault(schluessel, []).append(ergebnis)
+
+    auswertung = {
+        kompetenz: {
+            "Ja": 0,
+            "Nein": 0,
+            "Nicht beurteilbar": 0
+        }
+        for kompetenz in KERNKOMPETENZEN
+    }
+
+    for (video_id, kompetenz), ergebnisse in gruppiert.items():
+
+        if kompetenz not in KERNKOMPETENZEN:
+            continue
+
+        if "Ja" in ergebnisse:
+            gesamt = "Ja"
+        elif "Nicht beurteilbar" in ergebnisse:
+            gesamt = "Nicht beurteilbar"
+        else:
+            gesamt = "Nein"
+
+        auswertung[kompetenz][gesamt] += 1
+
+    return auswertung
+
+def diagramm_bewertungsqualitaet_erstellen():
+    """Zeigt Ja, Nein und Nicht beurteilbar je Kernkompetenz."""
+
+    auswertung = kernkompetenzen_alle_auswerten()
+
+    kompetenzen = list(KERNKOMPETENZEN.keys())
+
+    ja_werte = [auswertung[k]["Ja"] for k in kompetenzen]
+    nein_werte = [auswertung[k]["Nein"] for k in kompetenzen]
+    nb_werte = [
+        auswertung[k]["Nicht beurteilbar"]
+        for k in kompetenzen
+    ]
+
+    gesamtwerte = [
+        ja + nein + nb
+        for ja, nein, nb in zip(ja_werte, nein_werte, nb_werte)
+    ]
+
+    fig, ax = plt.subplots(figsize=(11, 6))
+
+    # Gestapelte Balken
+    balken_ja = ax.barh(
+        kompetenzen,
+        ja_werte,
+        color="#555555",
+        label="Ja"
+    )
+
+    balken_nein = ax.barh(
+        kompetenzen,
+        nein_werte,
+        left=ja_werte,
+        color="#999999",
+        label="Nein"
+    )
+
+    balken_nb = ax.barh(
+        kompetenzen,
+        nb_werte,
+        left=[
+            ja + nein
+            for ja, nein in zip(ja_werte, nein_werte)
+        ],
+        color="#dddddd",
+        edgecolor="#555555",
+        hatch="///",
+        label="Nicht beurteilbar"
+    )
+
+    # Absolute Zahlen und Prozentwerte beschriften
+    for i, kompetenz in enumerate(kompetenzen):
+
+        gesamt = gesamtwerte[i]
+
+        if gesamt == 0:
+            continue
+
+        werte = [
+            ja_werte[i],
+            nein_werte[i],
+            nb_werte[i]
+        ]
+
+        start = 0
+
+        for j, wert in enumerate(werte):
+
+            if wert > 0:
+                prozent = wert / gesamt * 100
+
+                ax.text(
+                    start + wert / 2,
+                    i,
+                    f"{wert} ({prozent:.1f} %)",
+                    ha="center",
+                    va="center",
+                    fontsize=9,
+                    color="white" if j == 0 else "black"
+                )
+
+            start += wert
+
+    ax.set_title(
+        "Bewertungsqualität der Kernkompetenzen",
+        fontsize=14,
+        pad=15
+    )
+
+    ax.set_xlabel("Anzahl der Videos")
+    ax.set_ylabel("Kernkompetenz")
+    ax.xaxis.set_major_locator(MaxNLocator(integer=True))
+
+    ax.set_xlim(left=0)
+    ax.invert_yaxis()
+    ax.grid(axis="x", linestyle="--", alpha=0.4)
+    ax.set_axisbelow(True)
+
+    ax.legend(
+        title="Bewertung",
+        loc="lower right"
+    )
+
+    fig.tight_layout()
+
+    AUSGABE_ORDNER.mkdir(exist_ok=True)
+
+    fig.savefig(
+        AUSGABE_ORDNER / "05_bewertungsqualitaet.png",
+        dpi=300,
+        bbox_inches="tight"
+    )
+
+    plt.close(fig)
+
+    print("Diagramm 5 wurde erfolgreich erstellt.")
+    print(AUSGABE_ORDNER / "05_bewertungsqualitaet.png")
 
 def diagramm_detailmerkmale_erstellen():
     """Erstellt ein gestapeltes Balkendiagramm für die 16 Detailmerkmale."""
@@ -558,3 +720,4 @@ if __name__ == "__main__":
     diagramm_detailmerkmale_erstellen()
     diagramm_instrumente_erstellen()
     diagramm_musikrichtungen_erstellen()
+    diagramm_bewertungsqualitaet_erstellen()
