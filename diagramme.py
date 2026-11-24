@@ -205,5 +205,187 @@ def diagramm_kernkompetenzen_erstellen():
     print(AUSGABE_ORDNER / "01_kernkompetenzen.png")
 
 
+def diagramm_detailmerkmale_erstellen():
+    """Erstellt ein gestapeltes Balkendiagramm für die 16 Detailmerkmale."""
+
+    verbindung = sqlite3.connect(DATENBANK)
+    cursor = verbindung.cursor()
+
+    cursor.execute("""
+        SELECT video_id, kompetenz, detailmerkmal, ergebnis
+        FROM beobachtungen
+        WHERE kompetenz != 'Blattspielen'
+          AND detailmerkmal IS NOT NULL
+    """)
+
+    daten = cursor.fetchall()
+    verbindung.close()
+
+    reihenfolge = [
+        "Nach Gehör arbeiten",
+        "Rhythmus",
+        "Üben / Übestrategien",
+        "Technische Anforderungen des Instruments",
+        "Künstlerisches Ausdrucksvermögen"
+    ]
+
+    auswertung = {}
+
+    for video_id, kompetenz, detailmerkmal, ergebnis in daten:
+        schluessel = (kompetenz, detailmerkmal)
+
+        if schluessel not in auswertung:
+            auswertung[schluessel] = {}
+
+        auswertung[schluessel][video_id] = ergebnis
+
+    beschriftungen = []
+    ja_werte = []
+    nb_werte = []
+    ja_prozente = []
+    nb_prozente = []
+    positionen = []
+    gruppenpositionen = []
+
+    position = 0
+
+    for kompetenz in reihenfolge:
+        merkmale = sorted(
+            detailmerkmal
+            for k, detailmerkmal in auswertung
+            if k == kompetenz
+        )
+
+        if not merkmale:
+            continue
+
+        gruppenpositionen.append((position, kompetenz))
+        position += 1
+
+        for detailmerkmal in merkmale:
+            ergebnisse = auswertung[(kompetenz, detailmerkmal)]
+
+            ja = sum(1 for e in ergebnisse.values() if e == "Ja")
+            nein = sum(1 for e in ergebnisse.values() if e == "Nein")
+            nb = sum(
+                1 for e in ergebnisse.values()
+                if e == "Nicht beurteilbar"
+            )
+
+            gesamt = ja + nein + nb
+
+            if gesamt == 0:
+                continue
+
+            beschriftungen.append(detailmerkmal)
+            ja_werte.append(ja)
+            nb_werte.append(nb)
+
+            ja_prozente.append(ja / gesamt * 100)
+            nb_prozente.append(nb / gesamt * 100)
+
+            positionen.append(position)
+            position += 1
+
+        position += 0.7
+
+    fig, ax = plt.subplots(figsize=(16, 11))
+
+    balken_ja = ax.barh(
+        positionen,
+        ja_werte,
+        color="#555555",
+        label="Ja"
+    )
+
+    balken_nb = ax.barh(
+        positionen,
+        nb_werte,
+        left=ja_werte,
+        color="#dddddd",
+        edgecolor="#777777",
+        hatch="///",
+        label="Nicht beurteilbar"
+    )
+
+    # Beschriftungen innerhalb der Balkenabschnitte
+    for i, y in enumerate(positionen):
+
+        if ja_werte[i] > 0:
+            ax.text(
+                ja_werte[i] / 2,
+                y,
+                f"{ja_werte[i]} ({ja_prozente[i]:.1f} %)",
+                ha="center",
+                va="center",
+                fontsize=8,
+                color="white"
+            )
+
+        if nb_werte[i] > 0:
+            ax.text(
+                ja_werte[i] + nb_werte[i] / 2,
+                y,
+                f"{nb_werte[i]} ({nb_prozente[i]:.1f} %)",
+                ha="center",
+                va="center",
+                fontsize=8,
+                color="black"
+            )
+
+    # Kompetenzgruppen als Zwischenüberschriften
+    for y, kompetenz in gruppenpositionen:
+        ax.text(
+            -0.02,
+            y,
+            kompetenz,
+            transform=ax.get_yaxis_transform(),
+            ha="right",
+            va="center",
+            fontweight="bold",
+            fontsize=10
+        )
+
+    ax.set_yticks(positionen)
+    ax.set_yticklabels(beschriftungen, fontsize=9)
+
+    ax.set_xlabel("Anzahl der Videos")
+    ax.xaxis.set_major_locator(MaxNLocator(integer=True))
+
+    # X-Achse an der höchsten Gesamtzahl ausrichten
+    max_wert = max(
+        (ja + nb for ja, nb in zip(ja_werte, nb_werte)),
+        default=1
+    )
+
+    ax.set_xlim(0, max_wert)
+
+    ax.set_title(
+        "Bewertung der einzelnen Detailmerkmale",
+        fontsize=14,
+        pad=15
+    )
+
+    ax.invert_yaxis()
+    ax.legend(loc="lower right")
+
+    ax.grid(axis="x", linestyle="--", alpha=0.3)
+    ax.set_axisbelow(True)
+
+    plt.tight_layout()
+
+    AUSGABE_ORDNER.mkdir(exist_ok=True)
+
+    plt.savefig(
+        AUSGABE_ORDNER / "02_detailmerkmale.png",
+        dpi=300,
+        bbox_inches="tight"
+    )
+
+    plt.close()
+
+    print("Diagramm 2 wurde erfolgreich erstellt.")
+
 if __name__ == "__main__":
     diagramm_kernkompetenzen_erstellen()
+    diagramm_detailmerkmale_erstellen()
