@@ -386,6 +386,103 @@ def diagramm_detailmerkmale_erstellen():
 
     print("Diagramm 2 wurde erfolgreich erstellt.")
 
+def diagramm_instrumente_erstellen():
+    """Erstellt ein Ringdiagramm zur Verteilung der Instrumente."""
+
+    verbindung = sqlite3.connect(DATENBANK)
+    cursor = verbindung.cursor()
+
+    cursor.execute("""
+        SELECT instrument, COUNT(DISTINCT video_id)
+        FROM video_instrumente
+        GROUP BY instrument
+    """)
+
+    daten = dict(cursor.fetchall())
+    verbindung.close()
+
+    instrumente = [
+        "Geige",
+        "Banjo",
+        "Klavier / Keyboard",
+        "Gitarre",
+        "Ukulele"
+    ]
+
+    werte = [daten.get(instrument, 0) for instrument in instrumente]
+
+    # Instrumente ohne Zuordnungen ausblenden
+    instrumente_mit_videos = [
+        (instrument, wert)
+        for instrument, wert in zip(instrumente, werte)
+        if wert > 0
+    ]
+
+    if not instrumente_mit_videos:
+        print("Keine Instrumentenzuordnungen vorhanden.")
+        return
+
+    instrumente = [eintrag[0] for eintrag in instrumente_mit_videos]
+    werte = [eintrag[1] for eintrag in instrumente_mit_videos]
+
+    gesamt = sum(werte)
+
+    graustufen = ["#444444", "#666666", "#888888", "#aaaaaa", "#cccccc"]
+
+    fig, ax = plt.subplots(figsize=(9, 7))
+
+    ax.pie(
+        werte,
+        labels=None,
+        colors=graustufen[:len(werte)],
+        startangle=90,
+        wedgeprops={"width": 0.4, "edgecolor": "white"},
+        autopct=lambda prozent: (
+            f"{int(round(prozent * gesamt / 100))}\n({prozent:.1f} %)"
+        ),
+        pctdistance=0.8,
+        textprops={"fontsize": 10, "color": "white"}
+    )
+
+    # Gesamtzahl in der Mitte
+    ax.text(
+        0,
+        0,
+        f"{gesamt}\nVideos",
+        ha="center",
+        va="center",
+        fontsize=16,
+        fontweight="bold"
+    )
+
+    ax.legend(
+        instrumente,
+        title="Instrumente",
+        loc="center left",
+        bbox_to_anchor=(1, 0.5)
+    )
+
+    ax.set_title(
+        "Verteilung der Instrumente",
+        fontsize=14,
+        pad=15
+    )
+
+    plt.tight_layout()
+
+    AUSGABE_ORDNER.mkdir(exist_ok=True)
+
+    plt.savefig(
+        AUSGABE_ORDNER / "03_instrumente.png",
+        dpi=300,
+        bbox_inches="tight"
+    )
+
+    plt.close()
+
+    print("Diagramm 3 wurde erfolgreich erstellt.")
+
 if __name__ == "__main__":
     diagramm_kernkompetenzen_erstellen()
     diagramm_detailmerkmale_erstellen()
+    diagramm_instrumente_erstellen()
