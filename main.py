@@ -20,6 +20,7 @@ from youtube_import import (
     einzelnes_video_importieren,
     einzulesen_datei_abarbeiten,
 )
+import diagramme
 
 def kernkompetenzen_abfragen():
     kompetenzen = {
@@ -476,6 +477,8 @@ def hauptmenue():
         print("6 – Einzelnes Video anzeigen")
         print("7 – Video-Kategorien verwalten")
         print("8 – Eingabedatei abarbeiten")
+        print("9 – Analyse starten")
+        print("10 – Diagramme erneut ausgeben")
         print("Q – Beenden")
 
         befehl = input("\nWas möchtest du tun? ").strip().casefold()
@@ -509,6 +512,16 @@ def hauptmenue():
             video_kategorien_verwalten()
         elif befehl == "8":
             einzulesen_datei_abarbeiten()
+        elif befehl == "9":
+            print("\nDie automatische Videoanalyse ist noch nicht fertig programmiert.")
+            print("Diese Funktion wird zu einem späteren Zeitpunkt ergänzt.")    
+        elif befehl == "10":
+            diagramme.diagramm_kernkompetenzen_erstellen()
+            diagramme.diagramm_detailmerkmale_erstellen()
+            diagramme.diagramm_instrumente_erstellen()
+            diagramme.diagramm_musikrichtungen_erstellen()
+            diagramme.diagramm_bewertungsqualitaet_erstellen()
+            print("\nAlle fünf Diagramme wurden neu erstellt.")    
         elif befehl == "q":
             print("Programm beendet.")
             break
