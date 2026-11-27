@@ -987,6 +987,182 @@ def analysen_historie_ergaenzen():
         verbindung.execute("PRAGMA foreign_keys = ON")
         verbindung.close()
 
+def analyse_lauf_starten(video_id, anbieter=None, modell=None):
+    """Legt einen neuen Analyselauf für ein Video an."""
+
+    verbindung = datenbank_verbindung_herstellen()
+
+    try:
+        cursor = verbindung.execute("""
+            INSERT INTO analysen (
+                video_id,
+                regelwerk_version,
+                status,
+                anbieter,
+                modell,
+                gestartet_am
+            )
+            VALUES (?, '1.1', 'laeuft', ?, ?, ?)
+        """, (
+            video_id,
+            anbieter,
+            modell,
+            aktuellen_utc_zeitstempel_lesen()
+        ))
+
+        verbindung.commit()
+        return cursor.lastrowid
+
+    finally:
+        verbindung.close()
+
+def analyse_ergebnisse_speichern(analyse_id, bewertungen):
+    """Speichert die 16 Einzelbewertungen und ihre Fundstellen."""
+
+    kompetenzen = {
+        "1.1": "Nach Gehör arbeiten",
+        "1.2": "Nach Gehör arbeiten",
+        "2.1": "Rhythmus",
+        "2.2": "Rhythmus",
+        "3.1": "Üben / Übestrategien",
+        "3.2": "Üben / Übestrategien",
+        "3.3": "Üben / Übestrategien",
+        "4.1": "Technische Instrumentenanforderungen",
+        "4.2": "Technische Instrumentenanforderungen",
+        "4.3": "Technische Instrumentenanforderungen",
+        "4.4": "Technische Instrumentenanforderungen",
+        "5.1": "Künstlerischer Ausdruck",
+        "5.2": "Künstlerischer Ausdruck",
+        "5.3": "Künstlerischer Ausdruck",
+        "5.4": "Künstlerischer Ausdruck",
+        "5.5": "Künstlerischer Ausdruck"
+    }
+
+    verbindung = datenbank_verbindung_herstellen()
+
+    try:
+        cursor = verbindung.cursor()
+
+        for bewertung in bewertungen:
+            detailmerkmal = bewertung["detailmerkmal"]
+            kompetenz = kompetenzen[detailmerkmal]
+
+            cursor.execute("""
+                INSERT INTO analyse_ergebnisse (
+                    analyse_id,
+                    kompetenz,
+                    detailmerkmal,
+                    ergebnis,
+                    begruendung
+                )
+                VALUES (?, ?, ?, ?, ?)
+            """, (
+                analyse_id,
+                kompetenz,
+                detailmerkmal,
+                bewertung["ergebnis"],
+                bewertung["begruendung"]
+            ))
+
+            analyse_ergebnis_id = cursor.lastrowid
+
+            for fundstelle in bewertung["fundstellen"]:
+                cursor.execute("""
+                    INSERT INTO analyse_fundstellen (
+                        analyse_ergebnis_id,
+                        beleg_text,
+                        startzeit,
+                        endzeit
+                    )
+                    VALUES (?, ?, ?, ?)
+                """, (
+                    analyse_ergebnis_id,
+                    fundstelle["originaltext"],
+                    fundstelle["startzeit"],
+                    fundstelle["endzeit"]
+                ))
+
+        verbindung.commit()
+        return True
+
+    except Exception:
+        verbindung.rollback()
+        raise
+
+    finally:
+        verbindung.close()
+
+def analyse_lauf_abschliessen(analyse_id, status, fehler=None):
+    """Markiert einen Analyselauf als erfolgreich oder fehlgeschlagen."""
+
+    if status not in ("erfolgreich", "fehlgeschlagen"):
+        raise ValueError("Ungültiger Abschlussstatus.")
+
+    verbindung = datenbank_verbindung_herstellen()
+
+    try:
+        cursor = verbindung.execute("""
+            UPDATE analysen
+            SET
+                status = ?,
+                abgeschlossen_am = ?,
+                fehler = ?
+            WHERE analyse_id = ?
+        """, (
+            status,
+            aktuellen_utc_zeitstempel_lesen(),
+            fehler,
+            analyse_id
+        ))
+
+        verbindung.commit()
+
+        return cursor.rowcount == 1
+
+    finally:
+        verbindung.close()
+
+def video_bereits_erfolgreich_analysiert(video_id):
+    """Prüft, ob ein Video bereits erfolgreich analysiert wurde."""
+
+    verbindung = datenbank_verbindung_herstellen()
+
+    try:
+        cursor = verbindung.execute("""
+            SELECT EXISTS (
+                SELECT 1
+                FROM analysen
+                WHERE video_id = ?
+                AND status = 'erfolgreich'
+            )
+        """, (video_id,))
+
+        return bool(cursor.fetchone()[0])
+
+    finally:
+        verbindung.close()
+
+ def video_zuletzt_fehlgeschlagen(video_id):
+    """Prüft, ob der letzte Analyselauf fehlgeschlagen ist."""
+
+    verbindung = datenbank_verbindung_herstellen()
+
+    try:
+        cursor = verbindung.execute("""
+            SELECT status
+            FROM analysen
+            WHERE video_id = ?
+            ORDER BY analyse_id DESC
+            LIMIT 1
+        """, (video_id,))
+
+        ergebnis = cursor.fetchone()
+
+        return ergebnis is not None and ergebnis["status"] == "fehlgeschlagen"
+
+    finally:
+        verbindung.close()
+                      
 def analyse_ergebnisse_tabelle_erstellen():
     """Speichert die 16 Einzelbewertungen einer Analyse."""
     verbindung = datenbank_verbindung_herstellen()
