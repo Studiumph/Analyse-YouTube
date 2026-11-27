@@ -352,6 +352,13 @@ def video_analysieren(video_id):
         instrument_zu_video_hinzufuegen(video_id, instrument)
 
     transkript_abrufen(youtube_id, video_id)
+    analyse_daten = analyse_daten_vorbereiten(video_id)
+
+    if analyse_daten is None:
+        print("Die Analysedaten konnten nicht vorbereitet werden.")
+        return
+
+    print("\nDas Video ist bereit für die KI-Analyse.")
 
 if __name__ == "__main__":
     video_id = input("Bitte Datenbank-ID des Videos eingeben: ")
