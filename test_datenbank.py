@@ -1,71 +1,143 @@
-from database import (
-    datenbank_verbindung_herstellen,
-    uuid_spalte_ergaenzen,
-    instrumente_eines_videos_lesen,
-    instrument_zu_video_hinzufuegen,
-    instrument_aus_video_entfernen,
-    musikrichtungen_eines_videos_lesen,
-    musikrichtung_zu_video_hinzufuegen,
-    musikrichtung_aus_video_entfernen,
-)
 
-uuid_spalte_ergaenzen()
+import sqlite3
 
-verbindung = datenbank_verbindung_herstellen()
-cursor = verbindung.cursor()
-
-cursor.execute("""
-    SELECT video_id, titel, uuid
-    FROM videos
-    ORDER BY video_id
-""")
-
-print("UUID-Prüfung aller Videos:")
-
-for video_id, titel, video_uuid in cursor.fetchall():
-    print(video_id, titel, video_uuid)
-
-cursor.execute("""
-    SELECT COUNT(*)
-    FROM videos
-    WHERE uuid IS NULL OR uuid = ''
-""")
-
-print("\nVideos ohne UUID:", cursor.fetchone()[0])
-
-verbindung.close()
+import database
 
 
+def test_transkript_fehler_speichern(tmp_path, monkeypatch):
+    """Prüft, ob ein Transkriptfehler korrekt gespeichert wird."""
 
-video_id = 11
+    datenbank_pfad = tmp_path / "test_datenbank.db"
 
-print("\nBisherige Instrumente:")
-print(instrumente_eines_videos_lesen(video_id))
+    def test_verbindung_herstellen():
+        verbindung = sqlite3.connect(datenbank_pfad)
+        verbindung.execute("PRAGMA foreign_keys = ON")
+        return verbindung
 
-print("\nGeige hinzufügen:")
-print(instrument_zu_video_hinzufuegen(video_id, "Geige"))
+    monkeypatch.setattr(
+        database,
+        "datenbank_verbindung_herstellen",
+        test_verbindung_herstellen
+    )
 
-print("\nInstrumente nach dem Hinzufügen:")
-print(instrumente_eines_videos_lesen(video_id))
+    verbindung = test_verbindung_herstellen()
 
-print("\nGeige wieder entfernen:")
-print(instrument_aus_video_entfernen(video_id, "Geige"))
+    verbindung.execute("""
+        CREATE TABLE videos (
+            video_id INTEGER PRIMARY KEY
+        )
+    """)
+    verbindung.execute(
+        "INSERT INTO videos (video_id) VALUES (?)",
+        (1,)
+    )
+    verbindung.execute("""
+        CREATE TABLE transkript_fehler (
+            fehler_id INTEGER PRIMARY KEY AUTOINCREMENT,
+            video_id INTEGER NOT NULL,
+            fehlerart TEXT NOT NULL,
+            fehlermeldung TEXT NOT NULL,
+            aufgetreten_am TEXT NOT NULL,
+            status TEXT NOT NULL DEFAULT 'offen',
+            FOREIGN KEY (video_id)
+                REFERENCES videos(video_id)
+                ON DELETE CASCADE
+        )
+    """)
+    verbindung.commit()
+    verbindung.close()
 
-print("\nAbschließende Instrumentliste:")
-print(instrumente_eines_videos_lesen(video_id))
+    fehler_id = database.transkript_fehler_speichern(
+        1,
+        "Transkript nicht verfügbar",
+        "Für dieses Video wurde kein Transkript gefunden."
+    )
+
+    verbindung = test_verbindung_herstellen()
+
+    eintrag = verbindung.execute("""
+        SELECT video_id, fehlerart, fehlermeldung, status
+        FROM transkript_fehler
+        WHERE fehler_id = ?
+    """, (fehler_id,)).fetchone()
+
+    verbindung.close()
+
+    assert eintrag == (
+        1,
+        "Transkript nicht verfügbar",
+        "Für dieses Video wurde kein Transkript gefunden.",
+        "offen"
+    )
 
 
-print("\nBisherige Musikrichtungen:")
-print(musikrichtungen_eines_videos_lesen(10))
+def test_analyse_fehler_speichern(tmp_path, monkeypatch):
+    """Prüft, ob ein KI-Analysefehler samt KI-Antwort gespeichert wird."""
 
-print("\nBluegrass hinzufügen:")
-print(musikrichtung_zu_video_hinzufuegen(10, "Bluegrass"))
+    datenbank_pfad = tmp_path / "test_datenbank.db"
 
-print("\nMusikrichtungen nach dem Hinzufügen:")
-print(musikrichtungen_eines_videos_lesen(10))
+    def test_verbindung_herstellen():
+        verbindung = sqlite3.connect(datenbank_pfad)
+        verbindung.execute("PRAGMA foreign_keys = ON")
+        return verbindung
 
-print("\nBluegrass wieder entfernen:")
-print(musikrichtung_aus_video_entfernen(10, "Bluegrass"))
+    monkeypatch.setattr(
+        database,
+        "datenbank_verbindung_herstellen",
+        test_verbindung_herstellen
+    )
 
-print("\nAbschließende Musikrichtungen:")
-print(musikrichtungen_eines_videos_lesen(10))
+    verbindung = test_verbindung_herstellen()
+
+    verbindung.execute("""
+        CREATE TABLE videos (
+            video_id INTEGER PRIMARY KEY
+        )
+    """)
+    verbindung.execute(
+        "INSERT INTO videos (video_id) VALUES (?)",
+        (1,)
+    )
+    verbindung.execute("""
+        CREATE TABLE analyse_fehler (
+            fehler_id INTEGER PRIMARY KEY AUTOINCREMENT,
+            video_id INTEGER NOT NULL,
+            fehlerart TEXT NOT NULL,
+            fehlermeldung TEXT NOT NULL,
+            ki_antwort TEXT,
+            aufgetreten_am TEXT NOT NULL,
+            status TEXT NOT NULL DEFAULT 'offen',
+            FOREIGN KEY (video_id)
+                REFERENCES videos(video_id)
+                ON DELETE CASCADE
+        )
+    """)
+    verbindung.commit()
+    verbindung.close()
+
+    ki_antwort = '{"ergebnis": "unvollständig"}'
+
+    fehler_id = database.analyse_fehler_speichern(
+        1,
+        "Ungültige KI-Antwort",
+        "Die KI-Antwort entspricht nicht dem erwarteten JSON-Format.",
+        ki_antwort
+    )
+
+    verbindung = test_verbindung_herstellen()
+
+    eintrag = verbindung.execute("""
+        SELECT video_id, fehlerart, fehlermeldung, ki_antwort, status
+        FROM analyse_fehler
+        WHERE fehler_id = ?
+    """, (fehler_id,)).fetchone()
+
+    verbindung.close()
+
+    assert eintrag == (
+        1,
+        "Ungültige KI-Antwort",
+        "Die KI-Antwort entspricht nicht dem erwarteten JSON-Format.",
+        ki_antwort,
+        "offen"
+    )

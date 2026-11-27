@@ -992,6 +992,66 @@ def analyse_fehler_tabelle_erstellen():
     finally:
         verbindung.close()
 
+def transkript_fehler_speichern(video_id, fehlerart, fehlermeldung):
+    """Speichert einen Fehler beim Transkriptabruf."""
+    verbindung = datenbank_verbindung_herstellen()
+
+    try:
+        cursor = verbindung.execute("""
+            INSERT INTO transkript_fehler (
+                video_id,
+                fehlerart,
+                fehlermeldung,
+                aufgetreten_am
+            )
+            VALUES (?, ?, ?, ?)
+        """, (
+            video_id,
+            fehlerart,
+            fehlermeldung,
+            aktuellen_utc_zeitstempel_lesen()
+        ))
+
+        verbindung.commit()
+        return cursor.lastrowid
+
+    finally:
+        verbindung.close()
+
+
+def analyse_fehler_speichern(
+    video_id,
+    fehlerart,
+    fehlermeldung,
+    ki_antwort=None
+):
+    """Speichert einen Fehler bei der KI-Analyse."""
+    verbindung = datenbank_verbindung_herstellen()
+
+    try:
+        cursor = verbindung.execute("""
+            INSERT INTO analyse_fehler (
+                video_id,
+                fehlerart,
+                fehlermeldung,
+                ki_antwort,
+                aufgetreten_am
+            )
+            VALUES (?, ?, ?, ?, ?)
+        """, (
+            video_id,
+            fehlerart,
+            fehlermeldung,
+            ki_antwort,
+            aktuellen_utc_zeitstempel_lesen()
+        ))
+
+        verbindung.commit()
+        return cursor.lastrowid
+
+    finally:
+        verbindung.close()
+
 def datenbank_initialisieren():
     videos_tabelle_erstellen()
     beobachtungen_tabelle_erstellen()
