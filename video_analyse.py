@@ -10,6 +10,120 @@ from database import (
 
 from youtube_transcript_api import YouTubeTranscriptApi
 
+KI_JSON_SCHEMA = {
+    "bewertungen": [
+        {
+            "detailmerkmal": "1.1",
+            "ergebnis": "Ja | Nein | Nicht beurteilbar",
+            "begruendung": "Kurze inhaltliche Begründung",
+            "fundstellen": [
+                {
+                    "startzeit": 0.0,
+                    "endzeit": 5.0,
+                    "originaltext": "Wörtlicher Text aus dem Transkript"
+                }
+            ]
+        }
+    ]
+}
+
+def ki_antwort_validieren(ki_antwort):
+    """Prüft, ob die KI-Antwort alle 16 Detailmerkmale korrekt enthält."""
+
+    import json
+    import math
+
+    erwartete_merkmale = {
+        "1.1", "1.2",
+        "2.1", "2.2",
+        "3.1", "3.2", "3.3",
+        "4.1", "4.2", "4.3", "4.4",
+        "5.1", "5.2", "5.3", "5.4", "5.5"
+    }
+
+    erlaubte_ergebnisse = {
+        "Ja",
+        "Nein",
+        "Nicht beurteilbar"
+    }
+
+    try:
+        daten = json.loads(ki_antwort)
+    except (json.JSONDecodeError, TypeError):
+        return None, "Die KI-Antwort enthält kein gültiges JSON."
+
+    if not isinstance(daten, dict) or "bewertungen" not in daten:
+        return None, "Der Schlüssel 'bewertungen' fehlt."
+
+    bewertungen = daten["bewertungen"]
+
+    if not isinstance(bewertungen, list):
+        return None, "'bewertungen' muss eine Liste sein."
+
+    vorhandene_merkmale = set()
+
+    for bewertung in bewertungen:
+        if not isinstance(bewertung, dict):
+            return None, "Ein Bewertungseintrag ist kein gültiges Objekt."
+
+        merkmal = bewertung.get("detailmerkmal")
+
+        if merkmal not in erwartete_merkmale:
+            return None, f"Unbekanntes Detailmerkmal: {merkmal}"
+
+        if merkmal in vorhandene_merkmale:
+            return None, f"Detailmerkmal {merkmal} wurde doppelt bewertet."
+
+        vorhandene_merkmale.add(merkmal)
+
+        if bewertung.get("ergebnis") not in erlaubte_ergebnisse:
+            return None, f"Ungültiges Ergebnis bei Detailmerkmal {merkmal}."
+
+        if not isinstance(bewertung.get("begruendung"), str) or not bewertung["begruendung"].strip():
+            return None, f"Begründung bei Detailmerkmal {merkmal} fehlt."
+
+        fundstellen = bewertung.get("fundstellen")
+
+        if not isinstance(fundstellen, list):
+            return None, f"Fundstellen bei Detailmerkmal {merkmal} sind ungültig."
+
+        if bewertung["ergebnis"] == "Ja" and not fundstellen:
+            return None, f"Bei Detailmerkmal {merkmal} fehlt eine Fundstelle."
+
+        for fundstelle in fundstellen:
+            if not isinstance(fundstelle, dict):
+                return None, f"Ungültige Fundstelle bei Detailmerkmal {merkmal}."
+
+            start = fundstelle.get("startzeit")
+            ende = fundstelle.get("endzeit")
+            originaltext = fundstelle.get("originaltext")
+
+            if (
+                isinstance(start, bool)
+                or not isinstance(start, (int, float))
+                or not math.isfinite(start)
+                or start < 0
+            ):
+                return None, f"Ungültige Startzeit bei Detailmerkmal {merkmal}."
+
+            if (
+                isinstance(ende, bool)
+                or not isinstance(ende, (int, float))
+                or not math.isfinite(ende)
+                or ende < start
+            ):
+                return None, f"Ungültige Endzeit bei Detailmerkmal {merkmal}."
+
+            if not isinstance(originaltext, str) or not originaltext.strip():
+                return None, f"Originaltext bei Detailmerkmal {merkmal} fehlt."
+
+    fehlende_merkmale = erwartete_merkmale - vorhandene_merkmale
+
+    if fehlende_merkmale:
+        return None, f"Diese Detailmerkmale fehlen: {', '.join(sorted(fehlende_merkmale))}"
+
+    return daten["bewertungen"], None
+
 def transkript_abrufen(youtube_id, video_id):
     """
     Sucht Original-Untertitel auf Deutsch oder Englisch.
