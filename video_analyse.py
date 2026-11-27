@@ -177,6 +177,23 @@ def analyse_daten_vorbereiten(video_id):
 
     return analyse_daten
 
+def analyse_fehler_protokollieren(
+    video_id,
+    fehlerart,
+    fehlermeldung,
+    ki_antwort=None
+):
+    """Speichert einen Fehler bei der KI-Analyse."""
+
+    analyse_fehler_speichern(
+        video_id,
+        fehlerart,
+        fehlermeldung,
+        ki_antwort
+    )
+
+    print("\nFehler bei der KI-Analyse wurde protokolliert.")
+
 def video_analysieren(video_id):
     """
     Analysiert ein gespeichertes YouTube-Video.
