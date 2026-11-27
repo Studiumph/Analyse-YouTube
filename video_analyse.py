@@ -6,6 +6,8 @@ from database import (
     transkript_aus_datenbank_lesen,
     transkript_fehler_speichern,
     analyse_fehler_speichern,
+    video_bereits_erfolgreich_analysiert,
+    video_zuletzt_fehlgeschlagen,
 )
 
 from youtube_transcript_api import YouTubeTranscriptApi
@@ -310,34 +312,35 @@ def analyse_fehler_protokollieren(
     print("\nFehler bei der KI-Analyse wurde protokolliert.")
 
 def video_analysieren(video_id):
-    """
-    Analysiert ein gespeichertes YouTube-Video.
-    """
+    """Bereitet ein Video für die Analyse vor."""
 
-    video, beobachtungen = einzelnes_video_aus_datenbank_lesen(video_id)
-
-    if video is None:
-        print(f"Kein Video mit der Datenbank-ID {video_id} gefunden.")
+    if video_bereits_erfolgreich_analysiert(video_id):
+        print("Dieses Video wurde bereits erfolgreich analysiert.")
+        print("Es wird übersprungen.")
         return
 
-    titel = video[4]
-    youtube_id = video[3]
+    if video_zuletzt_fehlgeschlagen(video_id):
+        antwort = input(
+            "Die letzte Analyse ist fehlgeschlagen. "
+            "Möchtest du einen neuen Versuch starten? (j/n): "
+        ).strip().lower()
 
-    print("\nVideoanalyse")
-    print("=" * 50)
-    print("Titel:", titel)
+        if antwort not in ("j", "ja"):
+            print("Video wird übersprungen.")
+            return
+
+    video = einzelnes_video_aus_datenbank_lesen(video_id)
+
+    if not video:
+        print("Video wurde nicht gefunden.")
+        return
+
+    titel = video["titel"]
+    youtube_id = video["youtube_id"]
 
     instrument = instrument_aus_titel_erkennen(titel)
 
     if instrument:
         instrument_zu_video_hinzufuegen(video_id, instrument)
-        print("Erkanntes Instrument:", instrument)
-    else:
-        print("Kein eindeutiges Instrument im Titel erkannt.")
 
     transkript_abrufen(youtube_id, video_id)
-
-
-if __name__ == "__main__":
-    video_id = int(input("Bitte Datenbank-ID des Videos eingeben: "))
-    video_analysieren(video_id)
