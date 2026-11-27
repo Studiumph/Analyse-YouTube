@@ -1142,7 +1142,7 @@ def video_bereits_erfolgreich_analysiert(video_id):
     finally:
         verbindung.close()
 
- def video_zuletzt_fehlgeschlagen(video_id):
+def video_zuletzt_fehlgeschlagen(video_id):
     """Prüft, ob der letzte Analyselauf fehlgeschlagen ist."""
 
     verbindung = datenbank_verbindung_herstellen()
