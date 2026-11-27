@@ -4,6 +4,7 @@ from database import (
     instrument_zu_video_hinzufuegen,
     transkript_speichern,
     transkript_aus_datenbank_lesen,
+    transkript_fehler_speichern,
 )
 
 from youtube_transcript_api import YouTubeTranscriptApi
@@ -26,8 +27,12 @@ def transkript_abrufen(youtube_id, video_id):
         ]
 
         if not passende_spuren:
-            print(
-                "\nKein Originaltranskript auf Deutsch oder Englisch verfügbar."
+            meldung = "Kein Originaltranskript auf Deutsch oder Englisch verfügbar."
+            print("\n" + meldung)
+            transkript_fehler_speichern(
+                video_id,
+                "Kein passendes Transkript",
+                meldung
             )
             return
 
@@ -108,6 +113,12 @@ def transkript_abrufen(youtube_id, video_id):
     except Exception as fehler:
         print("\nTranskript konnte nicht abgerufen werden:")
         print(fehler)
+
+        transkript_fehler_speichern(
+            video_id,
+            type(fehler).__name__,
+            str(fehler)
+        )
 
 
 def analyse_daten_vorbereiten(video_id):
