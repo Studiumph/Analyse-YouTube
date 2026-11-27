@@ -942,6 +942,56 @@ def analyse_fundstellen_tabelle_erstellen():
     verbindung.commit()
     verbindung.close()
 
+def transkript_fehler_tabelle_erstellen():
+    """Protokolliert Fehler beim Abrufen von Transkripten."""
+    verbindung = datenbank_verbindung_herstellen()
+
+    try:
+        verbindung.execute("""
+            CREATE TABLE IF NOT EXISTS transkript_fehler (
+                fehler_id INTEGER PRIMARY KEY AUTOINCREMENT,
+                video_id INTEGER NOT NULL,
+                fehlerart TEXT NOT NULL,
+                fehlermeldung TEXT NOT NULL,
+                aufgetreten_am TEXT NOT NULL,
+                status TEXT NOT NULL DEFAULT 'offen',
+                FOREIGN KEY (video_id)
+                    REFERENCES videos(video_id)
+                    ON DELETE CASCADE
+            )
+        """)
+
+        verbindung.commit()
+
+    finally:
+        verbindung.close()
+
+
+def analyse_fehler_tabelle_erstellen():
+    """Protokolliert fehlerhafte KI-Analysen."""
+    verbindung = datenbank_verbindung_herstellen()
+
+    try:
+        verbindung.execute("""
+            CREATE TABLE IF NOT EXISTS analyse_fehler (
+                fehler_id INTEGER PRIMARY KEY AUTOINCREMENT,
+                video_id INTEGER NOT NULL,
+                fehlerart TEXT NOT NULL,
+                fehlermeldung TEXT NOT NULL,
+                ki_antwort TEXT,
+                aufgetreten_am TEXT NOT NULL,
+                status TEXT NOT NULL DEFAULT 'offen',
+                FOREIGN KEY (video_id)
+                    REFERENCES videos(video_id)
+                    ON DELETE CASCADE
+            )
+        """)
+
+        verbindung.commit()
+
+    finally:
+        verbindung.close()
+
 def datenbank_initialisieren():
     videos_tabelle_erstellen()
     beobachtungen_tabelle_erstellen()
@@ -957,4 +1007,5 @@ def datenbank_initialisieren():
     analysen_tabelle_erstellen()
     analyse_ergebnisse_tabelle_erstellen()
     analyse_fundstellen_tabelle_erstellen()
-
+    transkript_fehler_tabelle_erstellen()
+    analyse_fehler_tabelle_erstellen()
