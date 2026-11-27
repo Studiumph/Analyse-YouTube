@@ -129,10 +129,18 @@ def ki_antwort_validieren(ki_antwort):
 def transkript_abrufen(youtube_id, video_id):
     """
     Sucht Original-Untertitel auf Deutsch oder Englisch.
-    Manuell erstellte Untertitel werden bevorzugt.
-    Wenn keine manuellen Untertitel verfügbar sind,
-    werden automatisch erstellte verwendet.
+    Manuelle Untertitel werden bevorzugt.
+    Bereits gespeicherte Transkripte werden wiederverwendet.
     """
+
+    # Prüfen, ob bereits ein Transkript gespeichert ist.
+    vorhandenes_transkript = transkript_aus_datenbank_lesen(video_id)
+
+    if vorhandenes_transkript:
+        print("\nEin gespeichertes Transkript wurde gefunden.")
+        print("Es wird kein neues Transkript von YouTube abgerufen.")
+        return
+
     api = YouTubeTranscriptApi()
 
     try:
@@ -329,14 +337,14 @@ def video_analysieren(video_id):
             print("Video wird übersprungen.")
             return
 
-    video = einzelnes_video_aus_datenbank_lesen(video_id)
+    video, beobachtungen = einzelnes_video_aus_datenbank_lesen(video_id)
 
-    if not video:
-        print("Video wurde nicht gefunden.")
+    if video is None:
+        print(f"Kein Video mit der Datenbank-ID {video_id} gefunden.")
         return
 
-    titel = video["titel"]
-    youtube_id = video["youtube_id"]
+    titel = video[4]
+    youtube_id = video[3]
 
     instrument = instrument_aus_titel_erkennen(titel)
 
@@ -344,3 +352,12 @@ def video_analysieren(video_id):
         instrument_zu_video_hinzufuegen(video_id, instrument)
 
     transkript_abrufen(youtube_id, video_id)
+
+if __name__ == "__main__":
+    video_id = input("Bitte Datenbank-ID des Videos eingeben: ")
+
+    try:
+        video_id = int(video_id)
+        video_analysieren(video_id)
+    except ValueError:
+        print("Bitte eine gültige Datenbank-ID eingeben.")
