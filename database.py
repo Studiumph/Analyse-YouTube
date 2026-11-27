@@ -868,7 +868,7 @@ def analysen_tabelle_erstellen():
     cursor.execute("""
         CREATE TABLE IF NOT EXISTS analysen (
             analyse_id INTEGER PRIMARY KEY AUTOINCREMENT,
-            video_id INTEGER NOT NULL UNIQUE,
+            video_id INTEGER NOT NULL,
             regelwerk_version TEXT NOT NULL DEFAULT '1.1',
             status TEXT NOT NULL DEFAULT 'offen'
                 CHECK (status IN (
@@ -891,6 +891,101 @@ def analysen_tabelle_erstellen():
     verbindung.commit()
     verbindung.close()
 
+def analysen_historie_ergaenzen():
+    """Ermöglicht mehrere Analyseläufe pro Video."""
+
+    verbindung = datenbank_verbindung_herstellen()
+
+    try:
+        verbindung.execute("PRAGMA foreign_keys = OFF")
+
+        cursor = verbindung.cursor()
+
+        cursor.execute("""
+            SELECT sql
+            FROM sqlite_master
+            WHERE type = 'table'
+            AND name = 'analysen'
+        """)
+
+        tabellen_definition = cursor.fetchone()
+
+        if not tabellen_definition:
+            return
+
+        sql = tabellen_definition[0]
+
+        if "video_id INTEGER NOT NULL UNIQUE" not in sql:
+            return
+
+        cursor.execute("BEGIN")
+
+        cursor.execute("""
+            CREATE TABLE analysen_neu (
+                analyse_id INTEGER PRIMARY KEY AUTOINCREMENT,
+                video_id INTEGER NOT NULL,
+                regelwerk_version TEXT NOT NULL DEFAULT '1.1',
+                status TEXT NOT NULL DEFAULT 'offen'
+                    CHECK (status IN (
+                        'offen',
+                        'laeuft',
+                        'erfolgreich',
+                        'fehlgeschlagen'
+                    )),
+                anbieter TEXT,
+                modell TEXT,
+                gestartet_am TEXT,
+                abgeschlossen_am TEXT,
+                fehler TEXT,
+                FOREIGN KEY (video_id)
+                    REFERENCES videos(video_id)
+                    ON DELETE CASCADE
+            )
+        """)
+
+        cursor.execute("""
+            INSERT INTO analysen_neu (
+                analyse_id,
+                video_id,
+                regelwerk_version,
+                status,
+                anbieter,
+                modell,
+                gestartet_am,
+                abgeschlossen_am,
+                fehler
+            )
+            SELECT
+                analyse_id,
+                video_id,
+                regelwerk_version,
+                status,
+                anbieter,
+                modell,
+                gestartet_am,
+                abgeschlossen_am,
+                fehler
+            FROM analysen
+        """)
+
+        cursor.execute("DROP TABLE analysen")
+
+        cursor.execute("""
+            ALTER TABLE analysen_neu
+            RENAME TO analysen
+        """)
+
+        verbindung.commit()
+
+        print("Analysehistorie wurde aktiviert.")
+
+    except Exception:
+        verbindung.rollback()
+        raise
+
+    finally:
+        verbindung.execute("PRAGMA foreign_keys = ON")
+        verbindung.close()
 
 def analyse_ergebnisse_tabelle_erstellen():
     """Speichert die 16 Einzelbewertungen einer Analyse."""
@@ -1065,6 +1160,7 @@ def datenbank_initialisieren():
     video_musikrichtungen_tabelle_erstellen()
     transkripte_tabelle_erstellen()
     analysen_tabelle_erstellen()
+    analysen_historie_ergaenzen()
     analyse_ergebnisse_tabelle_erstellen()
     analyse_fundstellen_tabelle_erstellen()
     transkript_fehler_tabelle_erstellen()
