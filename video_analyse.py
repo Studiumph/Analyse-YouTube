@@ -5,6 +5,7 @@ from database import (
     transkript_speichern,
     transkript_aus_datenbank_lesen,
     transkript_fehler_speichern,
+    analyse_fehler_speichern,
 )
 
 from youtube_transcript_api import YouTubeTranscriptApi
