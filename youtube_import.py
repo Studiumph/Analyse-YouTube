@@ -562,7 +562,7 @@ def ausgewaehlte_videos_speichern(videos):
     # Fehlgeschlagene Videos aufnehmen und erfolgreiche entfernen.
     warteschlange_aktualisieren(videos)
 
-     # Ausschließlich erfolgreich geprüfte Videos speichern
+    # Ausschließlich erfolgreich geprüfte Videos speichern
     # und ihre Transkripte abrufen.
     for video in abrufbare_videos:
         try:
@@ -711,12 +711,8 @@ def einzeln_video_verarbeiten(url):
             "Eintrag wurde in die Warteschlange aufgenommen."
         )
 
-    # Nur erfolgreich geprüfte Videos speichern.
-    video_hinzufuegen(
-        video["url"],
-        video.get("titel"),
-        video.get("kanal"),
-    )
+    # Video speichern und Transkript abrufen.
+    video_speichern_und_transkript_abrufen(video)
 
 
 def playlist_verarbeiten(url):
@@ -739,11 +735,7 @@ def playlist_verarbeiten(url):
         if video.get("verfuegbar") is not True:
             continue
 
-        video_hinzufuegen(
-            video["url"],
-            video.get("titel"),
-            video.get("kanal"),
-        )
+        video_speichern_und_transkript_abrufen(video)
 
 
 def einzulesen_datei_abarbeiten(
