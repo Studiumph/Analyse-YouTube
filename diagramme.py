@@ -50,11 +50,13 @@ def kernkompetenzen_auswerten():
     try:
         daten = verbindung.execute("""
             SELECT
-                video_id,
-                kompetenz,
-                ergebnis
-            FROM beobachtungen
-            WHERE kompetenz != 'Blattspielen'
+                analysen.video_id,
+                analyse_ergebnisse.kompetenz,
+                analyse_ergebnisse.ergebnis
+            FROM analyse_ergebnisse
+            JOIN analysen
+                ON analyse_ergebnisse.analyse_id = analysen.analyse_id
+            WHERE analysen.status = 'erfolgreich'
         """).fetchall()
     finally:
         verbindung.close()
