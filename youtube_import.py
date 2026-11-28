@@ -490,6 +490,33 @@ def warteschlange_erneut_pruefen(
     return gepruefte_videos
 
 
+def video_speichern_und_transkript_abrufen(video):
+    """Speichert ein Video und sorgt für ein gespeichertes Transkript."""
+
+    video_id = video_hinzufuegen(
+        video["url"],
+        video.get("titel"),
+        video.get("kanal"),
+    )
+
+    if video_id is None:
+        raise RuntimeError(
+            "Das Video konnte nicht in der Datenbank gespeichert werden."
+        )
+
+    youtube_id = (
+        video.get("youtube_id")
+        or youtube_id_aus_link_lesen(video["url"])
+    )
+
+    if not youtube_id:
+        raise RuntimeError("Die YouTube-ID konnte nicht ermittelt werden.")
+
+    print("\nRufe das Transkript ab ...")
+    transkript_abrufen(youtube_id, video_id)
+
+    return video_id
+
 def ausgewaehlte_videos_speichern(videos):
     if not videos:
         print("Keine Videos zum Speichern ausgewählt.")
@@ -535,13 +562,14 @@ def ausgewaehlte_videos_speichern(videos):
     # Fehlgeschlagene Videos aufnehmen und erfolgreiche entfernen.
     warteschlange_aktualisieren(videos)
 
-    # Ausschließlich erfolgreich geprüfte Videos speichern.
+     # Ausschließlich erfolgreich geprüfte Videos speichern
+    # und ihre Transkripte abrufen.
     for video in abrufbare_videos:
-        video_hinzufuegen(
-            video["url"],
-            video.get("titel"),
-            video.get("kanal"),
-        )
+        try:
+            video_speichern_und_transkript_abrufen(video)
+        except Exception as fehler:
+            print("\nFehler beim Videoimport:")
+            print(fehler)
 
     print("\nSpeichervorgang abgeschlossen.")
 
