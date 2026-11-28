@@ -2,6 +2,7 @@ from kernkompetenz import Kernkompetenz
 
 from database import (
     datenbank_initialisieren,
+    transkripte_als_json_exportieren,
     videos_aus_datenbank_lesen,
     einzelnes_video_aus_datenbank_lesen,
     instrumente_eines_videos_lesen,
@@ -12,6 +13,7 @@ from database import (
     musikrichtung_aus_video_entfernen,
     beobachtung_hinzufuegen,
     analysezeitpunkt_speichern,
+    video_bereits_erfolgreich_analysiert,
 )
 
 from youtube_import import (
@@ -464,6 +466,62 @@ def video_kategorien_verwalten():
                     print("Keine Änderung vorgenommen.")
 
 
+def videos_fuer_ki_exportieren():
+    """Zeigt Videos und Analyse-Status und exportiert die Auswahl."""
+
+    videos = videos_aus_datenbank_lesen()
+
+    if not videos:
+        print("\nEs sind noch keine Videos gespeichert.")
+        return
+
+    print("\n--- Videos für den KI-Export ---")
+
+    for video in videos:
+        video_id, titel, kanal, youtube_id, status, hinzugefuegt_am = video
+
+
+        analyse_status = (
+            "Bereits analysiert"
+            if video_bereits_erfolgreich_analysiert(video_id)
+            else "Noch nicht analysiert"
+        )
+
+        print(
+            f"\n[{video_id}] {titel or 'Unbekannter Titel'}"
+            f"\n    {analyse_status}"
+        )
+
+    print("\nDu kannst einzelne IDs oder mehrere IDs eingeben.")
+    print("Mehrere IDs bitte durch Kommas trennen.")
+    print("Beispiel: 12, 15, 40")
+    print("0 – Abbrechen")
+
+    eingabe = input("\nWelche Videos möchtest du exportieren? ").strip()
+
+    if eingabe == "0":
+        print("Export abgebrochen.")
+        return
+
+    try:
+        video_ids = [
+            int(eintrag.strip())
+            for eintrag in eingabe.split(",")
+        ]
+    except ValueError:
+        print("Bitte gib gültige Datenbank-IDs ein.")
+        return
+
+    vorhandene_ids = {video[0] for video in videos}
+
+    if not video_ids or any(video_id not in vorhandene_ids for video_id in video_ids):
+        print("Mindestens eine Datenbank-ID ist ungültig.")
+        return
+
+    video_ids = list(dict.fromkeys(video_ids))
+
+    transkripte_als_json_exportieren(video_ids)
+
 def hauptmenue():
     while True:
         print("\n" + "=" * 45)
@@ -479,6 +537,7 @@ def hauptmenue():
         print("8 – Eingabedatei abarbeiten")
         print("9 – Analyse starten")
         print("10 – Diagramme erneut ausgeben")
+        print("11 – Videos für KI-Analyse exportieren")
         print("Q – Beenden")
 
         befehl = input("\nWas möchtest du tun? ").strip().casefold()
@@ -521,7 +580,9 @@ def hauptmenue():
             diagramme.diagramm_instrumente_erstellen()
             diagramme.diagramm_musikrichtungen_erstellen()
             diagramme.diagramm_bewertungsqualitaet_erstellen()
-            print("\nAlle fünf Diagramme wurden neu erstellt.")    
+            print("\nAlle fünf Diagramme wurden neu erstellt.")  
+        elif befehl == "11":
+            videos_fuer_ki_exportieren()      
         elif befehl == "q":
             print("Programm beendet.")
             break

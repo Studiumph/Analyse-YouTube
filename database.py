@@ -2,6 +2,8 @@ import sqlite3
 import uuid
 import re
 from datetime import datetime, timezone
+import json
+from pathlib import Path
 
 
 def datenbank_verbindung_herstellen():
@@ -1341,3 +1343,72 @@ def datenbank_initialisieren():
     analyse_fundstellen_tabelle_erstellen()
     transkript_fehler_tabelle_erstellen()
     analyse_fehler_tabelle_erstellen()
+
+
+def transkripte_als_json_exportieren(video_ids, dateipfad="videos_fuer_ki.json"):
+    """Exportiert ausgewählte Videos mit ihren Transkripten als JSON."""
+
+    if not video_ids:
+        print("Keine Videos ausgewählt.")
+        return 0
+
+    verbindung = datenbank_verbindung_herstellen()
+
+    try:
+        cursor = verbindung.cursor()
+
+        platzhalter = ",".join("?" for _ in video_ids)
+
+        cursor.execute(f"""
+            SELECT
+                v.video_id,
+                v.youtube_id,
+                v.titel,
+                t.startzeit,
+                t.endzeit,
+                t.text
+            FROM videos v
+            JOIN transkripte t ON v.video_id = t.video_id
+            WHERE v.video_id IN ({platzhalter})
+            ORDER BY v.video_id, t.startzeit
+        """, video_ids)
+
+        zeilen = cursor.fetchall()
+        videos = {}
+
+        for zeile in zeilen:
+            video_id, youtube_id, titel, startzeit, endzeit, text = zeile
+
+            if video_id not in videos:
+                videos[video_id] = {
+                    "video_id": video_id,
+                    "youtube_id": youtube_id,
+                    "titel": titel,
+                    "transkript": []
+                }
+
+            videos[video_id]["transkript"].append({
+                "startzeit": startzeit,
+                "endzeit": endzeit,
+                "text": text
+            })
+
+        export_daten = {"videos": list(videos.values())}
+
+        dateipfad = Path(dateipfad)
+
+        with dateipfad.open("w", encoding="utf-8") as datei:
+            json.dump(
+                export_daten,
+                datei,
+                ensure_ascii=False,
+                indent=2
+            )
+
+        print(f"{len(videos)} Videos wurden exportiert.")
+        print(f"Datei: {dateipfad.resolve()}")
+
+        return len(videos)
+
+    finally:
+        verbindung.close()
