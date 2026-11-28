@@ -14,6 +14,7 @@ from database import (
     beobachtung_hinzufuegen,
     analysezeitpunkt_speichern,
     video_bereits_erfolgreich_analysiert,
+    ki_ergebnisse_importieren,
 )
 
 from youtube_import import (
@@ -548,6 +549,7 @@ def hauptmenue():
         print("9 – Analyse starten")
         print("10 – Diagramme erneut ausgeben")
         print("11 – Videos für KI-Analyse exportieren")
+        print("12 – KI-Ergebnisse importieren")
         print("Q – Beenden")
 
         befehl = input("\nWas möchtest du tun? ").strip().casefold()
@@ -592,7 +594,9 @@ def hauptmenue():
             diagramme.diagramm_bewertungsqualitaet_erstellen()
             print("\nAlle fünf Diagramme wurden neu erstellt.")  
         elif befehl == "11":
-            videos_fuer_ki_exportieren()      
+            videos_fuer_ki_exportieren() 
+        elif befehl == "12":
+            ki_ergebnisse_importieren()         
         elif befehl == "q":
             print("Programm beendet.")
             break

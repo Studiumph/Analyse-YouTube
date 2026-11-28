@@ -1668,7 +1668,6 @@ def ki_ergebnisse_json_einlesen(dateipfad="ki_analyse_ergebnisse.json"):
 
     return analysen
 
-
 def ki_ergebnisse_pruefen(analysen):
     """Prüft die Bewertungen aller Videos und protokolliert Fehler."""
 
@@ -1678,7 +1677,6 @@ def ki_ergebnisse_pruefen(analysen):
     for analyse in analysen:
 
         if not isinstance(analyse, dict):
-            print("Ungültiger Eintrag in der Ergebnisdatei.")
             continue
 
         video_id = analyse.get("video_id")
@@ -1688,20 +1686,14 @@ def ki_ergebnisse_pruefen(analysen):
             not isinstance(video_id, int)
             or isinstance(video_id, bool)
         ):
-            print("Eine Analyse enthält keine gültige Video-ID.")
             continue
 
         if video_id in bereits_vorhandene_video_ids:
-            print(
-                f"Video {video_id} kommt mehrfach in der "
-                "Ergebnisdatei vor und wird übersprungen."
-            )
             continue
 
         bereits_vorhandene_video_ids.add(video_id)
 
         if not video_id_existiert(video_id):
-            print(f"Video {video_id} existiert nicht in der Datenbank.")
             continue
 
         if not isinstance(bewertungen, list):
@@ -1721,14 +1713,12 @@ def ki_ergebnisse_pruefen(analysen):
                 fehler,
                 json.dumps(analyse, ensure_ascii=False)
             )
-            print(f"Video {video_id}: KI-Antwort abgewiesen: {fehler}")
             continue
 
         analyse["bewertungen"] = bewertungen
         gueltige_analysen.append(analyse)
 
     return gueltige_analysen
-
 
 def video_id_existiert(video_id):
     """Prüft, ob ein Video mit dieser ID in der Datenbank vorhanden ist."""
@@ -1769,6 +1759,7 @@ def ki_ergebnisse_import_vorbereiten(
 
     return gueltige_analysen        
 
+
 def ki_ergebnisse_importieren(
     dateipfad="ki_analyse_ergebnisse.json"
 ):
@@ -1777,23 +1768,25 @@ def ki_ergebnisse_importieren(
     gueltige_analysen = ki_ergebnisse_import_vorbereiten(dateipfad)
 
     if not gueltige_analysen:
-        print("Keine gültigen Analysen zum Import vorhanden.")
+        print("\nKeine gültigen Analysen zum Import vorhanden.")
         return
 
     print(
-        f"\nEs können {len(gueltige_analysen)} Analysen "
-        "übernommen werden."
+        f"\n{len(gueltige_analysen)} gültige Analysen "
+        "stehen zur Übernahme bereit."
     )
 
     bestaetigung = input(
-        "Möchtest du diese Ergebnisse in die Datenbank übernehmen? (j/n): "
-    ).strip().lower()
+        "Möchtest du diese Ergebnisse übernehmen? (ja/nein): "
+    ).strip().casefold()
 
-    if bestaetigung not in ("j", "ja"):
-        print("Import abgebrochen. Die Datenbank wurde nicht verändert.")
+    if bestaetigung != "ja":
+        print("\nImport abgebrochen. Gültige Ergebnisse wurden nicht gespeichert.")
+        print("Bereits protokollierte Prüfungsfehler bleiben erhalten.")
         return
 
     erfolgreich = 0
+    fehlgeschlagen = 0
 
     for analyse in gueltige_analysen:
         video_id = analyse["video_id"]
@@ -1806,13 +1799,16 @@ def ki_ergebnisse_importieren(
             erfolgreich += 1
 
         except Exception as fehler:
+            fehlgeschlagen += 1
+
             analyse_fehler_speichern(
                 video_id,
                 "Importfehler",
                 str(fehler),
                 json.dumps(analyse, ensure_ascii=False)
             )
-            print(f"Fehler beim Import von Video {video_id}: {fehler}")
 
-    print(f"\nErfolgreich importiert: {erfolgreich}")
-    print("Die JSON-Datei wurde nicht gelöscht.")
+    print("\n--- Import abgeschlossen ---")
+    print(f"Erfolgreich übernommen: {erfolgreich}")
+    print(f"Nicht übernommen: {fehlgeschlagen}")
+    print("\nDie Ergebnisdatei bleibt erhalten.")
