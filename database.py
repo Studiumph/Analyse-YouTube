@@ -1203,6 +1203,117 @@ def analyse_ergebnisse_speichern(analyse_id, bewertungen):
     finally:
         verbindung.close()
 
+
+def analyse_import_transaktion(video_id, bewertungen):
+    """Speichert einen vollständigen Analyselauf in einer Transaktion."""
+
+    verbindung = datenbank_verbindung_herstellen()
+
+    try:
+        cursor = verbindung.cursor()
+
+        cursor.execute("""
+            INSERT INTO analysen (
+                video_id,
+                regelwerk_version,
+                status,
+                anbieter,
+                modell,
+                gestartet_am
+            )
+            VALUES (?, '1.1', 'laeuft', 'ChatGPT', 'manuell', ?)
+        """, (
+            video_id,
+            aktuellen_utc_zeitstempel_lesen()
+        ))
+
+        analyse_id = cursor.lastrowid
+
+        gueltige_bewertungen, fehler = ki_antwort_validieren(
+            bewertungen
+        )
+
+        if fehler:
+            raise ValueError(f"KI-Antwort ungültig: {fehler}")
+
+        kompetenzen = {
+            "1.1": "Nach Gehör arbeiten",
+            "1.2": "Nach Gehör arbeiten",
+            "2.1": "Rhythmus",
+            "2.2": "Rhythmus",
+            "3.1": "Üben / Übestrategien",
+            "3.2": "Üben / Übestrategien",
+            "3.3": "Üben / Übestrategien",
+            "4.1": "Technische Instrumentenanforderungen",
+            "4.2": "Technische Instrumentenanforderungen",
+            "4.3": "Technische Instrumentenanforderungen",
+            "4.4": "Technische Instrumentenanforderungen",
+            "5.1": "Künstlerischer Ausdruck",
+            "5.2": "Künstlerischer Ausdruck",
+            "5.3": "Künstlerischer Ausdruck",
+            "5.4": "Künstlerischer Ausdruck",
+            "5.5": "Künstlerischer Ausdruck"
+        }
+
+        for bewertung in gueltige_bewertungen:
+            detailmerkmal = bewertung["detailmerkmal"]
+            nummer = detailmerkmal.split()[0]
+
+            cursor.execute("""
+                INSERT INTO analyse_ergebnisse (
+                    analyse_id,
+                    kompetenz,
+                    detailmerkmal,
+                    ergebnis,
+                    begruendung
+                )
+                VALUES (?, ?, ?, ?, ?)
+            """, (
+                analyse_id,
+                kompetenzen[nummer],
+                detailmerkmal,
+                bewertung["ergebnis"],
+                bewertung["begruendung"]
+            ))
+
+            analyse_ergebnis_id = cursor.lastrowid
+
+            for fundstelle in bewertung["fundstellen"]:
+                cursor.execute("""
+                    INSERT INTO analyse_fundstellen (
+                        analyse_ergebnis_id,
+                        beleg_text,
+                        startzeit,
+                        endzeit
+                    )
+                    VALUES (?, ?, ?, ?)
+                """, (
+                    analyse_ergebnis_id,
+                    fundstelle["originaltext"],
+                    fundstelle["startzeit"],
+                    fundstelle["endzeit"]
+                ))
+
+        cursor.execute("""
+            UPDATE analysen
+            SET status = 'erfolgreich',
+                abgeschlossen_am = ?
+            WHERE analyse_id = ?
+        """, (
+            aktuellen_utc_zeitstempel_lesen(),
+            analyse_id
+        ))
+
+        verbindung.commit()
+        return True
+
+    except Exception:
+        verbindung.rollback()
+        raise
+
+    finally:
+        verbindung.close()        
+
 def analyse_lauf_abschliessen(analyse_id, status, fehler=None):
     """Markiert einen Analyselauf als erfolgreich oder fehlgeschlagen."""
 
@@ -1562,6 +1673,7 @@ def ki_ergebnisse_pruefen(analysen):
     """Prüft die Bewertungen aller Videos und protokolliert Fehler."""
 
     gueltige_analysen = []
+    bereits_vorhandene_video_ids = set()
 
     for analyse in analysen:
 
@@ -1578,6 +1690,15 @@ def ki_ergebnisse_pruefen(analysen):
         ):
             print("Eine Analyse enthält keine gültige Video-ID.")
             continue
+
+        if video_id in bereits_vorhandene_video_ids:
+            print(
+                f"Video {video_id} kommt mehrfach in der "
+                "Ergebnisdatei vor und wird übersprungen."
+            )
+            continue
+
+        bereits_vorhandene_video_ids.add(video_id)
 
         if not video_id_existiert(video_id):
             print(f"Video {video_id} existiert nicht in der Datenbank.")
@@ -1624,3 +1745,74 @@ def video_id_existiert(video_id):
 
     finally:
         verbindung.close()
+
+def ki_ergebnisse_import_vorbereiten(
+    dateipfad="ki_analyse_ergebnisse.json"
+):
+    """Liest die KI-Ergebnisse ein und prüft sie."""
+
+    try:
+        analysen = ki_ergebnisse_json_einlesen(dateipfad)
+    except (FileNotFoundError, ValueError) as fehler:
+        print(f"Import nicht möglich: {fehler}")
+        return []
+
+    gueltige_analysen = ki_ergebnisse_pruefen(analysen)
+
+    print("\n--- Ergebnis der Prüfung ---")
+    print(f"Einträge in der Datei: {len(analysen)}")
+    print(f"Gültige Analysen: {len(gueltige_analysen)}")
+    print(
+        f"Nicht übernommene Einträge: "
+        f"{len(analysen) - len(gueltige_analysen)}"
+    )
+
+    return gueltige_analysen        
+
+def ki_ergebnisse_importieren(
+    dateipfad="ki_analyse_ergebnisse.json"
+):
+    """Importiert geprüfte KI-Ergebnisse nach ausdrücklicher Freigabe."""
+
+    gueltige_analysen = ki_ergebnisse_import_vorbereiten(dateipfad)
+
+    if not gueltige_analysen:
+        print("Keine gültigen Analysen zum Import vorhanden.")
+        return
+
+    print(
+        f"\nEs können {len(gueltige_analysen)} Analysen "
+        "übernommen werden."
+    )
+
+    bestaetigung = input(
+        "Möchtest du diese Ergebnisse in die Datenbank übernehmen? (j/n): "
+    ).strip().lower()
+
+    if bestaetigung not in ("j", "ja"):
+        print("Import abgebrochen. Die Datenbank wurde nicht verändert.")
+        return
+
+    erfolgreich = 0
+
+    for analyse in gueltige_analysen:
+        video_id = analyse["video_id"]
+
+        try:
+            analyse_import_transaktion(
+                video_id,
+                analyse["bewertungen"]
+            )
+            erfolgreich += 1
+
+        except Exception as fehler:
+            analyse_fehler_speichern(
+                video_id,
+                "Importfehler",
+                str(fehler),
+                json.dumps(analyse, ensure_ascii=False)
+            )
+            print(f"Fehler beim Import von Video {video_id}: {fehler}")
+
+    print(f"\nErfolgreich importiert: {erfolgreich}")
+    print("Die JSON-Datei wurde nicht gelöscht.")
