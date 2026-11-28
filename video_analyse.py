@@ -302,6 +302,89 @@ def analyse_daten_vorbereiten(video_id):
 
     return analyse_daten
 
+def ki_anfrage_erstellen(analyse_daten):
+    """Erstellt den vollständigen Analyseauftrag für die KI."""
+
+    import json
+
+    detailmerkmale = [
+        "1.1", "1.2",
+        "2.1", "2.2",
+        "3.1", "3.2", "3.3",
+        "4.1", "4.2", "4.3", "4.4",
+        "5.1", "5.2", "5.3", "5.4", "5.5"
+    ]
+
+    anfrage = f"""
+Du bist ein sorgfältiger wissenschaftlicher Assistent.
+Analysiere das folgende YouTube-Unterrichtsvideo ausschließlich
+auf Grundlage des bereitgestellten Transkripts und Regelwerks.
+
+VIDEOTITEL:
+{analyse_daten["titel"]}
+
+REGELWERK:
+{analyse_daten["regelwerk"]}
+
+TRANSKRIPT:
+{analyse_daten["transkript"]}
+
+AUFGABE:
+
+Bewerte jedes der folgenden 16 Detailmerkmale einzeln:
+{", ".join(detailmerkmale)}
+
+Beachte alle Definitionen und Bewertungsregeln des Regelwerks.
+
+Verwende ausschließlich diese Bewertungskategorien:
+- Ja
+- Nein
+- Nicht beurteilbar
+
+Für jede Bewertung benötigst du:
+- detailmerkmal
+- ergebnis
+- begruendung
+- fundstellen
+
+Jede Fundstelle benötigt:
+- startzeit (Sekunden als Zahl)
+- endzeit (Sekunden als Zahl)
+- originaltext (wörtlicher Text aus dem Transkript)
+
+Bei einer Bewertung mit "Ja" muss mindestens eine konkrete
+Fundstelle angegeben werden.
+
+Erfinde keine Textstellen oder Zeitangaben.
+Bewerte alle 16 Detailmerkmale vollständig und unabhängig voneinander.
+
+ANTWORTFORMAT:
+
+Gib ausschließlich gültiges JSON zurück.
+Verwende keine Markdown-Codeblöcke und keine zusätzlichen Erklärungen.
+
+Die JSON-Struktur muss so aussehen:
+
+{{
+    "bewertungen": [
+        {{
+            "detailmerkmal": "1.1",
+            "ergebnis": "Ja",
+            "begruendung": "Begründung der Bewertung",
+            "fundstellen": [
+                {{
+                    "startzeit": 0.0,
+                    "endzeit": 5.0,
+                    "originaltext": "Wörtlicher Text aus dem Transkript"
+                }}
+            ]
+        }}
+    ]
+}}
+"""
+
+    return anfrage
+
 def analyse_fehler_protokollieren(
     video_id,
     fehlerart,
@@ -359,6 +442,11 @@ def video_analysieren(video_id):
         return
 
     print("\nDas Video ist bereit für die KI-Analyse.")
+
+    ki_anfrage = ki_anfrage_erstellen(analyse_daten)
+
+    print("KI-Anfrage erfolgreich erstellt.")
+    print("Zeichen der KI-Anfrage:", len(ki_anfrage))
 
 if __name__ == "__main__":
     video_id = input("Bitte Datenbank-ID des Videos eingeben: ")
