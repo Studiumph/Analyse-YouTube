@@ -480,7 +480,6 @@ def videos_fuer_ki_exportieren():
     for video in videos:
         video_id, titel, kanal, youtube_id, status, hinzugefuegt_am = video
 
-
         analyse_status = (
             "Bereits analysiert"
             if video_bereits_erfolgreich_analysiert(video_id)
@@ -492,9 +491,9 @@ def videos_fuer_ki_exportieren():
             f"\n    {analyse_status}"
         )
 
-    print("\nDu kannst einzelne IDs oder mehrere IDs eingeben.")
-    print("Mehrere IDs bitte durch Kommas trennen.")
-    print("Beispiel: 12, 15, 40")
+    print("\nDu kannst einzelne IDs oder einen ID-Bereich eingeben.")
+    print("Einzelne IDs: 10, 15, 20")
+    print("ID-Bereich: 10-44")
     print("0 – Abbrechen")
 
     eingabe = input("\nWelche Videos möchtest du exportieren? ").strip()
@@ -504,12 +503,23 @@ def videos_fuer_ki_exportieren():
         return
 
     try:
-        video_ids = [
-            int(eintrag.strip())
-            for eintrag in eingabe.split(",")
-        ]
+        if "-" in eingabe and "," not in eingabe:
+            start_id, end_id = map(int, eingabe.split("-", 1))
+
+            if start_id > end_id:
+                print("Die erste ID muss kleiner oder gleich der zweiten sein.")
+                return
+
+            video_ids = list(range(start_id, end_id + 1))
+
+        else:
+            video_ids = [
+                int(eintrag.strip())
+                for eintrag in eingabe.split(",")
+            ]
+
     except ValueError:
-        print("Bitte gib gültige Datenbank-IDs ein.")
+        print("Bitte gib gültige IDs oder einen gültigen Bereich ein.")
         return
 
     vorhandene_ids = {video[0] for video in videos}

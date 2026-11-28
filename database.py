@@ -1406,6 +1406,10 @@ def transkripte_als_json_exportieren(video_ids, dateipfad="videos_fuer_ki.json")
             )
 
         print(f"{len(videos)} Videos wurden exportiert.")
+        fehlende_ids = sorted(set(video_ids) - set(videos))
+        if fehlende_ids:
+            print("Für diese Videos wurde kein Transkript gefunden:")
+            print(", ".join(str(video_id) for video_id in fehlende_ids))
         print(f"Datei: {dateipfad.resolve()}")
 
         return len(videos)
