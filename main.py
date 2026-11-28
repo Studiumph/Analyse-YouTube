@@ -15,6 +15,7 @@ from database import (
     analysezeitpunkt_speichern,
     video_bereits_erfolgreich_analysiert,
     ki_ergebnisse_importieren,
+    import_ergebnis_kontrolle,
 )
 
 from youtube_import import (
@@ -550,6 +551,7 @@ def hauptmenue():
         print("10 – Diagramme erneut ausgeben")
         print("11 – Videos für KI-Analyse exportieren")
         print("12 – KI-Ergebnisse importieren")
+        print("13 – KI-Ergebnisse kontrollieren")
         print("Q – Beenden")
 
         befehl = input("\nWas möchtest du tun? ").strip().casefold()
@@ -596,7 +598,9 @@ def hauptmenue():
         elif befehl == "11":
             videos_fuer_ki_exportieren() 
         elif befehl == "12":
-            ki_ergebnisse_importieren()         
+            ki_ergebnisse_importieren()   
+        elif befehl == "13":
+            import_ergebnis_kontrolle()          
         elif befehl == "q":
             print("Programm beendet.")
             break

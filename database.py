@@ -1812,3 +1812,36 @@ def ki_ergebnisse_importieren(
     print(f"Erfolgreich übernommen: {erfolgreich}")
     print(f"Nicht übernommen: {fehlgeschlagen}")
     print("\nDie Ergebnisdatei bleibt erhalten.")
+
+def import_ergebnis_kontrolle():
+    verbindung = datenbank_verbindung_herstellen()
+
+    try:
+        cursor = verbindung.cursor()
+
+        cursor.execute("""
+            SELECT COUNT(DISTINCT video_id)
+            FROM analysen
+            WHERE status = 'erfolgreich'
+        """)
+        anzahl_videos = cursor.fetchone()[0]
+
+        cursor.execute("""
+            SELECT COUNT(*)
+            FROM analyse_ergebnisse
+        """)
+        anzahl_ergebnisse = cursor.fetchone()[0]
+
+        cursor.execute("""
+            SELECT COUNT(*)
+            FROM analyse_fundstellen
+        """)
+        anzahl_fundstellen = cursor.fetchone()[0]
+
+        print("\n--- Kontrolle der KI-Ergebnisse ---")
+        print(f"Erfolgreich analysierte Videos: {anzahl_videos}")
+        print(f"Gespeicherte Einzelbewertungen: {anzahl_ergebnisse}")
+        print(f"Gespeicherte Fundstellen: {anzahl_fundstellen}")
+
+    finally:
+        verbindung.close()
