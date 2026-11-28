@@ -36,6 +36,7 @@ def videos_aus_datenbank_lesen():
     finally:
         verbindung.close()
 
+
 def einzelnes_video_aus_datenbank_lesen(video_id):
     verbindung = datenbank_verbindung_herstellen()
     cursor = verbindung.cursor()
@@ -64,20 +65,25 @@ def einzelnes_video_aus_datenbank_lesen(video_id):
 
         cursor.execute("""
             SELECT
-                beobachtung_id,
-                kompetenz,
-                detailmerkmal,
-                ergebnis,
-                beleg,
-                startzeit,
-                endzeit,
-                bezug,
-                sicherheit,
-                pruefstatus,
-                pruefgrund
-            FROM beobachtungen
-            WHERE video_id = ?
-            ORDER BY beobachtung_id
+                ae.analyse_ergebnis_id AS beobachtung_id,
+                ae.kompetenz,
+                ae.detailmerkmal,
+                ae.ergebnis,
+                af.beleg_text AS beleg,
+                af.startzeit,
+                af.endzeit,
+                'abschnitt' AS bezug,
+                NULL AS sicherheit,
+                a.anbieter AS pruefstatus,
+                ae.begruendung AS pruefgrund
+            FROM analyse_ergebnisse ae
+            JOIN analysen a
+                ON ae.analyse_id = a.analyse_id
+            LEFT JOIN analyse_fundstellen af
+                ON ae.analyse_ergebnis_id = af.analyse_ergebnis_id
+            WHERE a.video_id = ?
+              AND a.status = 'erfolgreich'
+            ORDER BY ae.analyse_ergebnis_id, af.fundstelle_id
         """, (video_id,))
 
         beobachtungen = cursor.fetchall()
@@ -724,7 +730,6 @@ def detailmerkmal_spalte_ergaenzen():
     finally:
         verbindung.close()
 
-
 def beobachtung_hinzufuegen(
     video_id,
     kompetenz,
@@ -734,46 +739,134 @@ def beobachtung_hinzufuegen(
     startzeit=None,
     endzeit=None
 ):
-    erlaubte_ergebnisse = [
-        "Ja",
-        "Nein",
-        "Nicht beurteilbar"
-    ]
+    """Speichert eine manuelle Bewertung mit Konfliktprüfung."""
 
-    if ergebnis not in erlaubte_ergebnisse:
-        raise ValueError("Ungültiges Beobachtungsergebnis.")
+    if ergebnis not in ("Ja", "Nein", "Nicht beurteilbar"):
+        raise ValueError("Ungültiges Bewertungsergebnis.")
+
+    nummer = detailmerkmal.split()[0]
 
     verbindung = datenbank_verbindung_herstellen()
-    cursor = verbindung.cursor()
 
     try:
+        cursor = verbindung.cursor()
+
+        # Prüfen, ob für dieses Video und Detailmerkmal
+        # bereits eine Bewertung vorhanden ist.
         cursor.execute("""
-            INSERT INTO beobachtungen (
+            SELECT
+                ae.analyse_ergebnis_id,
+                ae.ergebnis,
+                ae.begruendung,
+                a.anbieter,
+                a.modell
+            FROM analyse_ergebnisse ae
+            JOIN analysen a
+                ON ae.analyse_id = a.analyse_id
+            WHERE a.video_id = ?
+              AND ae.detailmerkmal LIKE ?
+        """, (video_id, nummer + "%"))
+
+        vorhandene_bewertungen = cursor.fetchall()
+
+        if vorhandene_bewertungen:
+            print("\n--- Bewertungskonflikt ---")
+
+            for vorhandene in vorhandene_bewertungen:
+                print(
+                    f"Bisherige Herkunft: "
+                    f"{vorhandene[3]} ({vorhandene[4]})"
+                )
+                print(f"Bisheriges Ergebnis: {vorhandene[1]}")
+                print(f"Bisherige Begründung: {vorhandene[2]}")
+
+            print(f"Neue Herkunft: Manuell")
+            print(f"Neues Ergebnis: {ergebnis}")
+            print(f"Neuer Beleg: {beleg or 'Kein Beleg angegeben'}")
+
+            entscheidung = input(
+                "\nNeue manuelle Bewertung behalten? (ja/nein): "
+            ).strip().casefold()
+
+            while entscheidung not in ("ja", "nein"):
+                entscheidung = input(
+                    "Bitte ja oder nein eingeben: "
+                ).strip().casefold()
+
+            if entscheidung == "nein":
+                verbindung.rollback()
+                return None
+
+            # Alte Bewertungen und ihre Fundstellen entfernen.
+            for vorhandene in vorhandene_bewertungen:
+                cursor.execute("""
+                    DELETE FROM analyse_ergebnisse
+                    WHERE analyse_ergebnis_id = ?
+                """, (vorhandene[0],))
+
+        # Neue manuelle Bewertung als eigenen Analyselauf anlegen.
+        cursor.execute("""
+            INSERT INTO analysen (
                 video_id,
+                regelwerk_version,
+                status,
+                anbieter,
+                modell,
+                gestartet_am,
+                abgeschlossen_am
+            )
+            VALUES (?, '1.1', 'erfolgreich',
+                    'Manuell', 'manuelle Eingabe', ?, ?)
+        """, (
+            video_id,
+            aktuellen_utc_zeitstempel_lesen(),
+            aktuellen_utc_zeitstempel_lesen()
+        ))
+
+        analyse_id = cursor.lastrowid
+
+        cursor.execute("""
+            INSERT INTO analyse_ergebnisse (
+                analyse_id,
                 kompetenz,
                 detailmerkmal,
                 ergebnis,
-                beleg,
-                startzeit,
-                endzeit,
-                bezug,
-                pruefstatus
+                begruendung
             )
-            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
+            VALUES (?, ?, ?, ?, ?)
         """, (
-            video_id,
+            analyse_id,
             kompetenz,
             detailmerkmal,
             ergebnis,
-            beleg,
-            startzeit,
-            endzeit,
-            "abschnitt",
-            "manuell"
+            "Manuelle Bewertung"
         ))
 
+        analyse_ergebnis_id = cursor.lastrowid
+
+        # Einen vorhandenen Beleg als Fundstelle speichern.
+        if beleg:
+            cursor.execute("""
+                INSERT INTO analyse_fundstellen (
+                    analyse_ergebnis_id,
+                    beleg_text,
+                    startzeit,
+                    endzeit
+                )
+                VALUES (?, ?, ?, ?)
+            """, (
+                analyse_ergebnis_id,
+                beleg,
+                startzeit,
+                endzeit
+            ))
+
         verbindung.commit()
-        return cursor.lastrowid
+        return analyse_ergebnis_id
+
+    except Exception:
+        verbindung.rollback()
+        raise
 
     finally:
         verbindung.close()
@@ -1203,9 +1296,34 @@ def analyse_ergebnisse_speichern(analyse_id, bewertungen):
     finally:
         verbindung.close()
 
-
 def analyse_import_transaktion(video_id, bewertungen):
-    """Speichert einen vollständigen Analyselauf in einer Transaktion."""
+    """Importiert KI-Bewertungen und fragt bei Konflikten nach."""
+
+    gueltige_bewertungen, fehler = ki_antwort_validieren(
+        bewertungen
+    )
+
+    if fehler:
+        raise ValueError(f"KI-Antwort ungültig: {fehler}")
+
+    kompetenzen = {
+        "1.1": "Nach Gehör arbeiten",
+        "1.2": "Nach Gehör arbeiten",
+        "2.1": "Rhythmus",
+        "2.2": "Rhythmus",
+        "3.1": "Üben / Übestrategien",
+        "3.2": "Üben / Übestrategien",
+        "3.3": "Üben / Übestrategien",
+        "4.1": "Technische Anforderungen des Instruments",
+        "4.2": "Technische Anforderungen des Instruments",
+        "4.3": "Technische Anforderungen des Instruments",
+        "4.4": "Technische Anforderungen des Instruments",
+        "5.1": "Künstlerisches Ausdrucksvermögen",
+        "5.2": "Künstlerisches Ausdrucksvermögen",
+        "5.3": "Künstlerisches Ausdrucksvermögen",
+        "5.4": "Künstlerisches Ausdrucksvermögen",
+        "5.5": "Künstlerisches Ausdrucksvermögen"
+    }
 
     verbindung = datenbank_verbindung_herstellen()
 
@@ -1221,7 +1339,7 @@ def analyse_import_transaktion(video_id, bewertungen):
                 modell,
                 gestartet_am
             )
-            VALUES (?, '1.1', 'laeuft', 'ChatGPT', 'manuell', ?)
+            VALUES (?, '1.1', 'laeuft', 'ChatGPT', 'manueller Import', ?)
         """, (
             video_id,
             aktuellen_utc_zeitstempel_lesen()
@@ -1229,35 +1347,62 @@ def analyse_import_transaktion(video_id, bewertungen):
 
         analyse_id = cursor.lastrowid
 
-        gueltige_bewertungen, fehler = ki_antwort_validieren(
-            bewertungen
-        )
-
-        if fehler:
-            raise ValueError(f"KI-Antwort ungültig: {fehler}")
-
-        kompetenzen = {
-            "1.1": "Nach Gehör arbeiten",
-            "1.2": "Nach Gehör arbeiten",
-            "2.1": "Rhythmus",
-            "2.2": "Rhythmus",
-            "3.1": "Üben / Übestrategien",
-            "3.2": "Üben / Übestrategien",
-            "3.3": "Üben / Übestrategien",        
-            "4.1": "Technische Anforderungen des Instruments",
-            "4.2": "Technische Anforderungen des Instruments",
-            "4.3": "Technische Anforderungen des Instruments",
-            "4.4": "Technische Anforderungen des Instruments",
-            "5.1": "Künstlerisches Ausdrucksvermögen",
-            "5.2": "Künstlerisches Ausdrucksvermögen",
-            "5.3": "Künstlerisches Ausdrucksvermögen",
-            "5.4": "Künstlerisches Ausdrucksvermögen",
-            "5.5": "Künstlerisches Ausdrucksvermögen"
-        }
-
         for bewertung in gueltige_bewertungen:
             detailmerkmal = bewertung["detailmerkmal"]
             nummer = detailmerkmal.split()[0]
+
+            cursor.execute("""
+                SELECT
+                    ae.analyse_ergebnis_id,
+                    ae.ergebnis,
+                    ae.begruendung,
+                    a.anbieter,
+                    a.modell
+                FROM analyse_ergebnisse ae
+                JOIN analysen a
+                    ON ae.analyse_id = a.analyse_id
+                WHERE a.video_id = ?
+                  AND ae.detailmerkmal LIKE ?
+            """, (
+                video_id,
+                nummer + "%"
+            ))
+
+            vorhandene_bewertungen = cursor.fetchall()
+            neue_bewertung_behalten = True
+
+            for vorhandene in vorhandene_bewertungen:
+                print("\n--- Bewertungskonflikt ---")
+                print(f"Detailmerkmal: {detailmerkmal}")
+                print(
+                    f"Bisherige Herkunft: "
+                    f"{vorhandene[3]} ({vorhandene[4]})"
+                )
+                print(f"Bisheriges Ergebnis: {vorhandene[1]}")
+                print(f"Bisherige Begründung: {vorhandene[2]}")
+                print(f"Neues Ergebnis: {bewertung['ergebnis']}")
+                print(f"Neue Begründung: {bewertung['begruendung']}")
+
+                entscheidung = input(
+                    "\nNeue Bewertung behalten? (ja/nein): "
+                ).strip().casefold()
+
+                while entscheidung not in ("ja", "nein"):
+                    entscheidung = input(
+                        "Bitte ja oder nein eingeben: "
+                    ).strip().casefold()
+
+                if entscheidung == "nein":
+                    neue_bewertung_behalten = False
+                    break
+
+                cursor.execute("""
+                    DELETE FROM analyse_ergebnisse
+                    WHERE analyse_ergebnis_id = ?
+                """, (vorhandene[0],))
+
+            if not neue_bewertung_behalten:
+                continue
 
             cursor.execute("""
                 INSERT INTO analyse_ergebnisse (
@@ -1312,7 +1457,7 @@ def analyse_import_transaktion(video_id, bewertungen):
         raise
 
     finally:
-        verbindung.close()        
+        verbindung.close()     
 
 def analyse_lauf_abschliessen(analyse_id, status, fehler=None):
     """Markiert einen Analyselauf als erfolgreich oder fehlgeschlagen."""
