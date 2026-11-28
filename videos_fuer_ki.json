@@ -1,3486 +1,1583 @@
 {
   "videos": [
     {
-      "video_id": 10,
-      "youtube_id": "roWYWsJPE0w",
-      "titel": "My Favorite Banjo Thumbpick",
+      "video_id": 54,
+      "youtube_id": "tMefZmyNsqs",
+      "titel": "Someday my Prince will come - Jazz Piano lernen für Anfänger - Jazz Piano Tutorial  - Jazz Standard",
       "transkript": [
         {
-          "startzeit": 0.0,
-          "endzeit": 3.12,
-          "text": "All right, so you are probably fine with"
+          "startzeit": 0.93,
+          "endzeit": 10.799999999999999,
+          "text": "[Musik]"
         },
         {
-          "startzeit": 2.04,
-          "endzeit": 5.0,
-          "text": "your current thumb pick. You probably"
+          "startzeit": 11.4,
+          "endzeit": 15.559000000000001,
+          "text": "du interessierst dich für jazz piano und"
         },
         {
-          "startzeit": 3.12,
-          "endzeit": 7.16,
-          "text": "don't need another one. If it fits well"
+          "startzeit": 13.599,
+          "endzeit": 17.6,
+          "text": "würdest gerne möglichst auf die"
         },
         {
-          "startzeit": 5.0,
-          "endzeit": 9.120000000000001,
-          "text": "on your thumb, it doesn't fall off, and"
+          "startzeit": 15.559,
+          "endzeit": 19.84,
+          "text": "einfachste Art und Weise richtig in den"
         },
         {
-          "startzeit": 7.16,
-          "endzeit": 10.64,
-          "text": "it's not too worn down, then you"
+          "startzeit": 17.6,
+          "endzeit": 21.92,
+          "text": "Genus kommen von coolen Jaz klangen D"
         },
         {
-          "startzeit": 9.12,
-          "endzeit": 11.68,
-          "text": "probably don't need to worry about it."
+          "startzeit": 19.84,
+          "endzeit": 23.32,
+          "text": "bist du hier genau richtig mein Name ist"
         },
         {
-          "startzeit": 10.64,
-          "endzeit": 13.24,
-          "text": "But, if you want to try something else,"
+          "startzeit": 21.92,
+          "endzeit": 26.119,
+          "text": "hefliger und ich bin der Gründer von"
         },
         {
-          "startzeit": 11.68,
-          "endzeit": 14.52,
-          "text": "that's totally fine, and I'll let you"
-        },
-        {
-          "startzeit": 13.24,
-          "endzeit": 16.36,
-          "text": "know what I use and some other things"
-        },
-        {
-          "startzeit": 14.52,
-          "endzeit": 17.88,
-          "text": "you could consider. Some things that"
-        },
-        {
-          "startzeit": 16.36,
-          "endzeit": 19.2,
-          "text": "people have specifically asked me about."
-        },
-        {
-          "startzeit": 17.88,
-          "endzeit": 22.24,
-          "text": "How about that?"
-        },
-        {
-          "startzeit": 19.2,
-          "endzeit": 23.799999999999997,
-          "text": "So, the pick that I use is this Dunlop"
-        },
-        {
-          "startzeit": 22.24,
-          "endzeit": 27.04,
-          "text": "Ultex."
-        },
-        {
-          "startzeit": 23.8,
+          "startzeit": 23.32,
           "endzeit": 28.64,
-          "text": "It is a kind of pale yellow color. Um"
+          "text": "sapiano ich habe hier in diesem Tutorial"
         },
         {
-          "startzeit": 27.04,
+          "startzeit": 26.119,
           "endzeit": 31.0,
-          "text": "it's kind of see-through. And it was"
+          "text": "den J Standard someday Prince willkommen"
         },
         {
           "startzeit": 28.64,
-          "endzeit": 34.36,
-          "text": "recommended to me by my late friend,"
+          "endzeit": 32.759,
+          "text": "auf eine sehr einfache weise arrangiert"
         },
         {
           "startzeit": 31.0,
-          "endzeit": 35.88,
-          "text": "Gabe Hirschfeld, who recommended it to"
+          "endzeit": 34.64,
+          "text": "für dich und wir gehen das Schritt für"
         },
         {
-          "startzeit": 34.36,
-          "endzeit": 37.48,
-          "text": "everyone he knew, and everyone instantly"
+          "startzeit": 32.759,
+          "endzeit": 36.68,
+          "text": "Schritt durch wichtig ist dass du vorher"
         },
         {
-          "startzeit": 35.88,
-          "endzeit": 39.800000000000004,
-          "text": "agreed it was awesome, and lots of"
+          "startzeit": 34.64,
+          "endzeit": 38.719,
+          "text": "hier unten noch das PDF herunterlst und"
         },
         {
-          "startzeit": 37.48,
-          "endzeit": 42.04,
-          "text": "people still use them now."
+          "startzeit": 36.68,
+          "endzeit": 40.36,
+          "text": "dann sehen wir uns gleich wieder ich"
         },
         {
-          "startzeit": 39.8,
-          "endzeit": 44.28,
-          "text": "Um and of course Gabe would would know."
+          "startzeit": 38.719,
+          "endzeit": 41.879000000000005,
+          "text": "gehe davon aus du hast das Notenblatt"
         },
         {
-          "startzeit": 42.04,
-          "endzeit": 45.85,
-          "text": "So, thank you, Gabe. Um and it sounds"
+          "startzeit": 40.36,
+          "endzeit": 44.039,
+          "text": "jetzt ausgedruckt hast es vor dir die"
         },
         {
-          "startzeit": 44.28,
-          "endzeit": 47.870000000000005,
-          "text": "like this."
+          "startzeit": 41.879,
+          "endzeit": 45.64,
+          "text": "ersten acht hachte und bevor wir in die"
         },
         {
-          "startzeit": 45.85,
-          "endzeit": 47.870000000000005,
-          "text": ">> [music]"
+          "startzeit": 44.039,
+          "endzeit": 47.84,
+          "text": "Tasten greifen schauen wir uns zunächst"
         },
         {
-          "startzeit": 61.57,
-          "endzeit": 63.59,
-          "text": "[music]"
+          "startzeit": 45.64,
+          "endzeit": 49.719,
+          "text": "ein bisschen so das grobe an um was"
         },
         {
-          "startzeit": 64.4,
-          "endzeit": 71.24000000000001,
-          "text": ">> Okay, they're cheap. They do wear down."
+          "startzeit": 47.84,
+          "endzeit": 52.120000000000005,
+          "text": "geht's eigentlich mit diesem Stück also"
         },
         {
-          "startzeit": 67.84,
-          "endzeit": 73.04,
-          "text": "Um but uh you can afford another one."
+          "startzeit": 49.719,
+          "endzeit": 54.44,
+          "text": "wir haben zunächst ein dreivierteltagt"
         },
         {
-          "startzeit": 71.24,
-          "endzeit": 75.19999999999999,
-          "text": "So,"
+          "startzeit": 52.12,
+          "endzeit": 57.12,
+          "text": "dreiviertel wiwing ist ziemlich unüblich"
         },
         {
-          "startzeit": 73.04,
-          "endzeit": 77.44000000000001,
-          "text": "the other category of pick that people"
+          "startzeit": 54.44,
+          "endzeit": 58.839999999999996,
+          "text": "eigentlich im Jaz aber aus meiner Sicht"
         },
         {
-          "startzeit": 75.2,
-          "endzeit": 79.24000000000001,
-          "text": "often ask me about are more expensive"
+          "startzeit": 57.12,
+          "endzeit": 62.8,
+          "text": "hört sich das super cool an also ich"
         },
         {
-          "startzeit": 77.44,
-          "endzeit": 81.72,
-          "text": "picks made by companies like Tone Slab"
+          "startzeit": 58.84,
+          "endzeit": 64.799,
+          "text": "liebe ein fast 3 das super toll dann"
         },
         {
-          "startzeit": 79.24,
-          "endzeit": 83.03999999999999,
-          "text": "or BlueChip with their proprietary"
+          "startzeit": 62.8,
+          "endzeit": 68.03999999999999,
+          "text": "wenn ich die Ton anchaue habe ich ein"
         },
         {
-          "startzeit": 81.72,
-          "endzeit": 84.6,
-          "text": "plastics or materials or whatever"
+          "startzeit": 64.799,
+          "endzeit": 71.08000000000001,
+          "text": "BFL drin wenn ich das jetzt auf der"
         },
         {
-          "startzeit": 83.04,
-          "endzeit": 87.24000000000001,
-          "text": "they're made of. And they're kind of the"
+          "startzeit": 68.04,
+          "endzeit": 74.08000000000001,
+          "text": "Klaviatur da anschauen habe ich hier"
         },
         {
-          "startzeit": 84.6,
-          "endzeit": 89.32,
-          "text": "similar design in some ways, which is to"
+          "startzeit": 71.08,
+          "endzeit": 77.479,
+          "text": "zwei BS drin ich habe den e wir zum S"
         },
         {
-          "startzeit": 87.24,
-          "endzeit": 90.6,
-          "text": "say a metal band. Let's see if I can"
+          "startzeit": 74.08,
+          "endzeit": 78.88,
+          "text": "und der B wird dann zum bflat kleiner"
         },
         {
-          "startzeit": 89.32,
-          "endzeit": 93.47999999999999,
-          "text": "show it to you."
+          "startzeit": 77.479,
+          "endzeit": 81.03999999999999,
+          "text": "Hinweis ich benutze immer die"
         },
         {
-          "startzeit": 90.6,
-          "endzeit": 95.19999999999999,
-          "text": "Metal band with the blade"
+          "startzeit": 78.88,
+          "endzeit": 83.56,
+          "text": "internationale Ausdrucksweise drum"
         },
         {
-          "startzeit": 93.48,
-          "endzeit": 98.52000000000001,
-          "text": "kind of riveted on there, or however"
+          "startzeit": 81.04,
+          "endzeit": 86.72,
+          "text": "spreche ich da von einem bflat also das"
         },
         {
-          "startzeit": 95.2,
-          "endzeit": 101.32000000000001,
-          "text": "they connect that. Uh and the Tone Slab"
+          "startzeit": 83.56,
+          "endzeit": 86.72,
+          "text": "ist das Tonmaterial"
         },
         {
-          "startzeit": 98.52,
-          "endzeit": 103.0,
-          "text": "one has this kind of more pointy"
+          "startzeit": 87.0,
+          "endzeit": 92.88,
+          "text": "dasuntert und ich habe praktisch beim"
         },
         {
-          "startzeit": 101.32,
-          "endzeit": 107.44,
-          "text": "standard blade, kind of similar to other"
+          "startzeit": 90.64,
+          "endzeit": 94.68,
+          "text": "ganzen Standard habe ich da"
         },
         {
-          "startzeit": 103.0,
-          "endzeit": 107.44,
-          "text": "picks I've used. Sounds like this."
+          "startzeit": 92.88,
+          "endzeit": 97.119,
+          "text": "grundsätzlich immer diese Töne drin es"
         },
         {
-          "startzeit": 108.076,
-          "endzeit": 110.09599999999999,
-          "text": ">> [music]"
+          "startzeit": 94.68,
+          "endzeit": 99.60000000000001,
+          "text": "gibt ein paar Töne die noch bisschen"
         },
         {
-          "startzeit": 117.246,
-          "endzeit": 119.26599999999999,
-          "text": "[music]"
+          "startzeit": 97.119,
+          "endzeit": 101.28,
+          "text": "anders sind aber sind nicht viele und"
         },
         {
-          "startzeit": 123.141,
-          "endzeit": 125.161,
-          "text": "[music]"
+          "startzeit": 99.6,
+          "endzeit": 104.32,
+          "text": "wichtig ist einfach immer wenn du ein"
         },
         {
-          "startzeit": 126.84,
-          "endzeit": 129.96,
-          "text": ">> So, that's what that sounds like. They"
+          "startzeit": 101.28,
+          "endzeit": 106.07900000000001,
+          "text": "Stück dir aneignest du studierst das"
         },
         {
-          "startzeit": 128.44,
-          "endzeit": 132.6,
-          "text": "have another one"
+          "startzeit": 104.32,
+          "endzeit": 108.63999999999999,
+          "text": "eine ist wichtig dass das tommaterial"
         },
         {
-          "startzeit": 129.96,
-          "endzeit": 134.92000000000002,
-          "text": "which is this kind of rounded edge, kind"
+          "startzeit": 106.079,
+          "endzeit": 111.67999999999999,
+          "text": "kannst das melodische Tonmaterial wie"
         },
         {
-          "startzeit": 132.6,
-          "endzeit": 136.12,
-          "text": "of stubby version. Some people prefer"
+          "startzeit": 108.64,
+          "endzeit": 113.43900000000001,
+          "text": "auch das harmonische Tonmaterial und"
         },
         {
-          "startzeit": 134.92,
-          "endzeit": 137.39999999999998,
-          "text": "that shape"
+          "startzeit": 111.68,
+          "endzeit": 115.68,
+          "text": "beim harmonischen Tonmaterial da haben"
         },
         {
-          "startzeit": 136.12,
-          "endzeit": 138.48000000000002,
-          "text": "and so they're kind of accommodating for"
+          "startzeit": 113.439,
+          "endzeit": 118.24,
+          "text": "wir dann die sogenannten stufenakkorde"
         },
         {
-          "startzeit": 137.4,
-          "endzeit": 140.4,
-          "text": "that."
+          "startzeit": 115.68,
+          "endzeit": 120.36000000000001,
+          "text": "im ch sind das dann mehrheitig die vier"
         },
         {
-          "startzeit": 138.48,
-          "endzeit": 141.959,
-          "text": "Uh not the shape I'm used to, so a"
+          "startzeit": 118.24,
+          "endzeit": 122.479,
+          "text": "Klänge und wenn ich hier bei jedem"
         },
         {
-          "startzeit": 140.4,
-          "endzeit": 143.446,
-          "text": "little weird to play with. But anyway,"
+          "startzeit": 120.36,
+          "endzeit": 124.92,
+          "text": "einzelnen Ton ein vierklang binden würde"
         },
         {
-          "startzeit": 141.959,
-          "endzeit": 145.466,
-          "text": "this is what it sounds like."
+          "startzeit": 122.479,
+          "endzeit": 132.2,
+          "text": "dann kriege ich zunächst den B flat"
         },
         {
-          "startzeit": 143.446,
-          "endzeit": 145.466,
-          "text": ">> [music]"
+          "startzeit": 124.92,
+          "endzeit": 139.28,
+          "text": "major 7 c m 7 D 7 as major 7"
         },
         {
-          "startzeit": 148.686,
-          "endzeit": 150.70600000000002,
-          "text": "[music]"
+          "startzeit": 132.2,
+          "endzeit": 141.2,
+          "text": "F7 GM 7 a/b vermindert und bflat major 7"
         },
         {
-          "startzeit": 153.271,
-          "endzeit": 155.291,
-          "text": "[music]"
+          "startzeit": 139.28,
+          "endzeit": 142.8,
+          "text": "wieder und bei diesem Stück habe ich"
         },
         {
-          "startzeit": 158.511,
-          "endzeit": 160.531,
-          "text": "[music]"
+          "startzeit": 141.2,
+          "endzeit": 144.95899999999997,
+          "text": "auch noch paar andere Akkorde die"
         },
         {
-          "startzeit": 163.56,
-          "endzeit": 167.12,
-          "text": ">> There you go."
+          "startzeit": 142.8,
+          "endzeit": 146.28,
+          "text": "davorkommen die haben no ein bestimmten"
         },
         {
-          "startzeit": 164.72,
-          "endzeit": 169.35999999999999,
-          "text": "Uh and then the"
+          "startzeit": 144.959,
+          "endzeit": 148.04,
+          "text": "Zusammenhang die haben eine bestimmte"
         },
         {
-          "startzeit": 167.12,
-          "endzeit": 171.8,
-          "text": "kind of original expensive thumb pick, I"
+          "startzeit": 146.28,
+          "endzeit": 149.92,
+          "text": "Funktion aber das wird den Rahmen jetzt"
         },
         {
-          "startzeit": 169.36,
-          "endzeit": 173.56,
-          "text": "think anyway, uh was the BlueChip, which"
+          "startzeit": 148.04,
+          "endzeit": 152.04,
+          "text": "sprengen in diesem Video dann würde ich"
         },
         {
-          "startzeit": 171.8,
-          "endzeit": 174.88000000000002,
-          "text": "you may have seen before. Similar"
+          "startzeit": 149.92,
+          "endzeit": 154.07999999999998,
+          "text": "sagen wir greifen jetzt wir konkret in"
         },
         {
-          "startzeit": 173.56,
-          "endzeit": 178.48,
-          "text": "design,"
+          "startzeit": 152.04,
+          "endzeit": 155.56,
+          "text": "die Tasten ich zeig das immer vorhin so"
         },
         {
-          "startzeit": 174.88,
-          "endzeit": 179.959,
-          "text": "uh metal band and then kind of riveted"
+          "startzeit": 154.08,
+          "endzeit": 157.20000000000002,
+          "text": "denn wenn du dieses harmonische"
         },
         {
-          "startzeit": 178.48,
-          "endzeit": 182.11999999999998,
-          "text": "on there"
+          "startzeit": 155.56,
+          "endzeit": 159.44,
+          "text": "melodische Material unter den Fingern"
         },
         {
-          "startzeit": 179.959,
-          "endzeit": 184.08,
-          "text": "pick material, whatever it is."
+          "startzeit": 157.2,
+          "endzeit": 161.23899999999998,
+          "text": "hast dann wird es dir viel einfacher"
         },
         {
-          "startzeit": 182.12,
-          "endzeit": 185.239,
-          "text": "Um and these were really popular for a"
+          "startzeit": 159.44,
+          "endzeit": 163.159,
+          "text": "fallen die Sachen dann sofort auch zu"
         },
         {
-          "startzeit": 184.08,
-          "endzeit": 187.16000000000003,
-          "text": "long time and they were kind of the only"
+          "startzeit": 161.239,
+          "endzeit": 166.08,
+          "text": "spielen oder"
         },
         {
-          "startzeit": 185.239,
-          "endzeit": 189.28,
-          "text": "pick in this style for a long time until"
+          "startzeit": 163.159,
+          "endzeit": 168.12,
+          "text": "auch bisschen Ausblick für dich wen"
         },
         {
-          "startzeit": 187.16,
-          "endzeit": 192.79999999999998,
-          "text": "Tone Slab came along. But it's worth"
+          "startzeit": 166.08,
+          "endzeit": 170.31900000000002,
+          "text": "später nur ein lad vorte hast kannst du"
         },
         {
-          "startzeit": 189.28,
-          "endzeit": 192.8,
-          "text": "mentioning cuz people still love them."
+          "startzeit": 168.12,
+          "endzeit": 172.36,
+          "text": "es sofort arrangieren du kannst es"
         },
         {
-          "startzeit": 193.882,
-          "endzeit": 195.90200000000002,
-          "text": ">> [music]"
+          "startzeit": 170.319,
+          "endzeit": 174.48,
+          "text": "sofort spielen auch nur lead sheet das"
         },
         {
-          "startzeit": 201.087,
-          "endzeit": 203.107,
-          "text": "[music]"
+          "startzeit": 172.36,
+          "endzeit": 177.68,
+          "text": "ist das was die Jaz Pianisten wirklich"
         },
         {
-          "startzeit": 206.327,
-          "endzeit": 208.347,
-          "text": "[music]"
+          "startzeit": 174.48,
+          "endzeit": 179.56,
+          "text": "können und was die auch machen also dann"
         },
         {
-          "startzeit": 210.912,
-          "endzeit": 214.72,
-          "text": "[music]"
+          "startzeit": 177.68,
+          "endzeit": 182.92000000000002,
+          "text": "würde ich sagen wir schauen zu nächst"
         },
         {
-          "startzeit": 212.36,
-          "endzeit": 216.60000000000002,
-          "text": ">> So, that's the BlueChip. They may have"
+          "startzeit": 179.56,
+          "endzeit": 186.28,
+          "text": "ein mal nur die linke Hand an ich habe"
         },
         {
-          "startzeit": 214.72,
-          "endzeit": 219.68,
-          "text": "some other models. I think that's just"
+          "startzeit": 182.92,
+          "endzeit": 189.04,
+          "text": "hier das so arrangiert dass ich jeweils"
         },
         {
-          "startzeit": 216.6,
-          "endzeit": 221.4,
-          "text": "the regular large version."
+          "startzeit": 186.28,
+          "endzeit": 191.879,
+          "text": "immer ein Grundton habe dann diese Tee"
         },
         {
-          "startzeit": 219.68,
-          "endzeit": 223.68,
-          "text": "For context"
+          "startzeit": 189.04,
+          "endzeit": 194.4,
+          "text": "oder den Grundton und die Terz das ist"
         },
         {
-          "startzeit": 221.4,
-          "endzeit": 226.28,
-          "text": "this is the to remind you, this is the"
+          "startzeit": 191.879,
+          "endzeit": 196.76,
+          "text": "die einfachste möglichste Art wie man"
         },
         {
-          "startzeit": 223.68,
-          "endzeit": 226.28,
-          "text": "Ultex."
+          "startzeit": 194.4,
+          "endzeit": 199.56,
+          "text": "diese Akkorde rrangieren kann ich würde"
         },
         {
-          "startzeit": 232.527,
-          "endzeit": 234.547,
-          "text": ">> [music]"
+          "startzeit": 196.76,
+          "endzeit": 201.72,
+          "text": "nie hingehen und da jeweils diese ganzen"
         },
         {
-          "startzeit": 240.387,
-          "endzeit": 242.407,
-          "text": "[music]"
+          "startzeit": 199.56,
+          "endzeit": 204.04,
+          "text": "Akkorde in der Grundstellung spielen das"
         },
         {
-          "startzeit": 244.88,
-          "endzeit": 248.35999999999999,
-          "text": ">> My apologies for the tuning. So, pros"
+          "startzeit": 201.72,
+          "endzeit": 206.08,
+          "text": "ist zwar interessant"
         },
         {
-          "startzeit": 246.92,
-          "endzeit": 251.51999999999998,
-          "text": "and cons."
+          "startzeit": 204.04,
+          "endzeit": 207.84,
+          "text": "wenn ich das zunächst analysieren möchte"
         },
         {
-          "startzeit": 248.36,
-          "endzeit": 255.16000000000003,
-          "text": "The Dunlop Ultex is cheap."
+          "startzeit": 206.08,
+          "endzeit": 210.239,
+          "text": "und ich habe noch nicht so ein Gehör für"
         },
         {
-          "startzeit": 251.52,
-          "endzeit": 256.76,
-          "text": "Uh and it sounds great to me. I think"
+          "startzeit": 207.84,
+          "endzeit": 212.239,
+          "text": "chess da gehe ich mal hin und sag okay"
         },
         {
-          "startzeit": 255.16,
-          "endzeit": 258.12,
-          "text": "it's got a really nice snappy sound on"
+          "startzeit": 210.239,
+          "endzeit": 215.20000000000002,
+          "text": "wie hören sich diese Akkorde eigentlich"
         },
         {
-          "startzeit": 256.76,
-          "endzeit": 260.28,
-          "text": "the fourth string and I really like"
+          "startzeit": 212.239,
+          "endzeit": 218.439,
+          "text": "an ah die würden sich da so anhören so"
         },
         {
-          "startzeit": 258.12,
-          "endzeit": 262.04,
-          "text": "that. Uh and then it's easy to play"
+          "startzeit": 215.2,
+          "endzeit": 222.04,
+          "text": "in dieser Art das sind die Vierklänge"
         },
         {
-          "startzeit": 260.28,
-          "endzeit": 263.28,
-          "text": "with. It's pretty smooth on the strings."
+          "startzeit": 218.439,
+          "endzeit": 224.159,
+          "text": "jetzt aber im Gebra im Gebrauch im"
         },
         {
-          "startzeit": 262.04,
-          "endzeit": 265.40000000000003,
-          "text": "So,"
+          "startzeit": 222.04,
+          "endzeit": 225.64,
+          "text": "alltäglichen ch Gebrauch werde ich die"
         },
         {
-          "startzeit": 263.28,
-          "endzeit": 266.88,
-          "text": "comfortable, great, pros. Cons, they"
+          "startzeit": 224.159,
+          "endzeit": 227.439,
+          "text": "Voicings niemals so spielen der"
         },
         {
-          "startzeit": 265.4,
-          "endzeit": 268.44,
-          "text": "wear out pretty fast. So, over a long"
+          "startzeit": 225.64,
+          "endzeit": 228.83999999999997,
+          "text": "Grundstellung und so habe ich jetzt ein"
         },
         {
-          "startzeit": 266.88,
-          "endzeit": 270.44,
-          "text": "enough timeline, I'm going to spend way"
+          "startzeit": 227.439,
+          "endzeit": 232.0,
+          "text": "bisschen anders arrangiert al ich habe"
         },
         {
-          "startzeit": 268.44,
-          "endzeit": 272.84,
-          "text": "more money on these than I would on an"
+          "startzeit": 228.84,
+          "endzeit": 234.519,
+          "text": "jetzt den Grundton und diese Tee mit der"
         },
         {
-          "startzeit": 270.44,
-          "endzeit": 274.68,
-          "text": "expensive pick that's like 30, 40, 50"
+          "startzeit": 232.0,
+          "endzeit": 236.28,
+          "text": "anderen Hand werden wir dann noch einen"
         },
         {
-          "startzeit": 272.84,
-          "endzeit": 276.76,
-          "text": "dollars. So, that doesn't really bother"
+          "startzeit": 234.519,
+          "endzeit": 238.87900000000002,
+          "text": "Zusätzen Ton hinzufügen und dann kriegen"
         },
         {
-          "startzeit": 274.68,
-          "endzeit": 279.16,
-          "text": "me, but"
+          "startzeit": 236.28,
+          "endzeit": 240.48,
+          "text": "wir dann die coolen Jaz voicingser habe"
         },
         {
-          "startzeit": 276.76,
-          "endzeit": 280.52,
-          "text": "purely financially, the expensive picks"
+          "startzeit": 238.879,
+          "endzeit": 243.72,
+          "text": "ich Grundton"
         },
         {
-          "startzeit": 279.16,
-          "endzeit": 281.96000000000004,
-          "text": "are cheaper in the long run because they"
+          "startzeit": 240.48,
+          "endzeit": 247.04,
+          "text": "beim D7 habe ich nur Grund und Herz beim"
         },
         {
-          "startzeit": 280.52,
-          "endzeit": 283.08,
-          "text": "don't wear out. So,"
+          "startzeit": 243.72,
+          "endzeit": 251.84,
+          "text": "S major 7 habe ich auch Grund und"
         },
         {
-          "startzeit": 281.96,
-          "endzeit": 284.52,
-          "text": "there you go."
+          "startzeit": 247.04,
+          "endzeit": 254.519,
+          "text": "Herz dann habe ich den G7 grundum setime"
         },
         {
-          "startzeit": 283.08,
-          "endzeit": 285.84,
-          "text": "Pros and cons about the expensive picks,"
+          "startzeit": 251.84,
+          "endzeit": 255.639,
+          "text": "kleine ctime natürlich dann habe ich den"
         },
         {
-          "startzeit": 284.52,
-          "endzeit": 287.52,
-          "text": "that's kind of true for all of them, the"
+          "startzeit": 254.519,
+          "endzeit": 259.84000000000003,
+          "text": "C"
         },
         {
-          "startzeit": 285.84,
-          "endzeit": 290.919,
-          "text": "Tone Slab and BlueChip. You just have to"
+          "startzeit": 255.639,
+          "endzeit": 263.56,
+          "text": "M7 Grundton kleine settime Grundton Terz"
         },
         {
-          "startzeit": 287.52,
+          "startzeit": 259.84,
+          "endzeit": 267.03999999999996,
+          "text": "beim G7 dann habe ich Grundton kleine"
+        },
+        {
+          "startzeit": 263.56,
+          "endzeit": 271.08,
+          "text": "settime beim C7 und beim F7 nochmals"
+        },
+        {
+          "startzeit": 267.04,
+          "endzeit": 274.16,
+          "text": "Grund und Herz und und so wenn du"
+        },
+        {
+          "startzeit": 271.08,
+          "endzeit": 276.75899999999996,
+          "text": "das Notenblatt jetzt weglegst dann"
+        },
+        {
+          "startzeit": 274.16,
+          "endzeit": 278.12,
+          "text": "solltest du in der Lage sein kannst auch"
+        },
+        {
+          "startzeit": 276.759,
+          "endzeit": 280.36,
+          "text": "ein kleinen Hinweis noch machen okay"
+        },
+        {
+          "startzeit": 278.12,
+          "endzeit": 282.0,
+          "text": "hier habe ich 17 oder 13 als"
+        },
+        {
+          "startzeit": 280.36,
+          "endzeit": 284.8,
+          "text": "intervallstruktur solltest du so"
+        },
+        {
+          "startzeit": 282.0,
+          "endzeit": 286.19,
+          "text": "hingehen können auch ohne Noten und das"
+        },
+        {
+          "startzeit": 284.8,
+          "endzeit": 290.039,
+          "text": "dann auch sofort so spielen"
+        },
+        {
+          "startzeit": 286.19,
+          "endzeit": 292.28,
+          "text": "[Musik]"
+        },
+        {
+          "startzeit": 290.039,
           "endzeit": 293.88,
-          "text": "prefer one sound or another. Um"
+          "text": "können so jetzt habe ich die eren"
         },
         {
-          "startzeit": 290.919,
-          "endzeit": 295.919,
-          "text": "Pros, they last a really long time. So,"
+          "startzeit": 292.28,
+          "endzeit": 295.11999999999995,
+          "text": "nachtag einfach so gespielt ich habe"
         },
         {
           "startzeit": 293.88,
-          "endzeit": 297.15999999999997,
-          "text": "over the long term, cheaper."
+          "endzeit": 298.32,
+          "text": "jetzt nicht mehr auf das notmaterial"
         },
         {
-          "startzeit": 295.919,
-          "endzeit": 299.24,
-          "text": "Um"
+          "startzeit": 295.12,
+          "endzeit": 300.44,
+          "text": "geachtet sondern nur noch auf die"
         },
         {
-          "startzeit": 297.16,
-          "endzeit": 300.56,
-          "text": "and you're, you know, you're not"
+          "startzeit": 298.32,
+          "endzeit": 303.0,
+          "text": "Akkordbezeichnungen oben"
         },
         {
-          "startzeit": 299.24,
-          "endzeit": 301.72,
-          "text": "switching picks out. They don't get worn"
+          "startzeit": 300.44,
+          "endzeit": 304.71999999999997,
+          "text": "und wenn ich jetzt nach ein weiteren Ton"
         },
         {
-          "startzeit": 300.56,
-          "endzeit": 304.44,
-          "text": "down."
+          "startzeit": 303.0,
+          "endzeit": 308.479,
+          "text": "hinzufüge dann kriege ich schon ein"
         },
         {
-          "startzeit": 301.72,
-          "endzeit": 305.68,
-          "text": "Um and then you have to like get another"
+          "startzeit": 304.72,
+          "endzeit": 311.91900000000004,
+          "text": "ziemlich cooles Jaz voicing beim bflat"
         },
         {
-          "startzeit": 304.44,
-          "endzeit": 308.4,
-          "text": "one worn just the right amount,"
+          "startzeit": 308.479,
+          "endzeit": 314.88,
+          "text": "hab Grundton große setime und dann die"
         },
         {
-          "startzeit": 305.68,
-          "endzeit": 309.68,
-          "text": "something like that. Um"
+          "startzeit": 311.919,
+          "endzeit": 318.35999999999996,
+          "text": "Terz die große Terz wunderschön und"
         },
         {
-          "startzeit": 308.4,
-          "endzeit": 310.76,
-          "text": "Cons,"
+          "startzeit": 314.88,
+          "endzeit": 320.52,
+          "text": "schen wir bat major du fragst s"
         },
         {
-          "startzeit": 309.68,
-          "endzeit": 312.6,
-          "text": "I don't really like the way that they"
+          "startzeit": 318.36,
+          "endzeit": 322.96000000000004,
+          "text": "vermutlich da fehlt do noch ein Ton da"
         },
         {
-          "startzeit": 310.76,
-          "endzeit": 314.08,
-          "text": "feel. The"
+          "startzeit": 320.52,
+          "endzeit": 325.0,
+          "text": "fehlt do noch der F den bei der"
         },
         {
-          "startzeit": 312.6,
-          "endzeit": 316.08000000000004,
-          "text": "way that the metal band feels on my"
+          "startzeit": 322.96,
+          "endzeit": 327.63899999999995,
+          "text": "Grundstellung haben wir das hier und"
         },
         {
-          "startzeit": 314.08,
-          "endzeit": 317.52,
-          "text": "thumb is not super comfortable and the"
+          "startzeit": 325.0,
+          "endzeit": 330.36,
+          "text": "dieser fehlt jetzt plötzlich und das ist"
         },
         {
-          "startzeit": 316.08,
-          "endzeit": 318.68,
-          "text": "sound"
+          "startzeit": 327.639,
+          "endzeit": 331.919,
+          "text": "deshalb so weil im Jaz wird die Quinte"
         },
         {
-          "startzeit": 317.52,
-          "endzeit": 320.96,
-          "text": "doesn't really work with the way that I"
+          "startzeit": 330.36,
+          "endzeit": 333.91900000000004,
+          "text": "als sehr langweiliges Intervall"
         },
         {
-          "startzeit": 318.68,
-          "endzeit": 322.56,
-          "text": "play and would probably sound better if"
-        },
-        {
-          "startzeit": 320.96,
-          "endzeit": 326.79999999999995,
-          "text": "I played a little differently, but I"
-        },
-        {
-          "startzeit": 322.56,
-          "endzeit": 329.0,
-          "text": "don't. So, it's not for me. Um That"
-        },
-        {
-          "startzeit": 326.8,
-          "endzeit": 330.96000000000004,
-          "text": "said, I know a lot of people"
-        },
-        {
-          "startzeit": 329.0,
-          "endzeit": 332.96,
-          "text": "who I wish I could play banjo like them,"
-        },
-        {
-          "startzeit": 330.96,
-          "endzeit": 334.84,
-          "text": "who use the Tone Slab and prefer it or"
-        },
-        {
-          "startzeit": 332.96,
+          "startzeit": 331.919,
           "endzeit": 336.0,
-          "text": "use the BlueChip and prefer it and they"
+          "text": "angesehen das lassen wir der Regel immer"
         },
         {
-          "startzeit": 334.84,
-          "endzeit": 338.76,
-          "text": "sound great and I wouldn't change"
+          "startzeit": 333.919,
+          "endzeit": 338.88,
+          "text": "weg es seid es ist alteriert das ist ein"
         },
         {
           "startzeit": 336.0,
-          "endzeit": 341.12,
-          "text": "anything about their sound. So, that's"
+          "endzeit": 341.08,
+          "text": "Hal vertieft oder halt erhöht aber so in"
         },
         {
-          "startzeit": 338.76,
-          "endzeit": 342.96,
-          "text": "my personal preference and I'm glad that"
+          "startzeit": 338.88,
+          "endzeit": 343.08,
+          "text": "dieser Art lasse ich das weg und das ist"
         },
         {
-          "startzeit": 341.12,
-          "endzeit": 346.32,
-          "text": "their personal preference sounds as good"
+          "startzeit": 341.08,
+          "endzeit": 346.68,
+          "text": "eigentlich dann schon die Definition"
         },
         {
-          "startzeit": 342.96,
-          "endzeit": 349.08,
-          "text": "as it does. But, for me, the the Ultex"
+          "startzeit": 343.08,
+          "endzeit": 349.44,
+          "text": "eines bflat major 7 dann wenn ich"
         },
         {
-          "startzeit": 346.32,
-          "endzeit": 351.28,
-          "text": "is the is the one I go with. It's about"
+          "startzeit": 346.68,
+          "endzeit": 352.36,
+          "text": "weitergehe habe ich den"
         },
         {
-          "startzeit": 349.08,
-          "endzeit": 353.76,
-          "text": "time I got a new one, but"
+          "startzeit": 349.44,
+          "endzeit": 354.24,
+          "text": "D7 hier habe ich Grund und Herz jetzt"
         },
         {
-          "startzeit": 351.28,
-          "endzeit": 356.28,
-          "text": "they still sound pretty good. So,"
+          "startzeit": 352.36,
+          "endzeit": 356.44,
+          "text": "habe ich die Kleine sentime hier auch"
         },
         {
-          "startzeit": 353.76,
-          "endzeit": 358.2,
-          "text": "that's as much as I can tell you about"
+          "startzeit": 354.24,
+          "endzeit": 358.84000000000003,
+          "text": "hier dasselbe Prinzip ich lass die"
         },
         {
-          "startzeit": 356.28,
-          "endzeit": 361.96,
-          "text": "the thumb picks that I use and the thumb"
+          "startzeit": 356.44,
+          "endzeit": 360.68,
+          "text": "Quinte jetzt weg die Quinte hat auch"
         },
         {
-          "startzeit": 358.2,
-          "endzeit": 363.4,
-          "text": "picks that you might want to try."
+          "startzeit": 358.84,
+          "endzeit": 363.23999999999995,
+          "text": "eine sehr spezielle Funktion das sehen"
         },
         {
-          "startzeit": 361.96,
-          "endzeit": 365.91999999999996,
-          "text": "That'll do it. Thanks for watching. See"
+          "startzeit": 360.68,
+          "endzeit": 367.039,
+          "text": "wir gleich miteinander dann habe ich den"
         },
         {
-          "startzeit": 363.4,
-          "endzeit": 365.91999999999996,
-          "text": "you next time."
+          "startzeit": 363.24,
+          "endzeit": 368.599,
+          "text": "S major 7 hier auch dasselbe ich lass"
+        },
+        {
+          "startzeit": 367.039,
+          "endzeit": 372.599,
+          "text": "die Quinte da"
+        },
+        {
+          "startzeit": 368.599,
+          "endzeit": 375.919,
+          "text": "weg und dann habe ich den"
+        },
+        {
+          "startzeit": 372.599,
+          "endzeit": 378.15999999999997,
+          "text": "G7 da kleiner Hinweis wenn du das"
+        },
+        {
+          "startzeit": 375.919,
+          "endzeit": 381.15999999999997,
+          "text": "Notenblatt anschaust dann siehst Du"
+        },
+        {
+          "startzeit": 378.16,
+          "endzeit": 383.59900000000005,
+          "text": "jeweils dass die Notenhälse"
+        },
+        {
+          "startzeit": 381.16,
+          "endzeit": 385.759,
+          "text": "nach unten zeigen und zum Teil nach oben"
+        },
+        {
+          "startzeit": 383.599,
+          "endzeit": 388.8,
+          "text": "alles was nach unten zeigt bedeutet das"
+        },
+        {
+          "startzeit": 385.759,
+          "endzeit": 390.599,
+          "text": "gehört zum harmonischen Gerüst und das"
+        },
+        {
+          "startzeit": 388.8,
+          "endzeit": 393.0,
+          "text": "spiele ich falls möglich auch ein"
+        },
+        {
+          "startzeit": 390.599,
+          "endzeit": 394.88,
+          "text": "bisschen leiser als die Melodie aber"
+        },
+        {
+          "startzeit": 393.0,
+          "endzeit": 397.12,
+          "text": "dann weißt Du okay hey das gehört"
+        },
+        {
+          "startzeit": 394.88,
+          "endzeit": 399.599,
+          "text": "wirklich zum harmonischen Gerüst ich"
+        },
+        {
+          "startzeit": 397.12,
+          "endzeit": 403.759,
+          "text": "habe es einfach auf beide Hände"
+        },
+        {
+          "startzeit": 399.599,
+          "endzeit": 403.759,
+          "text": "verteilt dann haben wir den"
+        },
+        {
+          "startzeit": 403.84,
+          "endzeit": 409.67999999999995,
+          "text": "C7 dann haben wir den"
+        },
+        {
+          "startzeit": 407.44,
+          "endzeit": 412.479,
+          "text": "G7 und dann habe ich hier so eine"
+        },
+        {
+          "startzeit": 409.68,
+          "endzeit": 415.96,
+          "text": "chromatische rückung jetzt geht's nach"
+        },
+        {
+          "startzeit": 412.479,
+          "endzeit": 419.87899999999996,
+          "text": "E und dann geht's nach"
+        },
+        {
+          "startzeit": 415.96,
+          "endzeit": 421.44,
+          "text": "F F7 und habe ich hier den die"
+        },
+        {
+          "startzeit": 419.879,
+          "endzeit": 425.47900000000004,
+          "text": "chromatische rückung hier ist einfach"
+        },
+        {
+          "startzeit": 421.44,
+          "endzeit": 429.28,
+          "text": "das das das und das ist so eine typische"
+        },
+        {
+          "startzeit": 425.479,
+          "endzeit": 431.75899999999996,
+          "text": "dominantkette G7 ist dominante von C7 C7"
+        },
+        {
+          "startzeit": 429.28,
+          "endzeit": 433.79999999999995,
+          "text": "ist dominante von F7 und F7 ist"
+        },
+        {
+          "startzeit": 431.759,
+          "endzeit": 436.44,
+          "text": "dominante dann von der ersten Stufe"
+        },
+        {
+          "startzeit": 433.8,
+          "endzeit": 438.319,
+          "text": "wieder von bflat Major 7ben also wenn"
+        },
+        {
+          "startzeit": 436.44,
+          "endzeit": 440.33,
+          "text": "ich die letzten drei tte noch mal"
+        },
+        {
+          "startzeit": 438.319,
+          "endzeit": 443.48,
+          "text": "anschaue dann habe ich das"
+        },
+        {
+          "startzeit": 440.33,
+          "endzeit": 443.47999999999996,
+          "text": "[Musik]"
+        },
+        {
+          "startzeit": 444.8,
+          "endzeit": 449.919,
+          "text": "hier so wenn ich die ganzen acht Tag"
+        },
+        {
+          "startzeit": 447.8,
+          "endzeit": 452.199,
+          "text": "jetzt nochm so spielen würde kann sich"
+        },
+        {
+          "startzeit": 449.919,
+          "endzeit": 452.19899999999996,
+          "text": "das so"
+        },
+        {
+          "startzeit": 453.48,
+          "endzeit": 469.159,
+          "text": "[Musik]"
+        },
+        {
+          "startzeit": 465.039,
+          "endzeit": 471.479,
+          "text": "anhören genau und jetzt geht's darum"
+        },
+        {
+          "startzeit": 469.159,
+          "endzeit": 474.24,
+          "text": "dass du dir die Melodie vorstellst"
+        },
+        {
+          "startzeit": 471.479,
+          "endzeit": 476.039,
+          "text": "respektive singst dazu bevor wir die"
+        },
+        {
+          "startzeit": 474.24,
+          "endzeit": 479.56,
+          "text": "Melodie überhaupt spielen dann hast du"
+        },
+        {
+          "startzeit": 476.039,
+          "endzeit": 482.56,
+          "text": "wirklich ein absolut akkurates Klangbild"
+        },
+        {
+          "startzeit": 479.56,
+          "endzeit": 482.56,
+          "text": "der ganzen Sache also"
+        },
+        {
+          "startzeit": 484.28,
+          "endzeit": 489.87899999999996,
+          "text": "ich und das ist auch ein bisschen tricky"
+        },
+        {
+          "startzeit": 487.0,
+          "endzeit": 491.0,
+          "text": "denn wir befinden uns da hier im Jaz und"
+        },
+        {
+          "startzeit": 489.879,
+          "endzeit": 492.759,
+          "text": "da gibt's auch ein bisschen"
+        },
+        {
+          "startzeit": 491.0,
+          "endzeit": 495.12,
+          "text": "spannungstöne drin gerade bei den ersten"
+        },
+        {
+          "startzeit": 492.759,
+          "endzeit": 496.42,
+          "text": "vier Takten wenn ich das so habe dann"
+        },
+        {
+          "startzeit": 495.12,
+          "endzeit": 506.36,
+          "text": "krieg ich"
+        },
+        {
+          "startzeit": 496.42,
+          "endzeit": 509.78000000000003,
+          "text": "[Musik]"
+        },
+        {
+          "startzeit": 506.36,
+          "endzeit": 517.479,
+          "text": "das das misschen hoch zu singen für mich"
+        },
+        {
+          "startzeit": 509.78,
+          "endzeit": 519.959,
+          "text": "[Musik]"
+        },
+        {
+          "startzeit": 517.479,
+          "endzeit": 522.159,
+          "text": "genau also ist doch hoch du kannst auch"
+        },
+        {
+          "startzeit": 519.959,
+          "endzeit": 524.56,
+          "text": "Pfeifen oder suumen aber wenn du es"
+        },
+        {
+          "startzeit": 522.159,
+          "endzeit": 526.72,
+          "text": "schon mit zoumen kannst mit singen"
+        },
+        {
+          "startzeit": 524.56,
+          "endzeit": 529.399,
+          "text": "kannst dann hast du wirklich eine"
+        },
+        {
+          "startzeit": 526.72,
+          "endzeit": 532.6,
+          "text": "absolut korrekte Klangvorstellung von"
+        },
+        {
+          "startzeit": 529.399,
+          "endzeit": 534.16,
+          "text": "dem Bild von diesem chänder wenn du eine"
+        },
+        {
+          "startzeit": 532.6,
+          "endzeit": 537.48,
+          "text": "Klangvorstellung hast wenn es gut im"
+        },
+        {
+          "startzeit": 534.16,
+          "endzeit": 539.68,
+          "text": "Gehör hast dann wird sich das überall"
+        },
+        {
+          "startzeit": 537.48,
+          "endzeit": 542.6800000000001,
+          "text": "auswirken dann wird alles was du du"
+        },
+        {
+          "startzeit": 539.68,
+          "endzeit": 545.3599999999999,
+          "text": "spielst viel mehr Gewicht haben und auch"
+        },
+        {
+          "startzeit": 542.68,
+          "endzeit": 547.4799999999999,
+          "text": "dann wenn du später das warierst W das"
+        },
+        {
+          "startzeit": 545.36,
+          "endzeit": 549.88,
+          "text": "im Schi macht oder du improvisierst"
+        },
+        {
+          "startzeit": 547.48,
+          "endzeit": 551.76,
+          "text": "darüber dann wird das nicht mehr ir so"
+        },
+        {
+          "startzeit": 549.88,
+          "endzeit": 553.4399999999999,
+          "text": "ein rumgeklimper sein mit ein paar Licks"
+        },
+        {
+          "startzeit": 551.76,
+          "endzeit": 555.64,
+          "text": "und da so ein bisschen Tricks oder so"
+        },
+        {
+          "startzeit": 553.44,
+          "endzeit": 558.839,
+          "text": "sondern dann wird das Ganze so eine"
+        },
+        {
+          "startzeit": 555.64,
+          "endzeit": 562.4399999999999,
+          "text": "Einheit sein dass jeder der dazuh hört"
+        },
+        {
+          "startzeit": 558.839,
+          "endzeit": 564.6,
+          "text": "der sagt der weiß was er tut der hört"
+        },
+        {
+          "startzeit": 562.44,
+          "endzeit": 566.519,
+          "text": "das auch das ist ih sich geschlossen und"
+        },
+        {
+          "startzeit": 564.6,
+          "endzeit": 568.279,
+          "text": "korrekt und deshalb ist so wichtig dass"
+        },
+        {
+          "startzeit": 566.519,
+          "endzeit": 571.279,
+          "text": "du auch früh auch wenn du so ein"
+        },
+        {
+          "startzeit": 568.279,
+          "endzeit": 574.0,
+          "text": "einfaches hast dass du dir früh ein"
+        },
+        {
+          "startzeit": 571.279,
+          "endzeit": 576.36,
+          "text": "Klangbild erarbeitest wo du einfach"
+        },
+        {
+          "startzeit": 574.0,
+          "endzeit": 578.64,
+          "text": "weißt nach gehöh wie das ganze"
+        },
+        {
+          "startzeit": 576.36,
+          "endzeit": 581.2,
+          "text": "funktioniert und wie sich anhören soll"
+        },
+        {
+          "startzeit": 578.64,
+          "endzeit": 583.11,
+          "text": "okay wenn das gut geht dann kannst das"
+        },
+        {
+          "startzeit": 581.2,
+          "endzeit": 586.2,
+          "text": "ganze zusammenfügen und haben wir"
+        },
+        {
+          "startzeit": 583.11,
+          "endzeit": 586.2,
+          "text": "[Musik]"
+        },
+        {
+          "startzeit": 586.399,
+          "endzeit": 592.399,
+          "text": "das hier habe ich nun die Kreuz 5 in der"
+        },
+        {
+          "startzeit": 590.0,
+          "endzeit": 595.839,
+          "text": "[Musik]"
+        },
+        {
+          "startzeit": 592.399,
+          "endzeit": 598.92,
+          "text": "Melodie dann habe ich die Kreuz 4 in der"
+        },
+        {
+          "startzeit": 595.839,
+          "endzeit": 599.9000000000001,
+          "text": "Melodie oh viel Spannung löst sich dann"
+        },
+        {
+          "startzeit": 598.92,
+          "endzeit": 603.0,
+          "text": "auf"
+        },
+        {
+          "startzeit": 599.9,
+          "endzeit": 614.399,
+          "text": "[Musik]"
+        },
+        {
+          "startzeit": 603.0,
+          "endzeit": 619.8,
+          "text": "a den ganzen Tag nochm 1 Z 3 1 2 3 1 2 3"
+        },
+        {
+          "startzeit": 614.399,
+          "endzeit": 619.8,
+          "text": "1 Zi di dann die zweite"
+        },
+        {
+          "startzeit": 620.64,
+          "endzeit": 627.16,
+          "text": "Zeile nicht so schwierig hier dann habe"
+        },
+        {
+          "startzeit": 625.36,
+          "endzeit": 629.6,
+          "text": "ich wieder ein spannungston hier habe"
+        },
+        {
+          "startzeit": 627.16,
+          "endzeit": 632.4399999999999,
+          "text": "ich einen"
+        },
+        {
+          "startzeit": 629.6,
+          "endzeit": 637.88,
+          "text": "den Kreuz 5 hier den"
+        },
+        {
+          "startzeit": 632.44,
+          "endzeit": 640.6,
+          "text": "S und dann habe ich den C7 hier mit der"
+        },
+        {
+          "startzeit": 637.88,
+          "endzeit": 641.09,
+          "text": "noone das war ein bisschen schwierig zu"
+        },
+        {
+          "startzeit": 640.6,
+          "endzeit": 643.32,
+          "text": "singen"
+        },
+        {
+          "startzeit": 641.09,
+          "endzeit": 644.99,
+          "text": "[Musik]"
+        },
+        {
+          "startzeit": 643.32,
+          "endzeit": 647.279,
+          "text": "[Applaus]"
+        },
+        {
+          "startzeit": 644.99,
+          "endzeit": 650.72,
+          "text": "[Musik]"
+        },
+        {
+          "startzeit": 647.279,
+          "endzeit": 652.04,
+          "text": "hier so geht's dann weiter und hier die"
+        },
+        {
+          "startzeit": 650.72,
+          "endzeit": 653.6,
+          "text": "letzten zwei tte ist ein bisschen"
+        },
+        {
+          "startzeit": 652.04,
+          "endzeit": 655.24,
+          "text": "schwierig zu greifen im Moment wenn ich"
+        },
+        {
+          "startzeit": 653.6,
+          "endzeit": 658.279,
+          "text": "das so"
+        },
+        {
+          "startzeit": 655.24,
+          "endzeit": 661.72,
+          "text": "spiele hier habe ich dann dem Daumen"
+        },
+        {
+          "startzeit": 658.279,
+          "endzeit": 664.079,
+          "text": "diese te lass liegen und die Melodie"
+        },
+        {
+          "startzeit": 661.72,
+          "endzeit": 666.12,
+          "text": "geht so nach oben wichtig ist dass ich"
+        },
+        {
+          "startzeit": 664.079,
+          "endzeit": 668.3199999999999,
+          "text": "hier kein Pedal natürlich unten habe"
+        },
+        {
+          "startzeit": 666.12,
+          "endzeit": 669.43,
+          "text": "sonst würde sich das so vermischen dass"
+        },
+        {
+          "startzeit": 668.32,
+          "endzeit": 671.839,
+          "text": "ich"
+        },
+        {
+          "startzeit": 669.43,
+          "endzeit": 675.12,
+          "text": "[Musik]"
+        },
+        {
+          "startzeit": 671.839,
+          "endzeit": 678.6800000000001,
+          "text": "da und hier löst sich dann"
+        },
+        {
+          "startzeit": 675.12,
+          "endzeit": 681.27,
+          "text": "auf okay die ganzen acht tchte ganz"
+        },
+        {
+          "startzeit": 678.68,
+          "endzeit": 701.0,
+          "text": "langsam gespielt"
+        },
+        {
+          "startzeit": 681.27,
+          "endzeit": 703.68,
+          "text": "[Musik]"
+        },
+        {
+          "startzeit": 701.0,
+          "endzeit": 705.639,
+          "text": "so und dann geht's dann weiter wenn du"
+        },
+        {
+          "startzeit": 703.68,
+          "endzeit": 707.079,
+          "text": "dir das ganze Tutorial anschauen"
+        },
+        {
+          "startzeit": 705.639,
+          "endzeit": 710.72,
+          "text": "möchtest dann kann ich dir den Kurs"
+        },
+        {
+          "startzeit": 707.079,
+          "endzeit": 712.6389999999999,
+          "text": "chards auf zapiano.com empfehlen ich"
+        },
+        {
+          "startzeit": 710.72,
+          "endzeit": 714.44,
+          "text": "bedanke mich fürs zuschauen wenn es dir"
+        },
+        {
+          "startzeit": 712.639,
+          "endzeit": 716.399,
+          "text": "gefallen hat hey dann sag's weiter oder"
+        },
+        {
+          "startzeit": 714.44,
+          "endzeit": 718.0790000000001,
+          "text": "schreib was rein Kommentar Fall noch"
+        },
+        {
+          "startzeit": 716.399,
+          "endzeit": 719.68,
+          "text": "eine Frage offen sein sollte zu dem was"
+        },
+        {
+          "startzeit": 718.079,
+          "endzeit": 721.56,
+          "text": "ich dir jetzt gezeigt habe kannst du"
+        },
+        {
+          "startzeit": 719.68,
+          "endzeit": 723.16,
+          "text": "auch im Kommentar da was reinschreiben"
+        },
+        {
+          "startzeit": 721.56,
+          "endzeit": 727.3199999999999,
+          "text": "und ich freue mich auf alles was du"
+        },
+        {
+          "startzeit": 723.16,
+          "endzeit": 727.3199999999999,
+          "text": "dahinter lässt bye bye"
+        },
+        {
+          "startzeit": 729.43,
+          "endzeit": 745.8399999999999,
+          "text": "[Musik]"
+        },
+        {
+          "startzeit": 749.66,
+          "endzeit": 772.0799999999999,
+          "text": "[Musik]"
         }
       ]
     },
     {
-      "video_id": 12,
-      "youtube_id": "Tm4ZJWTQXng",
-      "titel": "Absolute Beginner Banjo Course! // 30 Days of Banjo: Day 1",
+      "video_id": 55,
+      "youtube_id": "gP8HdZZEwVU",
+      "titel": "Jazz Piano - so improvisierst du locker über Dominantketten",
       "transkript": [
         {
-          "startzeit": 0.97,
-          "endzeit": 20.628999999999998,
-          "text": "[Music]"
+          "startzeit": 7.56,
+          "endzeit": 11.519,
+          "text": "so was habe ich nur gespielt das waren"
         },
         {
-          "startzeit": 20.72,
-          "endzeit": 24.56,
-          "text": "hey there folks my name is Eli Gilbert"
+          "startzeit": 9.44,
+          "endzeit": 13.879999999999999,
+          "text": "dominantketten dominantketten kommen"
         },
         {
-          "startzeit": 22.439,
-          "endzeit": 26.8,
-          "text": "and this is the 30 days of bjo this is"
+          "startzeit": 11.519,
+          "endzeit": 15.559000000000001,
+          "text": "immer davor in CH ist super wichtig dass"
         },
         {
-          "startzeit": 24.56,
-          "endzeit": 29.119,
-          "text": "my absolute beginner's course for your"
+          "startzeit": 13.88,
+          "endzeit": 17.6,
+          "text": "du diese unter den Fingern hast ich zeig"
         },
         {
-          "startzeit": 26.8,
-          "endzeit": 30.679000000000002,
-          "text": "first 30 days playing three-finger"
+          "startzeit": 15.559,
+          "endzeit": 20.48,
+          "text": "dir kurz das Basisprinzip wenn ich hier"
         },
         {
-          "startzeit": 29.119,
-          "endzeit": 31.759,
-          "text": "Bluegrass ban"
+          "startzeit": 17.6,
+          "endzeit": 22.96,
+          "text": "z.B mit deinem C7 beginne dann ist das"
         },
         {
-          "startzeit": 30.679,
-          "endzeit": 33.079,
-          "text": "so what you heard me play at the"
+          "startzeit": 20.48,
+          "endzeit": 24.92,
+          "text": "jetzt die dominante von geht's weiter"
         },
         {
-          "startzeit": 31.759,
-          "endzeit": 34.8,
-          "text": "beginning of this video that's what"
+          "startzeit": 22.96,
+          "endzeit": 27.439,
+          "text": "von"
         },
         {
-          "startzeit": 33.079,
-          "endzeit": 36.719,
-          "text": "we're going to learn in this course"
+          "startzeit": 24.92,
+          "endzeit": 29.48,
+          "text": "F7 wenn ich das wieder das dominante"
         },
         {
-          "startzeit": 34.8,
-          "endzeit": 38.07899999999999,
-          "text": "along with a couple other songs and I"
+          "startzeit": 27.439,
+          "endzeit": 32.559,
+          "text": "anschaue von nächsten Akkord dann habe"
         },
         {
-          "startzeit": 36.719,
-          "endzeit": 40.0,
-          "text": "don't mean a beginner version of what I"
+          "startzeit": 29.48,
+          "endzeit": 35.68,
+          "text": "ich hier ein bflat 7 und daz drum ist"
         },
         {
-          "startzeit": 38.079,
-          "endzeit": 41.44,
-          "text": "just played I mean exactly what I just"
+          "startzeit": 32.559,
+          "endzeit": 38.718999999999994,
+          "text": "die dominante von einem S7 und vorhin"
         },
         {
-          "startzeit": 40.0,
-          "endzeit": 43.28,
-          "text": "played we're going to start from the"
+          "startzeit": 35.68,
+          "endzeit": 38.719,
+          "text": "habe ich einfach ein bisschen darüber"
         },
         {
-          "startzeit": 41.44,
-          "endzeit": 45.079,
-          "text": "beginning we're going to start really"
+          "startzeit": 43.48,
+          "endzeit": 48.718999999999994,
+          "text": "improvisiert genau und dann habe ich"
         },
         {
-          "startzeit": 43.28,
-          "endzeit": 46.559,
-          "text": "simple but we're going to play the real"
+          "startzeit": 45.6,
+          "endzeit": 50.32,
+          "text": "einfach hier diese Akkorde das waren die"
         },
         {
-          "startzeit": 45.079,
-          "endzeit": 48.199,
-          "text": "stuff by the end of this I know"
+          "startzeit": 48.719,
+          "endzeit": 52.96,
+          "text": "mir hatte ich die Grundstellung jetzt"
         },
         {
-          "startzeit": 46.559,
-          "endzeit": 49.68,
-          "text": "firsthand that learning something new"
+          "startzeit": 50.32,
+          "endzeit": 55.84,
+          "text": "hier und ich habe nur Grundton und ctime"
         },
         {
-          "startzeit": 48.199,
-          "endzeit": 51.559,
-          "text": "especially a new instrument can be"
-        },
-        {
-          "startzeit": 49.68,
-          "endzeit": 53.359,
-          "text": "really challenging it's hard to know"
-        },
-        {
-          "startzeit": 51.559,
-          "endzeit": 55.48,
-          "text": "where to start it's hard to know what to"
-        },
-        {
-          "startzeit": 53.359,
-          "endzeit": 58.359,
-          "text": "practice can even be hard to know how to"
-        },
-        {
-          "startzeit": 55.48,
-          "endzeit": 60.398999999999994,
-          "text": "practice so let's do this instead for"
-        },
-        {
-          "startzeit": 58.359,
-          "endzeit": 62.120000000000005,
-          "text": "the next 30 days I'm going to guide you"
-        },
-        {
-          "startzeit": 60.399,
-          "endzeit": 63.64,
-          "text": "through the steps to learn exactly what"
-        },
-        {
-          "startzeit": 62.12,
-          "endzeit": 66.15899999999999,
-          "text": "I just played as well as a couple other"
-        },
-        {
-          "startzeit": 63.64,
-          "endzeit": 68.84,
-          "text": "tunes and prepare you to continue"
-        },
-        {
-          "startzeit": 66.159,
-          "endzeit": 70.47900000000001,
-          "text": "learning using inperson lessons or other"
-        },
-        {
-          "startzeit": 68.84,
-          "endzeit": 71.799,
-          "text": "lessons online that doesn't mean that"
-        },
-        {
-          "startzeit": 70.479,
-          "endzeit": 73.24,
-          "text": "you're going to know everything in 30"
-        },
-        {
-          "startzeit": 71.799,
-          "endzeit": 75.0,
-          "text": "days but it does mean that by the end of"
-        },
-        {
-          "startzeit": 73.24,
-          "endzeit": 77.0,
-          "text": "the 30 days you're going to be prepared"
-        },
-        {
-          "startzeit": 75.0,
-          "endzeit": 78.439,
-          "text": "to learn from just about any resource"
-        },
-        {
-          "startzeit": 77.0,
-          "endzeit": 80.72,
-          "text": "that you can find think of it like"
-        },
-        {
-          "startzeit": 78.439,
-          "endzeit": 82.119,
-          "text": "taking a banjo lesson every day except"
-        },
-        {
-          "startzeit": 80.72,
-          "endzeit": 84.479,
-          "text": "I'm going to give you just the amount"
-        },
-        {
-          "startzeit": 82.119,
-          "endzeit": 86.24,
-          "text": "that I think you can handle each day so"
-        },
-        {
-          "startzeit": 84.479,
-          "endzeit": 87.52,
-          "text": "that it's never really too challenging"
-        },
-        {
-          "startzeit": 86.24,
-          "endzeit": 89.03999999999999,
-          "text": "but it never really gets stale you're"
-        },
-        {
-          "startzeit": 87.52,
-          "endzeit": 90.03999999999999,
-          "text": "going to learn something new every day"
-        },
-        {
-          "startzeit": 89.04,
-          "endzeit": 92.119,
-          "text": "but I think you're going to be able to"
-        },
-        {
-          "startzeit": 90.04,
-          "endzeit": 93.799,
-          "text": "keep up so let's get started right now"
-        },
-        {
-          "startzeit": 92.119,
-          "endzeit": 96.68,
-          "text": "let's first make sure that you're in the"
-        },
-        {
-          "startzeit": 93.799,
-          "endzeit": 99.0,
-          "text": "right place what I teach is three-finger"
-        },
-        {
-          "startzeit": 96.68,
-          "endzeit": 100.72000000000001,
-          "text": "Bluegrass banjo in the style of Earl"
-        },
-        {
-          "startzeit": 99.0,
-          "endzeit": 102.399,
-          "text": "scrs if you don't know what that means"
-        },
-        {
-          "startzeit": 100.72,
-          "endzeit": 104.6,
-          "text": "that's totally fine maybe you just got a"
-        },
-        {
-          "startzeit": 102.399,
-          "endzeit": 106.2,
-          "text": "banjo and you're just excited to learn"
-        },
-        {
-          "startzeit": 104.6,
-          "endzeit": 107.64,
-          "text": "well as it turns out there's a couple"
-        },
-        {
-          "startzeit": 106.2,
-          "endzeit": 109.84,
-          "text": "different types of banjos and there's a"
-        },
-        {
-          "startzeit": 107.64,
-          "endzeit": 112.04,
-          "text": "couple different ways of playing banjo"
-        },
-        {
-          "startzeit": 109.84,
-          "endzeit": 114.04,
-          "text": "and depending on which of those you have"
-        },
-        {
-          "startzeit": 112.04,
-          "endzeit": 116.799,
-          "text": "or are interested in it might be"
-        },
-        {
-          "startzeit": 114.04,
-          "endzeit": 118.119,
-          "text": "incompatible with what I teach so let's"
-        },
-        {
-          "startzeit": 116.799,
-          "endzeit": 121.119,
-          "text": "start with the number of strings that"
-        },
-        {
-          "startzeit": 118.119,
-          "endzeit": 122.92,
-          "text": "your banjo has my banjo has five strings"
-        },
-        {
-          "startzeit": 121.119,
-          "endzeit": 125.079,
-          "text": "and if your banjo has five strings then"
-        },
-        {
-          "startzeit": 122.92,
-          "endzeit": 127.28,
-          "text": "everything I teach you will be great"
-        },
-        {
-          "startzeit": 125.079,
-          "endzeit": 128.92,
-          "text": "however if your banjo has four strings"
-        },
-        {
-          "startzeit": 127.28,
-          "endzeit": 131.48,
-          "text": "then the banjo you have is what is known"
-        },
-        {
-          "startzeit": 128.92,
-          "endzeit": 132.879,
-          "text": "as a Tanner banjo or a pleum banjo and"
-        },
-        {
-          "startzeit": 131.48,
-          "endzeit": 134.879,
-          "text": "none of what I teach is going to be"
-        },
-        {
-          "startzeit": 132.879,
-          "endzeit": 136.12,
-          "text": "accessible on that instrument it's got a"
-        },
-        {
-          "startzeit": 134.879,
-          "endzeit": 137.67999999999998,
-          "text": "different tuning and it's used for"
-        },
-        {
-          "startzeit": 136.12,
-          "endzeit": 138.84,
-          "text": "different styles of music if that's what"
-        },
-        {
-          "startzeit": 137.68,
-          "endzeit": 140.92000000000002,
-          "text": "you have or the music that you're"
-        },
-        {
-          "startzeit": 138.84,
-          "endzeit": 142.20000000000002,
-          "text": "interested in playing then that's great"
-        },
-        {
-          "startzeit": 140.92,
-          "endzeit": 143.64,
-          "text": "these lessons are not going to work for"
-        },
-        {
-          "startzeit": 142.2,
-          "endzeit": 145.51899999999998,
-          "text": "you but down in the description of this"
-        },
-        {
-          "startzeit": 143.64,
-          "endzeit": 147.48,
-          "text": "video you'll find some links to some"
-        },
-        {
-          "startzeit": 145.519,
-          "endzeit": 149.44,
-          "text": "good resources for that style on that"
-        },
-        {
-          "startzeit": 147.48,
-          "endzeit": 151.2,
-          "text": "banjo now if you do have a FIV string"
-        },
-        {
-          "startzeit": 149.44,
-          "endzeit": 152.44,
-          "text": "banjo then there's still one major"
-        },
-        {
-          "startzeit": 151.2,
-          "endzeit": 154.2,
-          "text": "distinction that we need to make in"
-        },
-        {
-          "startzeit": 152.44,
-          "endzeit": 156.16,
-          "text": "terms of playing style I play"
-        },
-        {
-          "startzeit": 154.2,
-          "endzeit": 157.51899999999998,
-          "text": "three-finger Bluegrass banjo which means"
-        },
-        {
-          "startzeit": 156.16,
-          "endzeit": 159.519,
-          "text": "that I use these three fingers and I"
-        },
-        {
-          "startzeit": 157.519,
-          "endzeit": 161.12,
-          "text": "have finger picks on each one and I play"
-        },
-        {
-          "startzeit": 159.519,
-          "endzeit": 163.28,
-          "text": "in the style that I did at the beginning"
-        },
-        {
-          "startzeit": 161.12,
-          "endzeit": 165.48000000000002,
-          "text": "of this video but there's an entire"
-        },
-        {
-          "startzeit": 163.28,
-          "endzeit": 167.56,
-          "text": "other school of playing that comes"
-        },
-        {
-          "startzeit": 165.48,
-          "endzeit": 170.04,
-          "text": "before all of that three-finger playing"
-        },
-        {
-          "startzeit": 167.56,
-          "endzeit": 171.8,
-          "text": "before Earl Scruggs pioneered that style"
-        },
-        {
-          "startzeit": 170.04,
-          "endzeit": 174.76,
-          "text": "and it's often referred to as oldtime"
-        },
-        {
-          "startzeit": 171.8,
-          "endzeit": 176.28,
-          "text": "banjo or claw hammer banjo and let's"
-        },
-        {
-          "startzeit": 174.76,
-          "endzeit": 180.0,
-          "text": "just look at an example of what that"
-        },
-        {
-          "startzeit": 176.28,
-          "endzeit": 183.5,
-          "text": "looks and sounds like"
-        },
-        {
-          "startzeit": 180.0,
-          "endzeit": 183.5,
-          "text": "[Music]"
-        },
-        {
-          "startzeit": 184.84,
-          "endzeit": 188.48,
-          "text": "now that's just one example of the many"
-        },
-        {
-          "startzeit": 186.92,
-          "endzeit": 190.599,
-          "text": "different styles that exist within the"
-        },
-        {
-          "startzeit": 188.48,
-          "endzeit": 192.48,
-          "text": "oldtime and claw hammer world but it's"
-        },
-        {
-          "startzeit": 190.599,
-          "endzeit": 194.83999999999997,
-          "text": "still pretty significantly different"
-        },
-        {
-          "startzeit": 192.48,
-          "endzeit": 196.35999999999999,
-          "text": "than the three-finger style so if that"
-        },
-        {
-          "startzeit": 194.84,
-          "endzeit": 198.599,
-          "text": "appeals to you then these are probably"
-        },
-        {
-          "startzeit": 196.36,
-          "endzeit": 199.92000000000002,
-          "text": "not the lessons for you but again in the"
-        },
-        {
-          "startzeit": 198.599,
-          "endzeit": 202.04,
-          "text": "description there are going to be some"
-        },
-        {
-          "startzeit": 199.92,
-          "endzeit": 204.72,
-          "text": "resources for learning that style of"
-        },
-        {
-          "startzeit": 202.04,
-          "endzeit": 206.4,
-          "text": "banjo okay so if you have a five string"
-        },
-        {
-          "startzeit": 204.72,
-          "endzeit": 209.48,
-          "text": "banjo and you're interested in learning"
-        },
-        {
-          "startzeit": 206.4,
-          "endzeit": 211.4,
-          "text": "three-finger Bluegrass style banjo then"
-        },
-        {
-          "startzeit": 209.48,
-          "endzeit": 212.959,
-          "text": "you are in the right place so now we"
-        },
-        {
-          "startzeit": 211.4,
-          "endzeit": 214.48000000000002,
-          "text": "should probably get to actually talking"
-        },
-        {
-          "startzeit": 212.959,
-          "endzeit": 215.519,
-          "text": "about what to do with this instrument"
-        },
-        {
-          "startzeit": 214.48,
-          "endzeit": 217.28,
-          "text": "and the first thing we should probably"
-        },
-        {
-          "startzeit": 215.519,
-          "endzeit": 218.959,
-          "text": "do is just understand how to hold the"
-        },
-        {
-          "startzeit": 217.28,
-          "endzeit": 220.64000000000001,
-          "text": "instrument now it's a little bit"
-        },
-        {
-          "startzeit": 218.959,
-          "endzeit": 223.72,
-          "text": "different from Guitar which you would"
-        },
-        {
-          "startzeit": 220.64,
-          "endzeit": 226.04,
-          "text": "usually have over here but that's not"
-        },
-        {
-          "startzeit": 223.72,
-          "endzeit": 227.4,
-          "text": "really the ergonomics of this instrument"
-        },
-        {
-          "startzeit": 226.04,
-          "endzeit": 228.56,
-          "text": "so you don't want to have the instrument"
-        },
-        {
-          "startzeit": 227.4,
-          "endzeit": 230.48000000000002,
-          "text": "here and you probably don't want to have"
-        },
-        {
-          "startzeit": 228.56,
-          "endzeit": 232.76,
-          "text": "the instrument here if you have it over"
-        },
-        {
-          "startzeit": 230.48,
-          "endzeit": 234.56,
-          "text": "here well it's easy to reach over here"
-        },
-        {
-          "startzeit": 232.76,
-          "endzeit": 236.67999999999998,
-          "text": "but then this arm is all the way out"
-        },
-        {
-          "startzeit": 234.56,
-          "endzeit": 238.72,
-          "text": "here if you do this then you got to"
-        },
-        {
-          "startzeit": 236.68,
-          "endzeit": 240.68,
-          "text": "reach your arm all the way out here not"
-        },
-        {
-          "startzeit": 238.72,
-          "endzeit": 243.12,
-          "text": "good so it's it's actually resting"
-        },
-        {
-          "startzeit": 240.68,
-          "endzeit": 244.959,
-          "text": "pretty easily right here between my legs"
-        },
-        {
-          "startzeit": 243.12,
-          "endzeit": 246.4,
-          "text": "if you get the right height chair and"
-        },
-        {
-          "startzeit": 244.959,
-          "endzeit": 249.12,
-          "text": "you get comfortable then it can pretty"
-        },
-        {
-          "startzeit": 246.4,
-          "endzeit": 250.56,
-          "text": "much just sit there and lean against you"
-        },
-        {
-          "startzeit": 249.12,
-          "endzeit": 252.72,
-          "text": "as for the angle of the banjo you might"
-        },
-        {
-          "startzeit": 250.56,
-          "endzeit": 254.439,
-          "text": "also notice that it's kind of at a 45°"
-        },
-        {
-          "startzeit": 252.72,
-          "endzeit": 256.359,
-          "text": "angle I don't want to be down here"
-        },
-        {
-          "startzeit": 254.439,
-          "endzeit": 258.04,
-          "text": "making it that I have to reach there and"
-        },
-        {
-          "startzeit": 256.359,
-          "endzeit": 260.079,
-          "text": "I also don't want it up here so that I'm"
-        },
-        {
-          "startzeit": 258.04,
-          "endzeit": 261.40000000000003,
-          "text": "playing like this that actually makes it"
-        },
-        {
-          "startzeit": 260.079,
-          "endzeit": 263.88,
-          "text": "difficult for this hand to get in the"
-        },
-        {
-          "startzeit": 261.4,
-          "endzeit": 267.23999999999995,
-          "text": "right position so just keep it very"
-        },
-        {
-          "startzeit": 263.88,
-          "endzeit": 269.71999999999997,
-          "text": "natural 45° angle between the legs here"
-        },
-        {
-          "startzeit": 267.24,
-          "endzeit": 271.72,
-          "text": "again it's not that hard but you do have"
-        },
-        {
-          "startzeit": 269.72,
-          "endzeit": 273.28000000000003,
-          "text": "have to do it on purpose so take a"
-        },
-        {
-          "startzeit": 271.72,
-          "endzeit": 274.759,
-          "text": "careful look at what I'm doing and then"
-        },
-        {
-          "startzeit": 273.28,
-          "endzeit": 276.35999999999996,
-          "text": "take a careful look at what you're doing"
-        },
-        {
-          "startzeit": 274.759,
-          "endzeit": 278.0,
-          "text": "and see if you can match it up pretty"
-        },
-        {
-          "startzeit": 276.36,
-          "endzeit": 279.84000000000003,
-          "text": "close okay now let's talk a little bit"
-        },
-        {
-          "startzeit": 278.0,
-          "endzeit": 281.52,
-          "text": "about finger picks if you're going to"
-        },
-        {
-          "startzeit": 279.84,
-          "endzeit": 283.479,
-          "text": "play this style you really want to have"
-        },
-        {
-          "startzeit": 281.52,
-          "endzeit": 287.12,
-          "text": "finger picks you might notice that if I"
-        },
-        {
-          "startzeit": 283.479,
-          "endzeit": 287.12,
-          "text": "take these picks off and try to"
-        },
-        {
-          "startzeit": 287.52,
-          "endzeit": 292.15999999999997,
-          "text": "play it's not a bad sound it's just very"
-        },
-        {
-          "startzeit": 290.4,
-          "endzeit": 293.71999999999997,
-          "text": "very quiet if we play this with other"
-        },
-        {
-          "startzeit": 292.16,
-          "endzeit": 295.36,
-          "text": "instruments like in a band you're not"
-        },
-        {
-          "startzeit": 293.72,
-          "endzeit": 296.96000000000004,
-          "text": "going to be heard at all and you also"
-        },
-        {
-          "startzeit": 295.36,
-          "endzeit": 300.08000000000004,
-          "text": "don't get quite the beautiful tone that"
-        },
-        {
-          "startzeit": 296.96,
-          "endzeit": 302.23999999999995,
-          "text": "a five string banjo like this can get so"
-        },
-        {
-          "startzeit": 300.08,
-          "endzeit": 304.08,
-          "text": "what we do is put on these finger picks"
-        },
-        {
-          "startzeit": 302.24,
-          "endzeit": 305.639,
-          "text": "plastic for the thumb and metal for"
-        },
-        {
-          "startzeit": 304.08,
-          "endzeit": 306.72999999999996,
-          "text": "these two fingers and we get the right"
-        },
-        {
-          "startzeit": 305.639,
-          "endzeit": 309.0,
-          "text": "volume and"
-        },
-        {
-          "startzeit": 306.73,
-          "endzeit": 311.24,
-          "text": "[Music]"
-        },
-        {
-          "startzeit": 309.0,
-          "endzeit": 312.8,
-          "text": "tone as for the pics themselves they"
-        },
-        {
-          "startzeit": 311.24,
-          "endzeit": 314.88,
-          "text": "don't really need to be anything special"
-        },
-        {
-          "startzeit": 312.8,
-          "endzeit": 317.039,
-          "text": "at least not yet if you can go to any"
-        },
-        {
-          "startzeit": 314.88,
-          "endzeit": 319.28,
-          "text": "music store or find them online just"
-        },
-        {
-          "startzeit": 317.039,
-          "endzeit": 320.71999999999997,
-          "text": "your average plastic thumb pick is what"
-        },
-        {
-          "startzeit": 319.28,
-          "endzeit": 322.19899999999996,
-          "text": "you're going to look for maybe get a"
-        },
-        {
-          "startzeit": 320.72,
-          "endzeit": 323.96000000000004,
-          "text": "couple different sizes so you can make"
-        },
-        {
-          "startzeit": 322.199,
-          "endzeit": 326.199,
-          "text": "sure that it fits well all you have to"
-        },
-        {
-          "startzeit": 323.96,
-          "endzeit": 328.919,
-          "text": "do is just snug it up to the knuckle"
-        },
-        {
-          "startzeit": 326.199,
-          "endzeit": 330.40000000000003,
-          "text": "somewhat and you're good to go the"
-        },
-        {
-          "startzeit": 328.919,
-          "endzeit": 332.039,
-          "text": "finger picks can a little bit more"
-        },
-        {
-          "startzeit": 330.4,
-          "endzeit": 333.96,
-          "text": "complicated but it doesn't have to be"
-        },
-        {
-          "startzeit": 332.039,
-          "endzeit": 337.0,
-          "text": "too bad really all you're looking for is"
-        },
-        {
-          "startzeit": 333.96,
-          "endzeit": 339.0,
-          "text": "a p that looks something like this and"
-        },
-        {
-          "startzeit": 337.0,
-          "endzeit": 340.319,
-          "text": "just bending the tip of it so that it's"
-        },
-        {
-          "startzeit": 339.0,
-          "endzeit": 341.8,
-          "text": "angled up a little bit you're going to"
-        },
-        {
-          "startzeit": 340.319,
-          "endzeit": 343.91900000000004,
-          "text": "want to do this because if you keep the"
-        },
-        {
-          "startzeit": 341.8,
-          "endzeit": 345.039,
-          "text": "picks straight as they come then they're"
-        },
-        {
-          "startzeit": 343.919,
-          "endzeit": 346.56,
-          "text": "probably just going to get stuck on the"
-        },
-        {
-          "startzeit": 345.039,
-          "endzeit": 348.36,
-          "text": "strings they don't move very smoothly"
-        },
-        {
-          "startzeit": 346.56,
-          "endzeit": 350.8,
-          "text": "across the strings it'll be harder to"
-        },
-        {
-          "startzeit": 348.36,
-          "endzeit": 352.52000000000004,
-          "text": "play up to speed so it's not only a"
-        },
-        {
-          "startzeit": 350.8,
-          "endzeit": 354.24,
-          "text": "little smoother but it also improves"
-        },
-        {
-          "startzeit": 352.52,
-          "endzeit": 355.75899999999996,
-          "text": "tone as well and here's something that"
-        },
-        {
-          "startzeit": 354.24,
-          "endzeit": 357.639,
-          "text": "almost everyone comes across when they"
-        },
-        {
-          "startzeit": 355.759,
-          "endzeit": 359.12,
-          "text": "start playing is maybe they don't have"
-        },
-        {
-          "startzeit": 357.639,
-          "endzeit": 361.039,
-          "text": "picks yet or maybe they're not"
-        },
-        {
-          "startzeit": 359.12,
-          "endzeit": 362.44,
-          "text": "comfortable yet yet and if you don't"
-        },
-        {
-          "startzeit": 361.039,
-          "endzeit": 364.12,
-          "text": "have them yet that's fine you can"
-        },
-        {
-          "startzeit": 362.44,
-          "endzeit": 365.479,
-          "text": "actually keep going with this you just"
-        },
-        {
-          "startzeit": 364.12,
-          "endzeit": 366.68,
-          "text": "need to make sure that you're in the"
-        },
-        {
-          "startzeit": 365.479,
-          "endzeit": 368.68,
-          "text": "process of getting them either you've"
-        },
-        {
-          "startzeit": 366.68,
-          "endzeit": 370.84000000000003,
-          "text": "ordered them online or you're ready to"
-        },
-        {
-          "startzeit": 368.68,
-          "endzeit": 372.72,
-          "text": "go get them after this video whatever it"
-        },
-        {
-          "startzeit": 370.84,
-          "endzeit": 374.75899999999996,
-          "text": "is you probably want to get them as soon"
-        },
-        {
-          "startzeit": 372.72,
-          "endzeit": 376.08000000000004,
-          "text": "as possible because if you play without"
-        },
-        {
-          "startzeit": 374.759,
-          "endzeit": 377.47900000000004,
-          "text": "picks you're going to get used to"
-        },
-        {
-          "startzeit": 376.08,
-          "endzeit": 378.88,
-          "text": "playing without picks and it's going to"
-        },
-        {
-          "startzeit": 377.479,
-          "endzeit": 380.8,
-          "text": "continue to be uncomfortable when you"
-        },
-        {
-          "startzeit": 378.88,
-          "endzeit": 382.479,
-          "text": "use them you just want to get in the"
-        },
-        {
-          "startzeit": 380.8,
-          "endzeit": 383.8,
-          "text": "habit of using them it's actually not"
-        },
-        {
-          "startzeit": 382.479,
-          "endzeit": 385.15999999999997,
-          "text": "that hard it just has to be the thing"
-        },
-        {
-          "startzeit": 383.8,
-          "endzeit": 386.759,
-          "text": "that you get used to the next thing"
-        },
-        {
-          "startzeit": 385.16,
-          "endzeit": 388.40000000000003,
-          "text": "we're going to want to do is get in tune"
-        },
-        {
-          "startzeit": 386.759,
-          "endzeit": 390.47900000000004,
-          "text": "for the most part we tunee the banjo in"
-        },
-        {
-          "startzeit": 388.4,
-          "endzeit": 391.84,
-          "text": "what is called open G2 tuning you don't"
-        },
-        {
-          "startzeit": 390.479,
-          "endzeit": 393.44,
-          "text": "really need to know what that means"
-        },
-        {
-          "startzeit": 391.84,
-          "endzeit": 395.71999999999997,
-          "text": "right now you just need to know what the"
-        },
-        {
-          "startzeit": 393.44,
-          "endzeit": 397.28,
-          "text": "notes are and what they sound like there"
-        },
-        {
-          "startzeit": 395.72,
-          "endzeit": 398.91900000000004,
-          "text": "are a couple different ways to tune a"
-        },
-        {
-          "startzeit": 397.28,
-          "endzeit": 401.88,
-          "text": "banjo and there's a couple different"
-        },
-        {
-          "startzeit": 398.919,
-          "endzeit": 403.44,
-          "text": "ways to use tuners or use your ear to"
-        },
-        {
-          "startzeit": 401.88,
-          "endzeit": 405.039,
-          "text": "get in tune let's just start with me"
-        },
-        {
-          "startzeit": 403.44,
-          "endzeit": 406.4,
-          "text": "showing you what those notes are if"
-        },
-        {
-          "startzeit": 405.039,
-          "endzeit": 407.919,
-          "text": "you're familiar with tuning a stringed"
-        },
-        {
-          "startzeit": 406.4,
-          "endzeit": 409.96,
-          "text": "instrument or using a tuner then you can"
-        },
-        {
-          "startzeit": 407.919,
-          "endzeit": 412.96,
-          "text": "skip this section but if not let's go"
-        },
-        {
-          "startzeit": 409.96,
-          "endzeit": 415.75899999999996,
-          "text": "over it so down here we have the first"
-        },
-        {
-          "startzeit": 412.96,
-          "endzeit": 418.96,
-          "text": "string we count them from bottom to top"
-        },
-        {
-          "startzeit": 415.759,
-          "endzeit": 421.759,
-          "text": "here 1 2 3 4 and then the short one at"
-        },
-        {
-          "startzeit": 418.96,
-          "endzeit": 424.039,
-          "text": "the top is the fifth string so this"
-        },
-        {
-          "startzeit": 421.759,
-          "endzeit": 427.40000000000003,
-          "text": "string down here at the bottom string"
-        },
-        {
-          "startzeit": 424.039,
-          "endzeit": 427.4,
-          "text": "one is the note"
-        },
-        {
-          "startzeit": 427.84,
-          "endzeit": 433.11999999999995,
-          "text": "D what you might want to do is listen to"
-        },
-        {
-          "startzeit": 430.52,
-          "endzeit": 435.19899999999996,
-          "text": "that play your first string and then"
-        },
-        {
-          "startzeit": 433.12,
-          "endzeit": 437.479,
-          "text": "turn these pegs until you can reach that"
-        },
-        {
-          "startzeit": 435.199,
-          "endzeit": 441.72,
-          "text": "note pay attention to see if the note"
-        },
-        {
-          "startzeit": 437.479,
-          "endzeit": 441.71999999999997,
-          "text": "you're hearing is higher or lower than"
-        },
-        {
-          "startzeit": 442.599,
-          "endzeit": 446.8,
-          "text": "this once you can get the dnote on your"
-        },
-        {
-          "startzeit": 445.08,
-          "endzeit": 449.0,
-          "text": "bander to match up with what it sounds"
-        },
-        {
-          "startzeit": 446.8,
-          "endzeit": 450.68,
-          "text": "like on mine then let's just go over all"
-        },
-        {
-          "startzeit": 449.0,
-          "endzeit": 453.2,
-          "text": "the other strings in the same fashion"
-        },
-        {
-          "startzeit": 450.68,
-          "endzeit": 456.599,
-          "text": "the note for the second string is"
-        },
-        {
-          "startzeit": 453.2,
-          "endzeit": 461.28999999999996,
-          "text": "[Music]"
-        },
-        {
-          "startzeit": 456.599,
-          "endzeit": 463.84,
-          "text": "B the note for the third string is"
-        },
-        {
-          "startzeit": 461.29,
-          "endzeit": 468.56,
-          "text": "[Music]"
-        },
-        {
-          "startzeit": 463.84,
-          "endzeit": 472.68899999999996,
-          "text": "G the note for the fourth string is D"
-        },
-        {
-          "startzeit": 468.56,
-          "endzeit": 472.689,
-          "text": "[Music]"
-        },
-        {
-          "startzeit": 472.72,
-          "endzeit": 477.199,
-          "text": "again notice that the fourth string and"
-        },
-        {
-          "startzeit": 474.879,
-          "endzeit": 478.8,
-          "text": "the first string are the same note D so"
-        },
-        {
-          "startzeit": 477.199,
-          "endzeit": 481.41,
-          "text": "when you play them together it should"
-        },
-        {
-          "startzeit": 478.8,
-          "endzeit": 484.599,
-          "text": "sound the same just an octave"
-        },
-        {
-          "startzeit": 481.41,
-          "endzeit": 486.84000000000003,
-          "text": "[Music]"
-        },
-        {
-          "startzeit": 484.599,
-          "endzeit": 489.639,
-          "text": "apart and the note for the fifth string"
-        },
-        {
-          "startzeit": 486.84,
-          "endzeit": 489.63899999999995,
-          "text": "is again"
-        },
-        {
-          "startzeit": 489.76,
-          "endzeit": 494.0,
-          "text": "[Music]"
-        },
-        {
-          "startzeit": 491.8,
-          "endzeit": 496.0,
-          "text": "G just like the fourth and the first"
-        },
-        {
-          "startzeit": 494.0,
-          "endzeit": 499.199,
-          "text": "string being the same note the fifth and"
-        },
-        {
-          "startzeit": 496.0,
-          "endzeit": 502.36,
-          "text": "the third string are the same note"
-        },
-        {
-          "startzeit": 499.199,
-          "endzeit": 504.72,
-          "text": "G and"
-        },
-        {
-          "startzeit": 502.36,
-          "endzeit": 506.0,
-          "text": "G so just to go over that real quick"
-        },
-        {
-          "startzeit": 504.72,
-          "endzeit": 511.44000000000005,
-          "text": "again we have"
-        },
-        {
-          "startzeit": 506.0,
-          "endzeit": 511.44,
-          "text": "d b g"
-        },
-        {
-          "startzeit": 511.56,
-          "endzeit": 516.12,
-          "text": "d"
-        },
-        {
-          "startzeit": 513.519,
-          "endzeit": 517.279,
-          "text": "g and now the last thing that we have to"
-        },
-        {
-          "startzeit": 516.12,
-          "endzeit": 519.44,
-          "text": "go over before we actually play"
-        },
-        {
-          "startzeit": 517.279,
-          "endzeit": 520.76,
-          "text": "something is just the placement of your"
-        },
-        {
-          "startzeit": 519.44,
-          "endzeit": 522.6800000000001,
-          "text": "right hand that's actually pretty"
-        },
-        {
-          "startzeit": 520.76,
-          "endzeit": 524.8,
-          "text": "important with this style one thing you"
-        },
-        {
-          "startzeit": 522.68,
-          "endzeit": 527.16,
-          "text": "might have noticed is that when I play I"
-        },
-        {
-          "startzeit": 524.8,
-          "endzeit": 528.5999999999999,
-          "text": "have one finger touching the head and if"
-        },
-        {
-          "startzeit": 527.16,
-          "endzeit": 531.0799999999999,
-          "text": "you look at other players you'll notice"
-        },
-        {
-          "startzeit": 528.6,
-          "endzeit": 533.12,
-          "text": "they either have the ring finger or the"
-        },
-        {
-          "startzeit": 531.08,
-          "endzeit": 535.24,
-          "text": "little finger or they have both Earl"
-        },
-        {
-          "startzeit": 533.12,
-          "endzeit": 537.839,
-          "text": "Scruggs the person who really pioneered"
-        },
-        {
-          "startzeit": 535.24,
-          "endzeit": 539.48,
-          "text": "this style did both and therefore a lot"
-        },
-        {
-          "startzeit": 537.839,
-          "endzeit": 542.5600000000001,
-          "text": "of people like to put both they call"
-        },
-        {
-          "startzeit": 539.48,
-          "endzeit": 545.399,
-          "text": "call it planting on the head so if you"
-        },
-        {
-          "startzeit": 542.56,
-          "endzeit": 548.16,
-          "text": "can it's probably a good idea to put"
-        },
-        {
-          "startzeit": 545.399,
-          "endzeit": 550.519,
-          "text": "both of your fingers on the banjo head"
-        },
-        {
-          "startzeit": 548.16,
-          "endzeit": 553.4399999999999,
-          "text": "right about let's"
-        },
-        {
-          "startzeit": 550.519,
-          "endzeit": 555.76,
-          "text": "say an inch and a half maybe maybe even"
-        },
-        {
-          "startzeit": 553.44,
-          "endzeit": 558.7600000000001,
-          "text": "less maybe an inch away from the bridge"
-        },
-        {
-          "startzeit": 555.76,
-          "endzeit": 561.72,
-          "text": "here and just plant it there not pushing"
-        },
-        {
-          "startzeit": 558.76,
-          "endzeit": 562.64,
-          "text": "down just letting it sit there so you"
-        },
-        {
-          "startzeit": 561.72,
-          "endzeit": 565.279,
-          "text": "have some"
-        },
-        {
-          "startzeit": 562.64,
-          "endzeit": 567.4399999999999,
-          "text": "stability but here's the catch it might"
-        },
-        {
-          "startzeit": 565.279,
-          "endzeit": 569.68,
-          "text": "not be possible for you to do that with"
-        },
-        {
-          "startzeit": 567.44,
-          "endzeit": 571.8800000000001,
-          "text": "both I actually can't do it with both"
-        },
-        {
-          "startzeit": 569.68,
-          "endzeit": 574.079,
-          "text": "because if I do then it really limits"
-        },
-        {
-          "startzeit": 571.88,
-          "endzeit": 575.68,
-          "text": "the amount that I can use these fingers"
-        },
-        {
-          "startzeit": 574.079,
-          "endzeit": 577.4799999999999,
-          "text": "so you might need to do a little bit of"
-        },
-        {
-          "startzeit": 575.68,
-          "endzeit": 579.3199999999999,
-          "text": "experimenting and this is actually a"
-        },
-        {
-          "startzeit": 577.48,
-          "endzeit": 581.36,
-          "text": "huge debate within the banjo World it"
-        },
-        {
-          "startzeit": 579.32,
-          "endzeit": 583.399,
-          "text": "doesn't really need to be but of course"
-        },
-        {
-          "startzeit": 581.36,
-          "endzeit": 585.6,
-          "text": "it is some people say you have to plant"
-        },
-        {
-          "startzeit": 583.399,
-          "endzeit": 587.519,
-          "text": "it both some people you have to plant at"
-        },
-        {
-          "startzeit": 585.6,
-          "endzeit": 589.6800000000001,
-          "text": "least your ring finger some people say"
-        },
-        {
-          "startzeit": 587.519,
-          "endzeit": 592.079,
-          "text": "it really doesn't matter it happens to"
-        },
-        {
-          "startzeit": 589.68,
-          "endzeit": 593.4399999999999,
-          "text": "not matter I promise you as long as"
-        },
-        {
-          "startzeit": 592.079,
-          "endzeit": 597.04,
-          "text": "you're able to do the things that you"
-        },
-        {
-          "startzeit": 593.44,
-          "endzeit": 598.9590000000001,
-          "text": "want to be able to do so try this try"
-        },
-        {
-          "startzeit": 597.04,
-          "endzeit": 600.7199999999999,
-          "text": "putting both fingers on the head and see"
-        },
-        {
-          "startzeit": 598.959,
-          "endzeit": 602.7199999999999,
-          "text": "how difficult is just to move these"
-        },
-        {
-          "startzeit": 600.72,
-          "endzeit": 604.2,
-          "text": "fingers if you have a lot of trouble"
-        },
-        {
-          "startzeit": 602.72,
-          "endzeit": 606.1600000000001,
-          "text": "just moving for instance your middle"
-        },
-        {
-          "startzeit": 604.2,
-          "endzeit": 608.9200000000001,
-          "text": "finger that might not be the right thing"
-        },
-        {
-          "startzeit": 606.16,
-          "endzeit": 611.6,
-          "text": "for you so maybe just try just your"
-        },
-        {
-          "startzeit": 608.92,
-          "endzeit": 614.279,
-          "text": "little finger for me that's a lot easier"
-        },
-        {
-          "startzeit": 611.6,
-          "endzeit": 616.12,
-          "text": "now I can play maybe just try just the"
-        },
-        {
-          "startzeit": 614.279,
-          "endzeit": 618.32,
-          "text": "ring finger maybe that's the secret"
-        },
-        {
-          "startzeit": 616.12,
-          "endzeit": 620.279,
-          "text": "ticket well you're going to have to try"
-        },
-        {
-          "startzeit": 618.32,
-          "endzeit": 622.32,
-          "text": "a lot of different options and maybe in"
-        },
-        {
-          "startzeit": 620.279,
-          "endzeit": 624.079,
-          "text": "these first couple lessons try each of"
-        },
-        {
-          "startzeit": 622.32,
-          "endzeit": 626.6400000000001,
-          "text": "them and see which actually works better"
-        },
-        {
-          "startzeit": 624.079,
-          "endzeit": 628.5999999999999,
-          "text": "for you with the playing examples but"
-        },
-        {
-          "startzeit": 626.64,
-          "endzeit": 629.88,
-          "text": "just like with the finger picks where"
-        },
-        {
-          "startzeit": 628.6,
-          "endzeit": 631.9200000000001,
-          "text": "the more you do it the more comfortable"
-        },
-        {
-          "startzeit": 629.88,
-          "endzeit": 633.279,
-          "text": "it gets it's the same with this right"
-        },
-        {
-          "startzeit": 631.92,
-          "endzeit": 635.12,
-          "text": "now it might feel like it's actually"
-        },
-        {
-          "startzeit": 633.279,
-          "endzeit": 637.72,
-          "text": "more comfortable not to plant a finger"
-        },
-        {
-          "startzeit": 635.12,
-          "endzeit": 639.0,
-          "text": "on the head but if you don't do it now"
-        },
-        {
-          "startzeit": 637.72,
-          "endzeit": 641.2,
-          "text": "it's going to be harder to do it"
-        },
-        {
-          "startzeit": 639.0,
-          "endzeit": 642.639,
-          "text": "tomorrow and if you don't do it tomorrow"
-        },
-        {
-          "startzeit": 641.2,
-          "endzeit": 644.32,
-          "text": "well I can think you can see where"
-        },
-        {
-          "startzeit": 642.639,
-          "endzeit": 645.88,
-          "text": "that's going so just assume that if"
-        },
-        {
-          "startzeit": 644.32,
-          "endzeit": 647.9590000000001,
-          "text": "you're playing in this style on this"
-        },
-        {
-          "startzeit": 645.88,
-          "endzeit": 650.279,
-          "text": "type of banjo you're going to plant one"
-        },
-        {
-          "startzeit": 647.959,
-          "endzeit": 652.4799999999999,
-          "text": "or two fingers on the head of the banjo"
-        },
-        {
-          "startzeit": 650.279,
-          "endzeit": 654.72,
-          "text": "while you play and wouldn't you know it"
-        },
-        {
-          "startzeit": 652.48,
-          "endzeit": 656.9590000000001,
-          "text": "if I put my finger right here and I just"
-        },
-        {
-          "startzeit": 654.72,
-          "endzeit": 659.0,
-          "text": "relax everything else then my right hand"
-        },
-        {
-          "startzeit": 656.959,
-          "endzeit": 660.56,
-          "text": "is more or less in the right position I"
-        },
-        {
-          "startzeit": 659.0,
-          "endzeit": 662.639,
-          "text": "don't need to do anything like this I"
-        },
-        {
-          "startzeit": 660.56,
-          "endzeit": 664.3599999999999,
-          "text": "don't need to angle it there's nothing"
-        },
-        {
-          "startzeit": 662.639,
-          "endzeit": 666.6800000000001,
-          "text": "like that that needs to happen I just"
-        },
-        {
-          "startzeit": 664.36,
-          "endzeit": 668.8000000000001,
-          "text": "put this here let everything else"
-        },
-        {
-          "startzeit": 666.68,
-          "endzeit": 670.6389999999999,
-          "text": "hang and what do you know my hand's kind"
-        },
-        {
-          "startzeit": 668.8,
-          "endzeit": 673.079,
-          "text": "of in the right position to play you"
-        },
-        {
-          "startzeit": 670.639,
-          "endzeit": 676.32,
-          "text": "want to be really careful that your hand"
-        },
-        {
-          "startzeit": 673.079,
-          "endzeit": 678.04,
-          "text": "isn't like this uh you'll notice if you"
-        },
-        {
-          "startzeit": 676.32,
-          "endzeit": 680.32,
-          "text": "do one of these things let's say I put"
-        },
-        {
-          "startzeit": 678.04,
-          "endzeit": 683.0,
-          "text": "my elbow out well now my wrist is really"
-        },
-        {
-          "startzeit": 680.32,
-          "endzeit": 684.7600000000001,
-          "text": "in a strange position and if I put my"
-        },
-        {
-          "startzeit": 683.0,
-          "endzeit": 686.36,
-          "text": "Wrist like this then okay now my elbow's"
-        },
-        {
-          "startzeit": 684.76,
-          "endzeit": 687.36,
-          "text": "in a strange position if you just let"
-        },
-        {
-          "startzeit": 686.36,
-          "endzeit": 689.8000000000001,
-          "text": "your arm"
-        },
-        {
-          "startzeit": 687.36,
-          "endzeit": 692.0,
-          "text": "hang everything else seems to just fall"
-        },
-        {
-          "startzeit": 689.8,
-          "endzeit": 693.519,
-          "text": "in place so I don't want to describe too"
-        },
-        {
-          "startzeit": 692.0,
-          "endzeit": 695.44,
-          "text": "much of what exactly you need to be"
-        },
-        {
-          "startzeit": 693.519,
-          "endzeit": 698.24,
-          "text": "doing but what you do want to do is look"
-        },
-        {
-          "startzeit": 695.44,
-          "endzeit": 699.8800000000001,
-          "text": "at my hand and look at the hands of a"
-        },
-        {
-          "startzeit": 698.24,
-          "endzeit": 701.399,
-          "text": "lot of other banjo players and see what"
-        },
-        {
-          "startzeit": 699.88,
-          "endzeit": 702.72,
-          "text": "some of the common threads are and if"
-        },
-        {
-          "startzeit": 701.399,
-          "endzeit": 704.48,
-          "text": "you have more questions about right-and"
-        },
-        {
-          "startzeit": 702.72,
-          "endzeit": 705.839,
-          "text": "technique then I've got two videos that"
-        },
-        {
-          "startzeit": 704.48,
-          "endzeit": 707.72,
-          "text": "you can watch I'll leave a link to those"
-        },
-        {
-          "startzeit": 705.839,
-          "endzeit": 709.2790000000001,
-          "text": "in the description of this video as well"
-        },
-        {
-          "startzeit": 707.72,
-          "endzeit": 711.44,
-          "text": "but for right now as long as you're"
-        },
-        {
-          "startzeit": 709.279,
-          "endzeit": 713.36,
-          "text": "relaxed and you're not trying to do too"
-        },
-        {
-          "startzeit": 711.44,
-          "endzeit": 715.1600000000001,
-          "text": "much you just have one or two fingers"
-        },
-        {
-          "startzeit": 713.36,
-          "endzeit": 717.04,
-          "text": "planted on the head and you keep"
-        },
-        {
-          "startzeit": 715.16,
-          "endzeit": 719.56,
-          "text": "yourself relaxed I think you'll be in"
-        },
-        {
-          "startzeit": 717.04,
-          "endzeit": 721.92,
-          "text": "good shape okay so ideally you've now"
-        },
-        {
-          "startzeit": 719.56,
-          "endzeit": 723.92,
-          "text": "got your banjo in the right position"
-        },
-        {
-          "startzeit": 721.92,
-          "endzeit": 725.8,
-          "text": "you've got it more or less in tune"
-        },
-        {
-          "startzeit": 723.92,
-          "endzeit": 728.3199999999999,
-          "text": "you've got some finger picks or finger"
-        },
-        {
-          "startzeit": 725.8,
-          "endzeit": 730.279,
-          "text": "picks on the way and you've got one or"
-        },
-        {
-          "startzeit": 728.32,
-          "endzeit": 732.2,
-          "text": "two fingers planted on the head now"
-        },
-        {
-          "startzeit": 730.279,
-          "endzeit": 734.0,
-          "text": "you're ready to actually play something"
-        },
-        {
-          "startzeit": 732.2,
-          "endzeit": 735.5600000000001,
-          "text": "so why not the first note of the first"
-        },
-        {
-          "startzeit": 734.0,
-          "endzeit": 737.079,
-          "text": "song that we're going to learn and as I"
-        },
-        {
-          "startzeit": 735.56,
-          "endzeit": 739.0,
-          "text": "told you we are going to start really"
-        },
-        {
-          "startzeit": 737.079,
-          "endzeit": 741.5999999999999,
-          "text": "simple so all I want you to do is take"
-        },
-        {
-          "startzeit": 739.0,
-          "endzeit": 744.24,
-          "text": "your index finger and play one note on"
-        },
-        {
-          "startzeit": 741.6,
-          "endzeit": 744.24,
-          "text": "the second"
-        },
-        {
-          "startzeit": 744.56,
-          "endzeit": 748.04,
-          "text": "string that's it that's the first note"
-        },
-        {
-          "startzeit": 747.0,
-          "endzeit": 749.8,
-          "text": "of the first song that we're going to"
-        },
-        {
-          "startzeit": 748.04,
-          "endzeit": 754.519,
-          "text": "learn let's do that twice twice and"
-        },
-        {
-          "startzeit": 749.8,
-          "endzeit": 757.639,
-          "text": "count it like this 1 2 3"
-        },
-        {
-          "startzeit": 754.519,
-          "endzeit": 759.68,
-          "text": "4 that's it next thing we're going to do"
-        },
-        {
-          "startzeit": 757.639,
-          "endzeit": 762.0,
-          "text": "is take our index finger on our left"
-        },
-        {
-          "startzeit": 759.68,
-          "endzeit": 764.2399999999999,
-          "text": "hand and put it on the first fret of the"
-        },
-        {
-          "startzeit": 762.0,
-          "endzeit": 765.639,
-          "text": "second string so what that means is"
-        },
-        {
-          "startzeit": 764.24,
-          "endzeit": 768.6,
-          "text": "we're going to put this finger right"
-        },
-        {
-          "startzeit": 765.639,
-          "endzeit": 770.24,
-          "text": "here just behind this first fret on the"
-        },
-        {
-          "startzeit": 768.6,
-          "endzeit": 771.8000000000001,
-          "text": "second string the same string we just"
-        },
-        {
-          "startzeit": 770.24,
-          "endzeit": 773.88,
-          "text": "played and we're going to do the same"
-        },
-        {
-          "startzeit": 771.8,
-          "endzeit": 777.76,
-          "text": "thing we just did just with this finger"
-        },
-        {
-          "startzeit": 773.88,
-          "endzeit": 780.4399999999999,
-          "text": "in place it's going to be like this 1 2"
-        },
-        {
-          "startzeit": 777.76,
-          "endzeit": 786.76,
-          "text": "3 4"
-        },
-        {
-          "startzeit": 780.44,
-          "endzeit": 790.24,
-          "text": "now can you do that back to back 1 2 3 4"
-        },
-        {
-          "startzeit": 786.76,
-          "endzeit": 792.959,
-          "text": "1 2 3"
-        },
-        {
-          "startzeit": 790.24,
-          "endzeit": 794.76,
-          "text": "4 that might be super easy for you right"
-        },
-        {
-          "startzeit": 792.959,
-          "endzeit": 797.279,
-          "text": "now and if so that's great it might not"
-        },
-        {
-          "startzeit": 794.76,
-          "endzeit": 799.36,
-          "text": "be super easy that's also fine take a"
-        },
-        {
-          "startzeit": 797.279,
-          "endzeit": 801.36,
-          "text": "little time now and make sure you can do"
-        },
-        {
-          "startzeit": 799.36,
-          "endzeit": 803.839,
-          "text": "that and then you'll easily be able to"
-        },
-        {
-          "startzeit": 801.36,
-          "endzeit": 805.24,
-          "text": "do the rest of this song okay so now"
-        },
-        {
-          "startzeit": 803.839,
-          "endzeit": 808.0,
-          "text": "we're just going to do the same thing we"
-        },
-        {
-          "startzeit": 805.24,
-          "endzeit": 809.639,
-          "text": "did in the beginning again so it's all"
-        },
-        {
-          "startzeit": 808.0,
-          "endzeit": 821.32,
-          "text": "going to sound like this"
-        },
-        {
-          "startzeit": 809.639,
-          "endzeit": 823.12,
-          "text": "1 2 3 4 1 2 3 4 1 2 3 4 great now we're"
-        },
-        {
-          "startzeit": 821.32,
-          "endzeit": 825.0790000000001,
-          "text": "going to go down here to the third"
-        },
-        {
-          "startzeit": 823.12,
-          "endzeit": 827.04,
-          "text": "string and we're going to use our middle"
-        },
-        {
-          "startzeit": 825.079,
-          "endzeit": 829.2399999999999,
-          "text": "finger and we're going to place it on"
-        },
-        {
-          "startzeit": 827.04,
-          "endzeit": 831.24,
-          "text": "the second fret and we're still going to"
-        },
-        {
-          "startzeit": 829.24,
-          "endzeit": 833.36,
-          "text": "use this index finger here and we're"
-        },
-        {
-          "startzeit": 831.24,
-          "endzeit": 837.5600000000001,
-          "text": "just going to do the same thing using"
-        },
-        {
-          "startzeit": 833.36,
-          "endzeit": 841.92,
-          "text": "this Note 1 2 3"
-        },
-        {
-          "startzeit": 837.56,
-          "endzeit": 853.8389999999999,
-          "text": "4 so all together what we have now is 1"
-        },
-        {
-          "startzeit": 841.92,
-          "endzeit": 855.92,
-          "text": "2 3 4 1 2 3 4 1 2 3 4 1 2 3 4 now that's"
-        },
-        {
-          "startzeit": 853.839,
-          "endzeit": 857.839,
-          "text": "the first half of this song The really"
-        },
-        {
-          "startzeit": 855.92,
-          "endzeit": 859.8,
-          "text": "simple version of this song the second"
-        },
-        {
-          "startzeit": 857.839,
-          "endzeit": 862.0400000000001,
-          "text": "half is pretty similar we're just going"
-        },
-        {
-          "startzeit": 859.8,
-          "endzeit": 870.3199999999999,
-          "text": "to change a little bit the end so again"
-        },
-        {
-          "startzeit": 862.04,
-          "endzeit": 876.199,
-          "text": "we start the same 1 2 3 4 1 2 3 4"
-        },
-        {
-          "startzeit": 870.32,
-          "endzeit": 880.6,
-          "text": "then we do 1 2 that's our open second"
-        },
-        {
-          "startzeit": 876.199,
-          "endzeit": 884.4799999999999,
-          "text": "string 3 4 that's our third string"
-        },
-        {
-          "startzeit": 880.6,
-          "endzeit": 886.0400000000001,
-          "text": "second fret with the middle finger then"
-        },
-        {
-          "startzeit": 884.48,
-          "endzeit": 889.9200000000001,
-          "text": "open third"
-        },
-        {
-          "startzeit": 886.04,
-          "endzeit": 894.079,
-          "text": "string 1 2 3"
-        },
-        {
-          "startzeit": 889.92,
-          "endzeit": 908.88,
-          "text": "4 so all together what we have now is 1"
-        },
-        {
-          "startzeit": 894.079,
-          "endzeit": 918.12,
-          "text": "2 3 4 1 2 3 4 1 2 3 4 1 2 3 4 1 2 3 4 1"
-        },
-        {
-          "startzeit": 908.88,
-          "endzeit": 919.759,
-          "text": "2 3 4 1 2 3 4 1 2 3 4 okay so that's"
-        },
-        {
-          "startzeit": 918.12,
-          "endzeit": 921.199,
-          "text": "pretty easy right what we're doing is"
-        },
-        {
-          "startzeit": 919.759,
-          "endzeit": 923.32,
-          "text": "just getting used to the idea of playing"
-        },
-        {
-          "startzeit": 921.199,
-          "endzeit": 924.92,
-          "text": "notes with the right hand and deciding"
-        },
-        {
-          "startzeit": 923.32,
-          "endzeit": 927.0,
-          "text": "what they're going to sound like with"
-        },
-        {
-          "startzeit": 924.92,
-          "endzeit": 929.24,
-          "text": "the left hand that's actually a song"
-        },
-        {
-          "startzeit": 927.0,
-          "endzeit": 931.279,
-          "text": "called boil that cabbage down and and"
-        },
-        {
-          "startzeit": 929.24,
-          "endzeit": 932.6800000000001,
-          "text": "it's a song that has a long long history"
-        },
-        {
-          "startzeit": 931.279,
-          "endzeit": 934.04,
-          "text": "before Bluegrass but it's something"
-        },
-        {
-          "startzeit": 932.68,
-          "endzeit": 935.279,
-          "text": "that's really common in the Bluegrass"
-        },
-        {
-          "startzeit": 934.04,
-          "endzeit": 936.279,
-          "text": "world and it's actually the song that I"
-        },
-        {
-          "startzeit": 935.279,
-          "endzeit": 938.12,
-          "text": "was playing at the beginning of this"
-        },
-        {
-          "startzeit": 936.279,
-          "endzeit": 940.199,
-          "text": "video what we're learning now is just"
-        },
-        {
-          "startzeit": 938.12,
-          "endzeit": 942.12,
-          "text": "the most absolute basic version that we"
-        },
-        {
-          "startzeit": 940.199,
-          "endzeit": 944.24,
-          "text": "possibly can and we're going to add to"
-        },
-        {
-          "startzeit": 942.12,
-          "endzeit": 945.24,
-          "text": "that as we go until we get the version"
-        },
-        {
-          "startzeit": 944.24,
-          "endzeit": 947.279,
-          "text": "that I played at the beginning of this"
-        },
-        {
-          "startzeit": 945.24,
-          "endzeit": 949.72,
-          "text": "video I promise now that's all you need"
-        },
-        {
-          "startzeit": 947.279,
-          "endzeit": 951.56,
-          "text": "to know how to play for today that's all"
-        },
-        {
-          "startzeit": 949.72,
-          "endzeit": 952.639,
-          "text": "you're going to need to practice but"
-        },
-        {
-          "startzeit": 951.56,
-          "endzeit": 954.04,
-          "text": "there's one more thing that we should"
-        },
-        {
-          "startzeit": 952.639,
-          "endzeit": 955.839,
-          "text": "probably talk about in terms of"
-        },
-        {
-          "startzeit": 954.04,
-          "endzeit": 957.24,
-          "text": "understanding how to notate all of this"
-        },
-        {
-          "startzeit": 955.839,
-          "endzeit": 958.72,
-          "text": "that's going to help us organize this"
-        },
-        {
-          "startzeit": 957.24,
-          "endzeit": 959.44,
-          "text": "information if you haven't heard of it"
-        },
-        {
-          "startzeit": 958.72,
-          "endzeit": 961.3190000000001,
-          "text": "before"
-        },
-        {
-          "startzeit": 959.44,
-          "endzeit": 963.72,
-          "text": "tablature is the style of notation that"
-        },
-        {
-          "startzeit": 961.319,
-          "endzeit": 965.519,
-          "text": "we use for banjo most frequently I can"
-        },
-        {
-          "startzeit": 963.72,
-          "endzeit": 967.399,
-          "text": "show you everything you need to know"
-        },
-        {
-          "startzeit": 965.519,
-          "endzeit": 968.639,
-          "text": "just telling you where to put your hands"
-        },
-        {
-          "startzeit": 967.399,
-          "endzeit": 971.56,
-          "text": "but an easier way to store that"
-        },
-        {
-          "startzeit": 968.639,
-          "endzeit": 973.8,
-          "text": "information is on paper or in a PDF file"
-        },
-        {
-          "startzeit": 971.56,
-          "endzeit": 975.8,
-          "text": "in Tabler so let's go over how to use"
-        },
-        {
-          "startzeit": 973.8,
-          "endzeit": 977.7199999999999,
-          "text": "Tabler really quickly what you see here"
-        },
-        {
-          "startzeit": 975.8,
-          "endzeit": 979.399,
-          "text": "is five lines each of those lines"
-        },
-        {
-          "startzeit": 977.72,
-          "endzeit": 981.48,
-          "text": "represents a string there are five"
-        },
-        {
-          "startzeit": 979.399,
-          "endzeit": 983.72,
-          "text": "Strings On the Banjo so there are five"
-        },
-        {
-          "startzeit": 981.48,
-          "endzeit": 985.88,
-          "text": "strings on this notation the line at the"
-        },
-        {
-          "startzeit": 983.72,
-          "endzeit": 987.839,
-          "text": "top is the first string the line at the"
-        },
-        {
-          "startzeit": 985.88,
-          "endzeit": 989.639,
-          "text": "bottom is the fifth string you can think"
-        },
-        {
-          "startzeit": 987.839,
-          "endzeit": 991.639,
-          "text": "of that as the way it looks when you"
-        },
-        {
-          "startzeit": 989.639,
-          "endzeit": 993.399,
-          "text": "look down at the banjo the fifth string"
-        },
-        {
-          "startzeit": 991.639,
-          "endzeit": 995.399,
-          "text": "is closest to you so imagine what you're"
-        },
-        {
-          "startzeit": 993.399,
-          "endzeit": 997.6,
-          "text": "looking at is kind of the view that you"
-        },
-        {
-          "startzeit": 995.399,
-          "endzeit": 999.68,
-          "text": "have of your banjo while you're playing"
-        },
-        {
-          "startzeit": 997.6,
-          "endzeit": 1001.6,
-          "text": "it so the way that we use this system is"
-        },
-        {
-          "startzeit": 999.68,
-          "endzeit": 1004.04,
-          "text": "to put numbers on each of the strings to"
-        },
-        {
-          "startzeit": 1001.6,
-          "endzeit": 1006.1990000000001,
-          "text": "tell us which fret to play so you'll"
-        },
-        {
-          "startzeit": 1004.04,
-          "endzeit": 1007.8,
-          "text": "notice here if there's a zero on the"
-        },
-        {
-          "startzeit": 1006.199,
-          "endzeit": 1010.279,
-          "text": "first string that means that we're going"
-        },
-        {
-          "startzeit": 1007.8,
-          "endzeit": 1012.12,
-          "text": "to play it open or without any Frets"
-        },
-        {
-          "startzeit": 1010.279,
-          "endzeit": 1013.959,
-          "text": "we're just going to play the string on"
-        },
-        {
-          "startzeit": 1012.12,
-          "endzeit": 1015.519,
-          "text": "its own but if we were to write two on"
-        },
-        {
-          "startzeit": 1013.959,
-          "endzeit": 1017.199,
-          "text": "that string then I would move my hand to"
-        },
-        {
-          "startzeit": 1015.519,
-          "endzeit": 1018.29,
-          "text": "the second fret and I would play that"
-        },
-        {
-          "startzeit": 1017.199,
-          "endzeit": 1019.959,
-          "text": "note"
-        },
-        {
-          "startzeit": 1018.29,
-          "endzeit": 1021.8,
-          "text": "[Music]"
-        },
-        {
-          "startzeit": 1019.959,
-          "endzeit": 1023.56,
-          "text": "okay so so far this system is telling us"
-        },
-        {
-          "startzeit": 1021.8,
-          "endzeit": 1025.079,
-          "text": "where to put the notes we can actually"
-        },
-        {
-          "startzeit": 1023.56,
-          "endzeit": 1027.28,
-          "text": "put everything that we just played that"
-        },
-        {
-          "startzeit": 1025.079,
-          "endzeit": 1028.799,
-          "text": "song boil that cabbage down into this"
-        },
-        {
-          "startzeit": 1027.28,
-          "endzeit": 1030.339,
-          "text": "system that would look something like"
-        },
-        {
-          "startzeit": 1028.799,
-          "endzeit": 1055.12,
-          "text": "this"
-        },
-        {
-          "startzeit": 1030.339,
-          "endzeit": 1056.6399999999999,
-          "text": "[Music]"
-        },
-        {
-          "startzeit": 1055.12,
-          "endzeit": 1058.3999999999999,
-          "text": "but now you might be wondering how do we"
-        },
-        {
-          "startzeit": 1056.64,
-          "endzeit": 1060.64,
-          "text": "know how long these notes are supposed"
-        },
-        {
-          "startzeit": 1058.4,
-          "endzeit": 1062.919,
-          "text": "to last well there's also a system for"
-        },
-        {
-          "startzeit": 1060.64,
-          "endzeit": 1064.2,
-          "text": "rhythm or the timing of these notes as"
-        },
-        {
-          "startzeit": 1062.919,
-          "endzeit": 1066.6000000000001,
-          "text": "you can see the example that I just"
-        },
-        {
-          "startzeit": 1064.2,
-          "endzeit": 1068.559,
-          "text": "showed you is split up into measures or"
-        },
-        {
-          "startzeit": 1066.6,
-          "endzeit": 1071.24,
-          "text": "bars each of these little cells or"
-        },
-        {
-          "startzeit": 1068.559,
-          "endzeit": 1072.6,
-          "text": "blocks is exactly the same length and"
-        },
-        {
-          "startzeit": 1071.24,
-          "endzeit": 1075.4,
-          "text": "I'm going to try to keep it as simple as"
-        },
-        {
-          "startzeit": 1072.6,
-          "endzeit": 1077.36,
-          "text": "possible we'll learn more as we go along"
-        },
-        {
-          "startzeit": 1075.4,
-          "endzeit": 1079.72,
-          "text": "but when you see a number inside a"
-        },
-        {
-          "startzeit": 1077.36,
-          "endzeit": 1082.28,
-          "text": "circle with a line under underneath it"
-        },
-        {
-          "startzeit": 1079.72,
-          "endzeit": 1084.3600000000001,
-          "text": "you count that for two beats that's why"
-        },
-        {
-          "startzeit": 1082.28,
-          "endzeit": 1089.8799999999999,
-          "text": "before when I was playing this example I"
-        },
-        {
-          "startzeit": 1084.36,
-          "endzeit": 1091.76,
-          "text": "counted 1 2 3 4 each of these measures"
-        },
-        {
-          "startzeit": 1089.88,
-          "endzeit": 1094.1200000000001,
-          "text": "has four beats and if you see a note"
-        },
-        {
-          "startzeit": 1091.76,
-          "endzeit": 1096.6,
-          "text": "written like this then it's two beats"
-        },
-        {
-          "startzeit": 1094.12,
-          "endzeit": 1098.6,
-          "text": "long so as you play through the example"
-        },
-        {
-          "startzeit": 1096.6,
-          "endzeit": 1110.799,
-          "text": "it's probably a good idea to count along"
-        },
-        {
-          "startzeit": 1098.6,
-          "endzeit": 1112.7199999999998,
-          "text": "and say 1 2 3 4 1 2 3 4 1 2 3 4 1 2 3 4"
-        },
-        {
-          "startzeit": 1110.799,
-          "endzeit": 1113.76,
-          "text": "and so on as we learn more complicated"
-        },
-        {
-          "startzeit": 1112.72,
-          "endzeit": 1115.4,
-          "text": "music we're going to have more"
-        },
-        {
-          "startzeit": 1113.76,
-          "endzeit": 1118.24,
-          "text": "complicated notation and we'll get into"
-        },
-        {
-          "startzeit": 1115.4,
-          "endzeit": 1120.679,
-          "text": "that as we reach it but for now all you"
-        },
-        {
-          "startzeit": 1118.24,
-          "endzeit": 1123.48,
-          "text": "need to know is where to put your finger"
-        },
-        {
-          "startzeit": 1120.679,
-          "endzeit": 1125.3600000000001,
-          "text": "on the string which string to play and"
-        },
-        {
-          "startzeit": 1123.48,
-          "endzeit": 1127.919,
-          "text": "when to play it and in this case all you"
-        },
-        {
-          "startzeit": 1125.36,
-          "endzeit": 1129.12,
-          "text": "have to do is play two beats per note"
-        },
-        {
-          "startzeit": 1127.919,
-          "endzeit": 1130.76,
-          "text": "the last thing about tablature that you"
-        },
-        {
-          "startzeit": 1129.12,
-          "endzeit": 1132.4799999999998,
-          "text": "should probably know is that there are"
-        },
-        {
-          "startzeit": 1130.76,
-          "endzeit": 1134.24,
-          "text": "sometimes letters underneath all the"
-        },
-        {
-          "startzeit": 1132.48,
-          "endzeit": 1136.6,
-          "text": "numbers that tell you which finger to"
-        },
-        {
-          "startzeit": 1134.24,
-          "endzeit": 1138.799,
-          "text": "use on your right hand so if you see T"
-        },
-        {
-          "startzeit": 1136.6,
-          "endzeit": 1140.799,
-          "text": "use your thumb if you see I use your"
-        },
-        {
-          "startzeit": 1138.799,
-          "endzeit": 1142.559,
-          "text": "index finger if you see M use your"
-        },
-        {
-          "startzeit": 1140.799,
-          "endzeit": 1144.52,
-          "text": "middle finger okay so I know there was a"
-        },
-        {
-          "startzeit": 1142.559,
-          "endzeit": 1146.08,
-          "text": "lot going on in this lesson and it"
-        },
-        {
-          "startzeit": 1144.52,
-          "endzeit": 1147.4,
-          "text": "actually gets easier after this because"
-        },
-        {
-          "startzeit": 1146.08,
-          "endzeit": 1149.8799999999999,
-          "text": "tomorrow in the next I'm just showing"
-        },
-        {
-          "startzeit": 1147.4,
-          "endzeit": 1152.0,
-          "text": "you new material but your homework for"
-        },
-        {
-          "startzeit": 1149.88,
-          "endzeit": 1154.4,
-          "text": "today is this you want to keep your"
-        },
-        {
-          "startzeit": 1152.0,
-          "endzeit": 1156.88,
-          "text": "banjo in the proper position keep your"
-        },
-        {
-          "startzeit": 1154.4,
-          "endzeit": 1159.44,
-          "text": "banjo in tune keep your picks on when"
-        },
-        {
-          "startzeit": 1156.88,
-          "endzeit": 1161.72,
-          "text": "you play and keep the right right hand"
-        },
-        {
-          "startzeit": 1159.44,
-          "endzeit": 1163.6000000000001,
-          "text": "position if you can which is one or two"
-        },
-        {
-          "startzeit": 1161.72,
-          "endzeit": 1166.48,
-          "text": "fingers planted on the head everything"
-        },
-        {
-          "startzeit": 1163.6,
-          "endzeit": 1168.8799999999999,
-          "text": "else relaxed after that you just want to"
-        },
-        {
-          "startzeit": 1166.48,
-          "endzeit": 1171.159,
-          "text": "practice playing this example as much as"
-        },
-        {
-          "startzeit": 1168.88,
-          "endzeit": 1172.8400000000001,
-          "text": "you can possibly stand it might be very"
-        },
-        {
-          "startzeit": 1171.159,
-          "endzeit": 1174.48,
-          "text": "very easy for you or maybe it's"
-        },
-        {
-          "startzeit": 1172.84,
-          "endzeit": 1176.76,
-          "text": "difficult but that's all you need to"
-        },
-        {
-          "startzeit": 1174.48,
-          "endzeit": 1178.919,
-          "text": "worry about is just this example you"
-        },
+          "startzeit": 52.96,
+          "endzeit": 55.84,
+          "text": "benutzt"
+        }
+      ]
+    },
+    {
+      "video_id": 56,
+      "youtube_id": "InTXO0LB5UA",
+      "titel": "Klavier lernen - Improvisieren lernen am Klavier - freies Klavierspiel für Anfänger",
+      "transkript": [
         {
-          "startzeit": 1176.76,
-          "endzeit": 1181.0,
-          "text": "also want to study the Tabler or tab as"
+          "startzeit": 1.59,
+          "endzeit": 27.91,
+          "text": "[Musik]"
         },
         {
-          "startzeit": 1178.919,
-          "endzeit": 1182.24,
-          "text": "we call it just so that you understand"
+          "startzeit": 28.039,
+          "endzeit": 31.8,
+          "text": "hallo und herzlich Willkommen zu piano"
         },
         {
-          "startzeit": 1181.0,
-          "endzeit": 1184.36,
-          "text": "what you're looking at as we move"
+          "startzeit": 29.96,
+          "endzeit": 33.96,
+          "text": "improvisations mein Name ist zven"
         },
         {
-          "startzeit": 1182.24,
-          "endzeit": 1186.6,
-          "text": "forward I'm going to show you everything"
+          "startzeit": 31.8,
+          "endzeit": 37.120000000000005,
+          "text": "hefliger ich bin der Autor aller Kurse"
         },
         {
-          "startzeit": 1184.36,
-          "endzeit": 1188.4799999999998,
-          "text": "like I did in this lesson but I'm also"
+          "startzeit": 33.96,
+          "endzeit": 39.6,
+          "text": "auf dieser Website improvisieren"
         },
         {
-          "startzeit": 1186.6,
-          "endzeit": 1189.6789999999999,
-          "text": "going to give you the Tabler so that you"
+          "startzeit": 37.12,
+          "endzeit": 42.0,
+          "text": "bedeutet eigentlich nichts anderes als"
         },
         {
-          "startzeit": 1188.48,
-          "endzeit": 1191.48,
-          "text": "have an easy way to store that"
+          "startzeit": 39.6,
+          "endzeit": 44.120000000000005,
+          "text": "durch die Musik zu tanzen das ist das"
         },
         {
-          "startzeit": 1189.679,
-          "endzeit": 1192.8400000000001,
-          "text": "information and read it another thing"
+          "startzeit": 42.0,
+          "endzeit": 45.879,
+          "text": "wovon viele Erwachsene träumen wenn sie"
         },
         {
-          "startzeit": 1191.48,
-          "endzeit": 1194.28,
-          "text": "you're going to get with these lessons"
+          "startzeit": 44.12,
+          "endzeit": 48.32,
+          "text": "sich ans Klavier setzen dass sie halt"
         },
         {
-          "startzeit": 1192.84,
-          "endzeit": 1196.4399999999998,
-          "text": "is some suggestions for what to listen"
+          "startzeit": 45.879,
+          "endzeit": 50.28,
+          "text": "wirklich frei aus dem Moment etwas"
         },
         {
-          "startzeit": 1194.28,
-          "endzeit": 1198.9189999999999,
-          "text": "to so today being the first day of the"
+          "startzeit": 48.32,
+          "endzeit": 52.0,
+          "text": "spielen können vielleicht denkst du von"
         },
         {
-          "startzeit": 1196.44,
-          "endzeit": 1200.96,
-          "text": "30 days of banjo I have a playlist in"
+          "startzeit": 50.28,
+          "endzeit": 53.800000000000004,
+          "text": "dir das ist nur gewissen Leuten"
         },
         {
-          "startzeit": 1198.919,
-          "endzeit": 1202.5590000000002,
-          "text": "the description of this video to a bunch"
+          "startzeit": 52.0,
+          "endzeit": 55.6,
+          "text": "vorbehalten die unglaublich talentiert"
         },
         {
-          "startzeit": 1200.96,
-          "endzeit": 1204.1200000000001,
-          "text": "of Earl scrug tracks that I think you"
+          "startzeit": 53.8,
+          "endzeit": 57.839999999999996,
+          "text": "sind dann möchte ich Dich hier in diesem"
         },
         {
-          "startzeit": 1202.559,
-          "endzeit": 1205.96,
-          "text": "should hear Earl scrubs of course"
+          "startzeit": 55.6,
+          "endzeit": 59.32,
+          "text": "Kurs vom Gegenteil überzeugen wenn wir"
         },
         {
-          "startzeit": 1204.12,
-          "endzeit": 1207.9599999999998,
-          "text": "pioneered this style so it's a good"
+          "startzeit": 57.84,
+          "endzeit": 61.6,
+          "text": "es wirklich systematisch und gezielt"
         },
         {
-          "startzeit": 1205.96,
-          "endzeit": 1209.88,
-          "text": "place to start okay folks so that's it"
+          "startzeit": 59.32,
+          "endzeit": 63.28,
+          "text": "angehen wie wir das wirklich üben können"
         },
         {
-          "startzeit": 1207.96,
-          "endzeit": 1211.64,
-          "text": "for today all you need to do is check"
+          "startzeit": 61.6,
+          "endzeit": 66.0,
+          "text": "die einzelnen Schritte dann wirst auch"
         },
         {
-          "startzeit": 1209.88,
-          "endzeit": 1213.6000000000001,
-          "text": "out your homework and the PDF in the"
+          "startzeit": 63.28,
+          "endzeit": 67.96000000000001,
+          "text": "du frei Klavier spielen können und"
         },
         {
-          "startzeit": 1211.64,
-          "endzeit": 1215.88,
-          "text": "description for all the examples in"
+          "startzeit": 66.0,
+          "endzeit": 70.32,
+          "text": "wirklich improvisieren können das heißt"
         },
         {
-          "startzeit": 1213.6,
-          "endzeit": 1217.28,
-          "text": "Tabler and if you don't mind please"
+          "startzeit": 67.96,
+          "endzeit": 72.72,
+          "text": "auch neue Melodien spielen über Songs"
         },
         {
-          "startzeit": 1215.88,
-          "endzeit": 1218.919,
-          "text": "subscribe to this YouTube channel that's"
+          "startzeit": 70.32,
+          "endzeit": 73.83999999999999,
+          "text": "die du bereits schon kennst du kannst"
         },
         {
-          "startzeit": 1217.28,
-          "endzeit": 1220.6399999999999,
-          "text": "a huge thing that you can do to help me"
+          "startzeit": 72.72,
+          "endzeit": 76.0,
+          "text": "hier wiederum einfach deine"
         },
         {
-          "startzeit": 1218.919,
-          "endzeit": 1224.8400000000001,
-          "text": "make more of these videos so if you do"
+          "startzeit": 73.84,
+          "endzeit": 77.4,
+          "text": "E-Mailadresse dein Vornamen hinterlassen"
         },
         {
-          "startzeit": 1220.64,
-          "endzeit": 1224.8400000000001,
-          "text": "that I really appreciate it"
+          "startzeit": 76.0,
+          "endzeit": 79.72,
+          "text": "und du kriegst kostenlos eine"
         },
         {
-          "startzeit": 1226.23,
-          "endzeit": 1234.989,
-          "text": "[Music]"
+          "startzeit": 77.4,
+          "endzeit": 83.43900000000001,
+          "text": "Probelektion von mir zugesamt ich hoffe"
         },
         {
-          "startzeit": 1239.58,
-          "endzeit": 1244.4499999999998,
-          "text": "[Music]"
+          "startzeit": 79.72,
+          "endzeit": 83.439,
+          "text": "wir sehen uns gleich"
         }
       ]
     }

@@ -1,6 +1,7 @@
 import sqlite3
 import uuid
 import re
+import math
 from datetime import datetime, timezone
 import json
 from pathlib import Path
@@ -1018,9 +1019,116 @@ def analyse_lauf_starten(video_id, anbieter=None, modell=None):
     finally:
         verbindung.close()
 
+def ki_antwort_validieren(ki_antwort):
+    """Prüft Vollständigkeit und formale Richtigkeit der KI-Antwort."""
+
+    import math
+
+    detailmerkmale = {
+        "1.1", "1.2",
+        "2.1", "2.2",
+        "3.1", "3.2", "3.3",
+        "4.1", "4.2", "4.3", "4.4",
+        "5.1", "5.2", "5.3", "5.4", "5.5",
+    }
+
+    erlaubte_ergebnisse = {
+        "Ja",
+        "Nein",
+        "Nicht beurteilbar",
+    }
+
+    if not isinstance(ki_antwort, list):
+        return None, "Die KI-Antwort muss eine Liste von Bewertungen sein."
+
+    gefundene_merkmale = set()
+    bewertungen = []
+
+    for bewertung in ki_antwort:
+
+        if not isinstance(bewertung, dict):
+            return None, "Eine Bewertung hat kein gültiges Datenformat."
+
+        detailmerkmal = bewertung.get("detailmerkmal")
+
+        if not isinstance(detailmerkmal, str):
+            return None, "Ein Detailmerkmal fehlt oder ist ungültig."
+
+        nummer = detailmerkmal.split()[0]
+
+        if nummer not in detailmerkmale:
+            return None, f"Unbekanntes Detailmerkmal: {detailmerkmal}"
+
+        if nummer in gefundene_merkmale:
+            return None, f"Detailmerkmal {nummer} wurde mehrfach bewertet."
+
+        gefundene_merkmale.add(nummer)
+
+        ergebnis = bewertung.get("ergebnis")
+
+        if ergebnis not in erlaubte_ergebnisse:
+            return None, f"Ungültiges Ergebnis bei Detailmerkmal {nummer}."
+
+        begruendung = bewertung.get("begruendung")
+
+        if not isinstance(begruendung, str) or not begruendung.strip():
+            return None, f"Begründung fehlt bei Detailmerkmal {nummer}."
+
+        fundstellen = bewertung.get("fundstellen")
+
+        if not isinstance(fundstellen, list):
+            return None, f"Fundstellen bei Detailmerkmal {nummer} sind ungültig."
+
+        if ergebnis == "Ja" and not fundstellen:
+            return None, f"Bei Ja fehlt eine Fundstelle für Detailmerkmal {nummer}."
+
+        for fundstelle in fundstellen:
+
+            if not isinstance(fundstelle, dict):
+                return None, f"Ungültige Fundstelle bei Detailmerkmal {nummer}."
+
+            startzeit = fundstelle.get("startzeit")
+            endzeit = fundstelle.get("endzeit")
+            originaltext = fundstelle.get("originaltext")
+
+            if (
+                not isinstance(startzeit, (int, float))
+                or isinstance(startzeit, bool)
+                or not math.isfinite(startzeit)
+                or startzeit < 0
+            ):
+                return None, f"Ungültige Startzeit bei Detailmerkmal {nummer}."
+
+            if (
+                not isinstance(endzeit, (int, float))
+                or isinstance(endzeit, bool)
+                or not math.isfinite(endzeit)
+                or endzeit < startzeit
+            ):
+                return None, f"Ungültige Endzeit bei Detailmerkmal {nummer}."
+
+            if not isinstance(originaltext, str) or not originaltext.strip():
+                return None, f"Originaltext fehlt bei Detailmerkmal {nummer}."
+
+        bewertungen.append(bewertung)
+
+    fehlende_merkmale = detailmerkmale - gefundene_merkmale
+
+    if fehlende_merkmale:
+        return None, (
+            "Folgende Detailmerkmale fehlen: "
+            + ", ".join(sorted(fehlende_merkmale))
+        )
+
+    return bewertungen, None
+
 def analyse_ergebnisse_speichern(analyse_id, bewertungen):
     """Speichert die 16 Einzelbewertungen und ihre Fundstellen."""
+    bewertungen, fehler = ki_antwort_validieren(bewertungen)
 
+    if fehler:
+        raise ValueError(f"KI-Antwort ungültig: {fehler}")
+    
     kompetenzen = {
         "1.1": "Nach Gehör arbeiten",
         "1.2": "Nach Gehör arbeiten",
