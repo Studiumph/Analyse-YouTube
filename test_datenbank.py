@@ -3,7 +3,9 @@ import sqlite3
 
 import database
 
-from video_analyse import ki_antwort_validieren
+from database import ki_antwort_validieren
+
+import pytest
 
 
 def test_transkript_fehler_speichern(tmp_path, monkeypatch):
@@ -483,3 +485,70 @@ def test_ki_antwort_validieren_erkennt_leere_begruendung():
     assert bewertungen is None
     assert "Begründung fehlt" in fehler
     assert "2.1" in fehler
+
+
+def test_analyse_ergebnisse_speichern_lehnt_ungueltige_antwort_ab(
+    tmp_path, monkeypatch
+):
+    """Prüft, ob ungültige KI-Antworten vor dem Speichern abgewiesen werden."""
+
+    datenbank_pfad = tmp_path / "test_datenbank.db"
+
+    def test_verbindung_herstellen():
+        verbindung = sqlite3.connect(datenbank_pfad)
+        verbindung.execute("PRAGMA foreign_keys = ON")
+        return verbindung
+
+    monkeypatch.setattr(
+        database,
+        "datenbank_verbindung_herstellen",
+        test_verbindung_herstellen
+    )
+
+    verbindung = test_verbindung_herstellen()
+
+    verbindung.execute("""
+        CREATE TABLE analyse_ergebnisse (
+            analyse_ergebnis_id INTEGER PRIMARY KEY AUTOINCREMENT,
+            analyse_id INTEGER NOT NULL,
+            kompetenz TEXT NOT NULL,
+            detailmerkmal TEXT NOT NULL,
+            ergebnis TEXT NOT NULL,
+            begruendung TEXT
+        )
+    """)
+
+    verbindung.execute("""
+        CREATE TABLE analyse_fundstellen (
+            fundstelle_id INTEGER PRIMARY KEY AUTOINCREMENT,
+            analyse_ergebnis_id INTEGER NOT NULL,
+            beleg_text TEXT NOT NULL,
+            startzeit REAL,
+            endzeit REAL
+        )
+    """)
+
+    verbindung.commit()
+    verbindung.close()
+
+    ki_antwort = [
+        {
+            "detailmerkmal": "1.1 Testmerkmal",
+            "ergebnis": "Vielleicht",
+            "begruendung": "Ungültiges Ergebnis.",
+            "fundstellen": []
+        }
+    ]
+
+    with pytest.raises(ValueError, match="KI-Antwort ungültig"):
+        database.analyse_ergebnisse_speichern(1, ki_antwort)
+
+    verbindung = test_verbindung_herstellen()
+
+    anzahl = verbindung.execute("""
+        SELECT COUNT(*) FROM analyse_ergebnisse
+    """).fetchone()[0]
+
+    verbindung.close()
+
+    assert anzahl == 0

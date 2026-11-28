@@ -1155,7 +1155,8 @@ def analyse_ergebnisse_speichern(analyse_id, bewertungen):
 
         for bewertung in bewertungen:
             detailmerkmal = bewertung["detailmerkmal"]
-            kompetenz = kompetenzen[detailmerkmal]
+            nummer = detailmerkmal.split()[0]
+            kompetenz = kompetenzen[nummer]
 
             cursor.execute("""
                 INSERT INTO analyse_ergebnisse (
@@ -1521,6 +1522,105 @@ def transkripte_als_json_exportieren(video_ids, dateipfad="videos_fuer_ki.json")
         print(f"Datei: {dateipfad.resolve()}")
 
         return len(videos)
+
+    finally:
+        verbindung.close()
+ 
+def ki_ergebnisse_json_einlesen(dateipfad="ki_analyse_ergebnisse.json"):
+    """Liest die KI-Ergebnisse aus einer JSON-Datei ein."""
+
+    dateipfad = Path(dateipfad)
+
+    if not dateipfad.exists():
+        raise FileNotFoundError(
+            f"Die Ergebnisdatei wurde nicht gefunden: {dateipfad}"
+        )
+
+    try:
+        with dateipfad.open("r", encoding="utf-8") as datei:
+            daten = json.load(datei)
+
+    except json.JSONDecodeError as fehler:
+        raise ValueError(
+            f"Die JSON-Datei ist fehlerhaft: {fehler}"
+        ) from fehler
+
+    if not isinstance(daten, dict):
+        raise ValueError("Die JSON-Datei muss ein Objekt enthalten.")
+
+    analysen = daten.get("analysen")
+
+    if not isinstance(analysen, list):
+        raise ValueError(
+            "In der JSON-Datei fehlt die Liste 'analysen'."
+        )
+
+    return analysen
+
+
+def ki_ergebnisse_pruefen(analysen):
+    """Prüft die Bewertungen aller Videos und protokolliert Fehler."""
+
+    gueltige_analysen = []
+
+    for analyse in analysen:
+
+        if not isinstance(analyse, dict):
+            print("Ungültiger Eintrag in der Ergebnisdatei.")
+            continue
+
+        video_id = analyse.get("video_id")
+        bewertungen = analyse.get("bewertungen")
+
+        if (
+            not isinstance(video_id, int)
+            or isinstance(video_id, bool)
+        ):
+            print("Eine Analyse enthält keine gültige Video-ID.")
+            continue
+
+        if not video_id_existiert(video_id):
+            print(f"Video {video_id} existiert nicht in der Datenbank.")
+            continue
+
+        if not isinstance(bewertungen, list):
+            analyse_fehler_speichern(
+                video_id,
+                "Ungültige KI-Antwort",
+                "Die Liste 'bewertungen' fehlt oder ist ungültig."
+            )
+            continue
+
+        bewertungen, fehler = ki_antwort_validieren(bewertungen)
+
+        if fehler:
+            analyse_fehler_speichern(
+                video_id,
+                "Ungültige KI-Antwort",
+                fehler,
+                json.dumps(analyse, ensure_ascii=False)
+            )
+            print(f"Video {video_id}: KI-Antwort abgewiesen: {fehler}")
+            continue
+
+        analyse["bewertungen"] = bewertungen
+        gueltige_analysen.append(analyse)
+
+    return gueltige_analysen
+
+
+def video_id_existiert(video_id):
+    """Prüft, ob ein Video mit dieser ID in der Datenbank vorhanden ist."""
+
+    verbindung = datenbank_verbindung_herstellen()
+
+    try:
+        cursor = verbindung.cursor()
+        cursor.execute(
+            "SELECT 1 FROM videos WHERE video_id = ?",
+            (video_id,)
+        )
+        return cursor.fetchone() is not None
 
     finally:
         verbindung.close()
