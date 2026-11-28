@@ -11,8 +11,9 @@ from video_analyse import transkript_abrufen
 
 def playlist_auslesen(url):
     optionen = {
-        "extract_flat": False,
+        "extract_flat": "in_playlist",
         "skip_download": True,
+        "ignoreerrors": True,
         "quiet": True,
         "no_warnings": True,
     }
@@ -24,7 +25,6 @@ def playlist_auslesen(url):
         raise ValueError("Die Playlist konnte nicht ausgelesen werden.")
 
     eintraege = playlist.get("entries")
-
 
     if eintraege is None:
         raise ValueError(
@@ -50,7 +50,6 @@ def playlist_auslesen(url):
         })
 
     return videos
-
 
 def videos_zur_pruefung_anzeigen(videos):
     print("\nGefundene Videos zur Prüfung:")
