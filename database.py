@@ -1051,7 +1051,7 @@ def ki_antwort_validieren(ki_antwort):
 
         detailmerkmal = bewertung.get("detailmerkmal")
 
-        if not isinstance(detailmerkmal, str):
+        if not isinstance(detailmerkmal, str) or not detailmerkmal.strip():
             return None, "Ein Detailmerkmal fehlt oder ist ungültig."
 
         nummer = detailmerkmal.split()[0]
@@ -1066,7 +1066,7 @@ def ki_antwort_validieren(ki_antwort):
 
         ergebnis = bewertung.get("ergebnis")
 
-        if ergebnis not in erlaubte_ergebnisse:
+        if not isinstance(ergebnis, str) or ergebnis not in erlaubte_ergebnisse:
             return None, f"Ungültiges Ergebnis bei Detailmerkmal {nummer}."
 
         begruendung = bewertung.get("begruendung")
@@ -1243,16 +1243,16 @@ def analyse_import_transaktion(video_id, bewertungen):
             "2.2": "Rhythmus",
             "3.1": "Üben / Übestrategien",
             "3.2": "Üben / Übestrategien",
-            "3.3": "Üben / Übestrategien",
-            "4.1": "Technische Instrumentenanforderungen",
-            "4.2": "Technische Instrumentenanforderungen",
-            "4.3": "Technische Instrumentenanforderungen",
-            "4.4": "Technische Instrumentenanforderungen",
-            "5.1": "Künstlerischer Ausdruck",
-            "5.2": "Künstlerischer Ausdruck",
-            "5.3": "Künstlerischer Ausdruck",
-            "5.4": "Künstlerischer Ausdruck",
-            "5.5": "Künstlerischer Ausdruck"
+            "3.3": "Üben / Übestrategien",        
+            "4.1": "Technische Anforderungen des Instruments",
+            "4.2": "Technische Anforderungen des Instruments",
+            "4.3": "Technische Anforderungen des Instruments",
+            "4.4": "Technische Anforderungen des Instruments",
+            "5.1": "Künstlerisches Ausdrucksvermögen",
+            "5.2": "Künstlerisches Ausdrucksvermögen",
+            "5.3": "Künstlerisches Ausdrucksvermögen",
+            "5.4": "Künstlerisches Ausdrucksvermögen",
+            "5.5": "Künstlerisches Ausdrucksvermögen"
         }
 
         for bewertung in gueltige_bewertungen:
