@@ -42,6 +42,7 @@ KERNKOMPETENZEN = {
 }
 
 
+
 def kernkompetenzen_auswerten():
     """Zählt Videos mit mindestens einer Ja-Bewertung je Kernkompetenz."""
 
@@ -50,13 +51,13 @@ def kernkompetenzen_auswerten():
     try:
         daten = verbindung.execute("""
             SELECT
-                analysen.video_id,
-                analyse_ergebnisse.kompetenz,
-                analyse_ergebnisse.ergebnis
-            FROM analyse_ergebnisse
-            JOIN analysen
-                ON analyse_ergebnisse.analyse_id = analysen.analyse_id
-            WHERE analysen.status = 'erfolgreich'
+                a.video_id,
+                ae.kompetenz,
+                ae.ergebnis
+            FROM analyse_ergebnisse ae
+            JOIN analysen a
+                ON ae.analyse_id = a.analyse_id
+            WHERE a.status = 'erfolgreich'
         """).fetchall()
     finally:
         verbindung.close()
@@ -73,7 +74,6 @@ def kernkompetenzen_auswerten():
     }
 
     for (video_id, kompetenz), ergebnisse in gruppiert.items():
-
         if kompetenz not in KERNKOMPETENZEN:
             continue
 
@@ -82,13 +82,11 @@ def kernkompetenzen_auswerten():
 
     return auswertung
 
-
 def diagramm_kernkompetenzen_erstellen():
     """Zeigt positive Bewertungen der fünf Kernkompetenzen."""
 
     auswertung = kernkompetenzen_auswerten()
 
-    # Alle fünf Kernkompetenzen anzeigen
     kompetenzen = list(KERNKOMPETENZEN.keys())
 
     ja_werte = [
@@ -96,26 +94,27 @@ def diagramm_kernkompetenzen_erstellen():
         for k in kompetenzen
     ]
 
-    # Gesamtzahl der bewerteten Videos je Kernkompetenz
     verbindung = sqlite3.connect(DATENBANK)
 
     try:
         daten = verbindung.execute("""
-            SELECT video_id, kompetenz, ergebnis
-            FROM beobachtungen
-            WHERE kompetenz != 'Blattspielen'
+            SELECT DISTINCT
+                a.video_id,
+                ae.kompetenz
+            FROM analyse_ergebnisse ae
+            JOIN analysen a
+                ON ae.analyse_id = a.analyse_id
+            WHERE a.status = 'erfolgreich'
         """).fetchall()
     finally:
         verbindung.close()
 
-    gruppiert = {}
+    gesamtwerte = {
+        kompetenz: 0
+        for kompetenz in kompetenzen
+    }
 
-    for video_id, kompetenz, ergebnis in daten:
-        gruppiert.setdefault((video_id, kompetenz), []).append(ergebnis)
-
-    gesamtwerte = {kompetenz: 0 for kompetenz in kompetenzen}
-
-    for (video_id, kompetenz), ergebnisse in gruppiert.items():
+    for video_id, kompetenz in daten:
         if kompetenz in gesamtwerte:
             gesamtwerte[kompetenz] += 1
 
@@ -127,7 +126,6 @@ def diagramm_kernkompetenzen_erstellen():
         color="#555555"
     )
 
-    # Absolute Zahlen und Prozentwerte in den Balken
     for i, balken_abschnitt in enumerate(balken):
         ja = ja_werte[i]
         gesamt = gesamtwerte[kompetenzen[i]]
@@ -182,9 +180,14 @@ def kernkompetenzen_alle_auswerten():
 
     try:
         daten = verbindung.execute("""
-            SELECT video_id, kompetenz, ergebnis
-            FROM beobachtungen
-            WHERE kompetenz != 'Blattspielen'
+            SELECT
+                a.video_id,
+                ae.kompetenz,
+                ae.ergebnis
+            FROM analyse_ergebnisse ae
+            JOIN analysen a
+                ON ae.analyse_id = a.analyse_id
+            WHERE a.status = 'erfolgreich'
         """).fetchall()
     finally:
         verbindung.close()
@@ -205,7 +208,6 @@ def kernkompetenzen_alle_auswerten():
     }
 
     for (video_id, kompetenz), ergebnisse in gruppiert.items():
-
         if kompetenz not in KERNKOMPETENZEN:
             continue
 
@@ -338,21 +340,26 @@ def diagramm_bewertungsqualitaet_erstellen():
     print("Diagramm 5 wurde erfolgreich erstellt.")
     print(AUSGABE_ORDNER / "05_bewertungsqualitaet.png")
 
+
 def diagramm_detailmerkmale_erstellen():
     """Erstellt ein gestapeltes Balkendiagramm für die 16 Detailmerkmale."""
 
     verbindung = sqlite3.connect(DATENBANK)
-    cursor = verbindung.cursor()
 
-    cursor.execute("""
-        SELECT video_id, kompetenz, detailmerkmal, ergebnis
-        FROM beobachtungen
-        WHERE kompetenz != 'Blattspielen'
-          AND detailmerkmal IS NOT NULL
-    """)
-
-    daten = cursor.fetchall()
-    verbindung.close()
+    try:
+        daten = verbindung.execute("""
+            SELECT
+                a.video_id,
+                ae.kompetenz,
+                ae.detailmerkmal,
+                ae.ergebnis
+            FROM analyse_ergebnisse ae
+            JOIN analysen a
+                ON ae.analyse_id = a.analyse_id
+            WHERE a.status = 'erfolgreich'
+        """).fetchall()
+    finally:
+        verbindung.close()
 
     reihenfolge = [
         "Nach Gehör arbeiten",
@@ -424,14 +431,14 @@ def diagramm_detailmerkmale_erstellen():
 
     fig, ax = plt.subplots(figsize=(16, 11))
 
-    balken_ja = ax.barh(
+    ax.barh(
         positionen,
         ja_werte,
         color="#555555",
         label="Ja"
     )
 
-    balken_nb = ax.barh(
+    ax.barh(
         positionen,
         nb_werte,
         left=ja_werte,
@@ -441,7 +448,6 @@ def diagramm_detailmerkmale_erstellen():
         label="Nicht beurteilbar"
     )
 
-    # Beschriftungen innerhalb der Balkenabschnitte
     for i, y in enumerate(positionen):
 
         if ja_werte[i] > 0:
@@ -466,7 +472,6 @@ def diagramm_detailmerkmale_erstellen():
                 color="black"
             )
 
-    # Kompetenzgruppen als Zwischenüberschriften
     for y, kompetenz in gruppenpositionen:
         ax.text(
             -0.02,
@@ -485,7 +490,6 @@ def diagramm_detailmerkmale_erstellen():
     ax.set_xlabel("Anzahl der Videos")
     ax.xaxis.set_major_locator(MaxNLocator(integer=True))
 
-    # X-Achse an der höchsten Gesamtzahl ausrichten
     max_wert = max(
         (ja + nb for ja, nb in zip(ja_werte, nb_werte)),
         default=1
