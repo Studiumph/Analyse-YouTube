@@ -1,6 +1,340 @@
 {
   "videos": [
     {
+      "video_id": 59,
+      "youtube_id": "X0O9zgDeaB4",
+      "titel": "Improvisieren lernen am Klavier für Anfänger - Die punktierte Note",
+      "instrument": null,
+      "musikrichtung": null,
+      "transkript": [
+        {
+          "startzeit": 8.679,
+          "endzeit": 13.32,
+          "text": "als nächster möglicher Schritt können"
+        },
+        {
+          "startzeit": 10.719,
+          "endzeit": 16.039,
+          "text": "wir jetzt nun diese fünf Töne wiederum"
+        },
+        {
+          "startzeit": 13.32,
+          "endzeit": 18.4,
+          "text": "benutzen aber wir werden jetzt im Kreis"
+        },
+        {
+          "startzeit": 16.039,
+          "endzeit": 20.160000000000004,
+          "text": "Rythmik ein bisschen"
+        },
+        {
+          "startzeit": 18.4,
+          "endzeit": 22.56,
+          "text": "herumschrauben kannst vorstellen"
+        },
+        {
+          "startzeit": 20.16,
+          "endzeit": 24.16,
+          "text": "kreismelodik Rythmik hier bei der"
+        },
+        {
+          "startzeit": 22.56,
+          "endzeit": 25.72,
+          "text": "Rythmik haben wir was ganz profanes"
+        },
+        {
+          "startzeit": 24.16,
+          "endzeit": 27.48,
+          "text": "vorhin verwendet wir haben ja nur vi"
+        },
+        {
+          "startzeit": 25.72,
+          "endzeit": 30.799999999999997,
+          "text": "achtelnen gehabt und dann eine halbe"
+        },
+        {
+          "startzeit": 27.48,
+          "endzeit": 34.0,
+          "text": "Note das ist ziemlich easy und jetzt K"
+        },
+        {
+          "startzeit": 30.8,
+          "endzeit": 36.079,
+          "text": "z.B die erste Note als punktierte"
+        },
+        {
+          "startzeit": 34.0,
+          "endzeit": 38.44,
+          "text": "Viertel spielen und dann wird sich das"
+        },
+        {
+          "startzeit": 36.079,
+          "endzeit": 40.64,
+          "text": "ganze schon viel interessanter anhören"
+        },
+        {
+          "startzeit": 38.44,
+          "endzeit": 42.599999999999994,
+          "text": "dann kriege ich das punktierte Note"
+        },
+        {
+          "startzeit": 40.64,
+          "endzeit": 49.079,
+          "text": "sollte klar sein vom pianostarter jetzt"
+        },
+        {
+          "startzeit": 42.6,
+          "endzeit": 52.6,
+          "text": "habe ich 1 Z und 3 und 4 1 Z und dre und"
+        },
+        {
+          "startzeit": 49.079,
+          "endzeit": 54.92,
+          "text": "VI jetzt merkst du mit der letzten Note"
+        },
+        {
+          "startzeit": 52.6,
+          "endzeit": 58.160000000000004,
+          "text": "dem fünften Finger auf dem G da lande"
+        },
+        {
+          "startzeit": 54.92,
+          "endzeit": 59.64,
+          "text": "ich jetzt auf dem vierten Schlag vorhin"
+        },
+        {
+          "startzeit": 58.16,
+          "endzeit": 62.199,
+          "text": "war ich auf dem dritten Schlag am"
+        },
+        {
+          "startzeit": 59.64,
+          "endzeit": 66.43900000000001,
+          "text": "Schluss vorhin haben wir ein und zwei"
+        },
+        {
+          "startzeit": 62.199,
+          "endzeit": 71.32,
+          "text": "und 3 gemacht jetzt haben wir 1 2 und 3"
+        },
+        {
+          "startzeit": 66.439,
+          "endzeit": 73.24,
+          "text": "und 4 1 2 und 3 und 4 und so haben wir"
+        },
+        {
+          "startzeit": 71.32,
+          "endzeit": 75.19999999999999,
+          "text": "schon wieder ein bisschen mehr Variation"
+        },
+        {
+          "startzeit": 73.24,
+          "endzeit": 77.08,
+          "text": "hineingebracht wenn ich das wieder"
+        },
+        {
+          "startzeit": 75.2,
+          "endzeit": 80.84,
+          "text": "verwenden würde auf die einfache"
+        },
+        {
+          "startzeit": 77.08,
+          "endzeit": 84.88,
+          "text": "Akkordfolge c a mol F und G dann würde"
+        },
+        {
+          "startzeit": 80.84,
+          "endzeit": 89.479,
+          "text": "sich das so anhören jetzt kriege ich 1"
+        },
+        {
+          "startzeit": 84.88,
+          "endzeit": 95.03999999999999,
+          "text": "zwei und drei und vier 1 zwei und drei"
+        },
+        {
+          "startzeit": 89.479,
+          "endzeit": 99.52,
+          "text": "und vier ein zwei und drei und vier 1"
+        },
+        {
+          "startzeit": 95.04,
+          "endzeit": 104.759,
+          "text": "zwei und drei und vier ein zwei und drei"
+        },
+        {
+          "startzeit": 99.52,
+          "endzeit": 109.24,
+          "text": "und vier ein zwei und drei und vier ein"
+        },
+        {
+          "startzeit": 104.759,
+          "endzeit": 112.439,
+          "text": "zwei und drei und vier 1 zwei und dre"
+        },
+        {
+          "startzeit": 109.24,
+          "endzeit": 115.19999999999999,
+          "text": "und vier ein du hast gemerkt ich habe"
+        },
+        {
+          "startzeit": 112.439,
+          "endzeit": 116.719,
+          "text": "zuerst hier nur ganz Noten verwendet mit"
+        },
+        {
+          "startzeit": 115.2,
+          "endzeit": 119.07900000000001,
+          "text": "der linken Hand ist ein bisschen"
+        },
+        {
+          "startzeit": 116.719,
+          "endzeit": 121.52,
+          "text": "einfacher bis ich so mich wohl fühle"
+        },
+        {
+          "startzeit": 119.079,
+          "endzeit": 123.399,
+          "text": "wenn das gut geht dann habe ich jetzt"
+        },
+        {
+          "startzeit": 121.52,
+          "endzeit": 125.84,
+          "text": "gewechselt auf halbe Noten also immer"
+        },
+        {
+          "startzeit": 123.399,
+          "endzeit": 128.679,
+          "text": "mit der linken Hand auf den Schlag 1 den"
+        },
+        {
+          "startzeit": 125.84,
+          "endzeit": 130.16,
+          "text": "Schlag 3 gespielt ja und da merkst du"
+        },
+        {
+          "startzeit": 128.679,
+          "endzeit": 132.56,
+          "text": "jetzt kriegst du schon ein bisschen mehr"
+        },
+        {
+          "startzeit": 130.16,
+          "endzeit": 134.959,
+          "text": "Variation du könntest das ganze jetzt"
+        },
+        {
+          "startzeit": 132.56,
+          "endzeit": 137.4,
+          "text": "doch wieder umkehren das heißt einfach"
+        },
+        {
+          "startzeit": 134.959,
+          "endzeit": 141.04,
+          "text": "diese Tonfolge von oben spielen dann"
+        },
+        {
+          "startzeit": 137.4,
+          "endzeit": 146.239,
+          "text": "kriege ich das ein zwei und drei und"
+        },
+        {
+          "startzeit": 141.04,
+          "endzeit": 151.0,
+          "text": "vier ein zwei und drei und vier ein zwei"
+        },
+        {
+          "startzeit": 146.239,
+          "endzeit": 154.36,
+          "text": "und drei und vier ein zwei und di und"
+        },
+        {
+          "startzeit": 151.0,
+          "endzeit": 155.76,
+          "text": "vier hört sich auch schon gut an und"
+        },
+        {
+          "startzeit": 154.36,
+          "endzeit": 157.84,
+          "text": "jetzt kannst du ein bisschen kreativ"
+        },
+        {
+          "startzeit": 155.76,
+          "endzeit": 161.67999999999998,
+          "text": "werden jetzt kannst du wiederum diese"
+        },
+        {
+          "startzeit": 157.84,
+          "endzeit": 163.959,
+          "text": "Bausteine verbinden dass du zuerst das"
+        },
+        {
+          "startzeit": 161.68,
+          "endzeit": 166.76000000000002,
+          "text": "von unten spielst und dann von oben wie"
+        },
+        {
+          "startzeit": 163.959,
+          "endzeit": 169.08,
+          "text": "im vorherigen Video schon demonstriert"
+        },
+        {
+          "startzeit": 166.76,
+          "endzeit": 170.599,
+          "text": "und das Ziel ist dass du wirklich frei"
+        },
+        {
+          "startzeit": 169.08,
+          "endzeit": 172.239,
+          "text": "umgehen kannst also wenn du das jetzt"
+        },
+        {
+          "startzeit": 170.599,
+          "endzeit": 175.11999999999998,
+          "text": "vor dir hast dass du sagen kannst okay"
+        },
+        {
+          "startzeit": 172.239,
+          "endzeit": 175.12,
+          "text": "jetzt spiele ich"
+        },
+        {
+          "startzeit": 178.76,
+          "endzeit": 181.76,
+          "text": "z.B"
+        },
+        {
+          "startzeit": 184.159,
+          "endzeit": 188.35999999999999,
+          "text": "okay was ist gemerkt was ich gemacht"
+        },
+        {
+          "startzeit": 185.92,
+          "endzeit": 190.92,
+          "text": "habe ich habe es zuerst unten gespielt"
+        },
+        {
+          "startzeit": 188.36,
+          "endzeit": 192.76000000000002,
+          "text": "dann von oben dann nochmals von oben"
+        },
+        {
+          "startzeit": 190.92,
+          "endzeit": 195.159,
+          "text": "dann wieder von unten also das Ziel ist"
+        },
+        {
+          "startzeit": 192.76,
+          "endzeit": 197.79899999999998,
+          "text": "dass du wirklich frei damit umgehen"
+        },
+        {
+          "startzeit": 195.159,
+          "endzeit": 197.79899999999998,
+          "text": "kannst"
+        }
+      ]
+    },
+    {
       "video_id": 60,
       "youtube_id": "yXKKlVjUiQc",
       "titel": "Improvisieren am Klavier - Klavier spielen ohne Noten",

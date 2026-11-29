@@ -1,386 +1,348 @@
+
 {
   "analysen": [
     {
-      "video_id": 54,
-      "youtube_id": "tMefZmyNsqs",
-      "titel": "Someday my Prince will come - Jazz Piano lernen für Anfänger - Jazz Piano Tutorial - Jazz Standard",
-      "regelwerk_version": "1.1",
+      "video_id": 59,
+      "instrument": "Klavier / Keyboard",
+      "musikrichtung": "Sonstige",
       "bewertungen": [
         {
           "detailmerkmal": "1.1 Wird vorgespielt und anschließend zum Nachspielen aufgefordert?",
-          "ergebnis": "Nein",
-          "begruendung": "Es wird zwar beschrieben, wie das Stück gespielt werden kann. Eine eindeutige Aufforderung, etwas Gehörtes nachzuspielen, ist im Transkript jedoch nicht erkennbar.",
-          "fundstellen": []
+          "ergebnis": "Ja",
+          "begruendung": "Der Lernende wird aufgefordert, die vorgestellten musikalischen Bausteine selbst zu verbinden und zu spielen.",
+          "fundstellen": [
+            {
+              "startzeit": 154.36,
+              "endzeit": 163.959,
+              "originaltext": "jetzt kannst du ein bisschen kreativ werden jetzt kannst du wiederum diese Bausteine verbinden dass du zuerst das von unten spielst und dann von oben"
+            }
+          ]
         },
         {
           "detailmerkmal": "1.2 Wird der Schüler aufgefordert, ein Intervall zu hören?",
           "ergebnis": "Nein",
-          "begruendung": "Intervalle und Intervallstrukturen werden erklärt, allerdings nicht als Aufgabe zur hörenden Wahrnehmung oder Bestimmung eines Intervalls.",
+          "begruendung": "Es gibt keine Aufgabe zur hörenden Bestimmung oder Unterscheidung von Intervallen.",
           "fundstellen": []
         },
         {
           "detailmerkmal": "2.1 Wird erklärt, dass man auf den Rhythmus achten muss?",
           "ergebnis": "Ja",
-          "begruendung": "Der Dreivierteltakt und das Swing-Feeling werden ausdrücklich angesprochen und musikalisch eingeordnet.",
+          "begruendung": "Der Rhythmus wird ausdrücklich thematisiert. Verschiedene Notenwerte und rhythmische Veränderungen werden erklärt.",
           "fundstellen": [
             {
-              "startzeit": 49.719,
-              "endzeit": 62.8,
-              "originaltext": "wir haben zunächst ein dreivierteltagt dreiviertel wiwing ist ziemlich unüblich eigentlich im Jaz aber aus meiner Sicht hört sich das super cool an"
+              "startzeit": 22.56,
+              "endzeit": 30.8,
+              "originaltext": "Rhythmik haben wir was ganz profanes vorhin verwendet wir haben ja nur vi achtelnen gehabt und dann eine halbe Note"
+            },
+            {
+              "startzeit": 30.8,
+              "endzeit": 40.64,
+              "originaltext": "z.B die erste Note als punktierte Viertel spielen und dann wird sich das ganze schon viel interessanter anhören"
             }
           ]
         },
         {
           "detailmerkmal": "2.2 Wird eine rhythmische Grundübung durchgeführt?",
           "ergebnis": "Ja",
-          "begruendung": "Der Rhythmus wird durch das gemeinsame Zählen der Taktzeiten veranschaulicht.",
+          "begruendung": "Es werden konkrete rhythmische Übungen auf dem Klavier erklärt und verschiedene Notenwerte sowie rhythmische Muster miteinander kombiniert.",
           "fundstellen": [
             {
-              "startzeit": 603.0,
-              "endzeit": 619.8,
-              "originaltext": "a den ganzen Tag nochm 1 Z 3 1 2 3 1 2 3"
+              "startzeit": 112.439,
+              "endzeit": 130.16,
+              "originaltext": "zuerst hier nur ganz Noten verwendet mit der linken Hand ist ein bisschen einfacher bis ich so mich wohl fühle wenn das gut geht dann habe ich jetzt gewechselt auf halbe Noten"
+            },
+            {
+              "startzeit": 134.959,
+              "endzeit": 146.239,
+              "originaltext": "diese Tonfolge von oben spielen dann kriege ich das ein zwei und drei und vier ein zwei und drei und vier"
             }
           ]
         },
         {
           "detailmerkmal": "3.1 Wird erklärt, wie man eine bestimmte Passage üben soll?",
           "ergebnis": "Ja",
-          "begruendung": "Das Stück wird schrittweise erarbeitet. Zunächst werden einzelne Bestandteile und die linke Hand betrachtet, anschließend werden die Melodie und weitere Elemente ergänzt. Die letzten Takte werden außerdem langsam geübt.",
+          "begruendung": "Es wird ein konkretes Vorgehen für das Erarbeiten eines musikalischen Musters beschrieben: zunächst mit längeren Notenwerten beginnen und anschließend variieren.",
           "fundstellen": [
             {
-              "startzeit": 177.68,
-              "endzeit": 194.4,
-              "originaltext": "würde ich sagen wir schauen zu nächst ein mal nur die linke Hand an ich habe hier das so arrangiert dass ich jeweils immer ein Grundton habe dann diese Tee oder den Grundton und die Terz"
-            },
-            {
-              "startzeit": 675.12,
-              "endzeit": 703.68,
-              "originaltext": "die ganzen acht tchte ganz langsam gespielt"
+              "startzeit": 112.439,
+              "endzeit": 130.16,
+              "originaltext": "zuerst hier nur ganz Noten verwendet mit der linken Hand ist ein bisschen einfacher bis ich so mich wohl fühle wenn das gut geht dann habe ich jetzt gewechselt auf halbe Noten"
             }
           ]
         },
         {
           "detailmerkmal": "3.2 Werden Hausaufgaben gegeben?",
           "ergebnis": "Nein",
-          "begruendung": "Es wird keine eindeutige selbstständige Übung außerhalb der aktuellen Unterrichtssituation als Aufgabe formuliert.",
+          "begruendung": "Es wird keine eindeutige Aufforderung zum selbstständigen Üben außerhalb der aktuellen Unterrichtssituation gegeben.",
           "fundstellen": []
         },
         {
           "detailmerkmal": "3.3 Wird erklärt, wie man das Üben zu Hause aufbauen kann?",
-          "ergebnis": "Ja",
-          "begruendung": "Es wird eine sinnvolle Reihenfolge zum Erarbeiten des Stücks vermittelt: zunächst das harmonische und melodische Material kennenlernen, anschließend die einzelnen Bestandteile erarbeiten und zusammenfügen.",
-          "fundstellen": [
-            {
-              "startzeit": 101.28,
-              "endzeit": 118.24,
-              "originaltext": "ein Stück dir aneignest du studierst das eine ist wichtig dass das tonmaterial kannst das melodische Tonmaterial wie auch das harmonische Tonmaterial"
-            },
-            {
-              "startzeit": 177.68,
-              "endzeit": 194.4,
-              "originaltext": "würde ich sagen wir schauen zu nächst ein mal nur die linke Hand an ich habe hier das so arrangiert dass ich jeweils immer ein Grundton habe"
-            },
-            {
-              "startzeit": 469.159,
-              "endzeit": 482.56,
-              "originaltext": "dass du dir die Melodie vorstellst respektive singst dazu bevor wir die Melodie überhaupt spielen"
-            }
-          ]
+          "ergebnis": "Nein",
+          "begruendung": "Eine allgemeine Struktur für das selbstständige Üben zu Hause wird nicht erläutert.",
+          "fundstellen": []
         },
         {
           "detailmerkmal": "4.1 Wird die Körperhaltung erklärt oder korrigiert?",
           "ergebnis": "Nein",
-          "begruendung": "Hinweise zur Körperhaltung sind im Transkript nicht erkennbar.",
+          "begruendung": "Die Körperhaltung wird im Transkript nicht thematisiert.",
           "fundstellen": []
         },
         {
           "detailmerkmal": "4.2 Wird die Haltung der Hände erklärt oder korrigiert?",
           "ergebnis": "Nein",
-          "begruendung": "Eine allgemeine Erklärung oder Korrektur der Handhaltung ist nicht erkennbar.",
+          "begruendung": "Es gibt keine konkrete Erklärung zur Handhaltung oder Entspannung der Hände.",
           "fundstellen": []
         },
         {
           "detailmerkmal": "4.3 Werden Fingersätze oder die Positionierung der Finger erklärt?",
           "ergebnis": "Ja",
-          "begruendung": "Die Position eines Fingers wird konkret beschrieben. Der Daumen soll auf einer Taste liegen bleiben, während sich die Melodie weiterbewegt.",
+          "begruendung": "Die Verwendung eines bestimmten Fingers an einer bestimmten Stelle wird ausdrücklich beschrieben.",
           "fundstellen": [
             {
-              "startzeit": 655.24,
-              "endzeit": 668.32,
-              "originaltext": "spiele hier habe ich dann dem Daumen diese te lass liegen und die Melodie geht so nach oben"
+              "startzeit": 49.079,
+              "endzeit": 58.16,
+              "originaltext": "VI jetzt merkst du mit der letzten Note dem fünften Finger auf dem G da lande ich jetzt auf dem vierten Schlag"
             }
           ]
         },
         {
           "detailmerkmal": "4.4 Wird eine instrumentenspezifische Spieltechnik erklärt oder vorgeführt?",
-          "ergebnis": "Ja",
-          "begruendung": "Es werden konkrete Klavier-Voicings und deren Aufbau erklärt. Dazu gehören die Verteilung von Akkordtönen auf beide Hände und das Weglassen der Quinte.",
-          "fundstellen": [
-            {
-              "startzeit": 218.439,
-              "endzeit": 240.48,
-              "originaltext": "jetzt aber im Gebra im Gebrauch im alltäglichen ch Gebrauch werde ich die Voicings niemals so spielen der Grundstellung und so habe ich jetzt ein bisschen anders arrangiert"
-            },
-            {
-              "startzeit": 327.639,
-              "endzeit": 343.08,
-              "originaltext": "deshalb so weil im Jaz wird die Quinte als sehr langweiliges Intervall angesehen das lassen wir der Regel immer weg"
-            }
-          ]
+          "ergebnis": "Nein",
+          "begruendung": "Es werden rhythmische Muster und deren Anwendung erklärt, aber keine eigenständige instrumentenspezifische Spieltechnik im Sinne des Kriteriums behandelt.",
+          "fundstellen": []
         },
         {
           "detailmerkmal": "5.1 Werden Dynamik, Lautstärke oder Betonung erklärt?",
-          "ergebnis": "Ja",
-          "begruendung": "Es wird ausdrücklich erklärt, dass das harmonische Gerüst leiser als die Melodie gespielt werden soll.",
-          "fundstellen": [
-            {
-              "startzeit": 383.599,
-              "endzeit": 394.88,
-              "originaltext": "alles was nach unten zeigt bedeutet das gehört zum harmonischen Gerüst und das spiele ich falls möglich auch ein bisschen leiser als die Melodie"
-            }
-          ]
+          "ergebnis": "Nein",
+          "begruendung": "Eine Erklärung zur dynamischen Gestaltung, Lautstärke oder Betonung ist im Transkript nicht erkennbar.",
+          "fundstellen": []
         },
         {
           "detailmerkmal": "5.2 Wird die musikalische Interpretation eines Stückes erläutert?",
-          "ergebnis": "Ja",
-          "begruendung": "Die musikalische Spannung und ihre Auflösung werden erläutert. Außerdem wird vermittelt, wie eine innere Klangvorstellung der Melodie zu einer musikalisch geschlossenen Interpretation beiträgt.",
-          "fundstellen": [
-            {
-              "startzeit": 487.0,
-              "endzeit": 506.36,
-              "originaltext": "denn wir befinden uns da hier im Jaz und da gibt's auch ein bisschen spannungstöne drin gerade bei den ersten vier Takten"
-            },
-            {
-              "startzeit": 532.6,
-              "endzeit": 558.839,
-              "originaltext": "wenn du eine Klangvorstellung hast wenn es gut im Gehör hast dann wird sich das überall auswirken dann wird alles was du du spielst viel mehr Gewicht haben"
-            }
-          ]
+          "ergebnis": "Nein",
+          "begruendung": "Es werden keine Stimmung oder kein musikalischer Charakter eines Stückes erläutert.",
+          "fundstellen": []
         },
         {
           "detailmerkmal": "5.3 Werden unterschiedliche Ausdrucksmöglichkeiten sprachlich erläutert oder vorgeschlagen?",
           "ergebnis": "Nein",
-          "begruendung": "Es werden unterschiedliche harmonische Arrangements und Voicings erklärt, aber keine unterschiedlichen Ausdrucksmöglichkeiten im Sinne des Kriteriums vorgeschlagen.",
+          "begruendung": "Die beschriebenen Variationen betreffen rhythmische Übungen und Spielmuster, nicht ausdrücklich unterschiedliche musikalische Ausdrucksmöglichkeiten.",
           "fundstellen": []
         },
         {
           "detailmerkmal": "5.4 Wird zum Experimentieren mit Ausdruck und Gestaltung aufgefordert?",
           "ergebnis": "Nein",
-          "begruendung": "Eine konkrete Aufforderung, mit unterschiedlichen Ausdrucksmöglichkeiten zu experimentieren, ist nicht erkennbar.",
+          "begruendung": "Die Aufforderung, Bausteine kreativ zu verbinden, bezieht sich auf das Üben der Muster. Ein ausdrückliches Experimentieren mit musikalischem Ausdruck wird nicht gefordert.",
           "fundstellen": []
         },
         {
           "detailmerkmal": "5.5 Werden Phrasierung, Artikulation oder musikalischer Charakter thematisiert?",
           "ergebnis": "Nein",
-          "begruendung": "Eine sprachliche Erklärung zu Phrasierung oder Artikulation ist nicht eindeutig erkennbar.",
+          "begruendung": "Phrasierung, Artikulation oder musikalischer Charakter werden nicht ausdrücklich behandelt.",
           "fundstellen": []
         }
       ]
     },
     {
-      "video_id": 55,
-      "youtube_id": "gP8HdZZEwVU",
-      "titel": "Jazz Piano - so improvisierst du locker über Dominantketten",
-      "regelwerk_version": "1.1",
+      "video_id": 60,
+      "instrument": "Klavier / Keyboard",
+      "musikrichtung": "Sonstige",
       "bewertungen": [
         {
           "detailmerkmal": "1.1 Wird vorgespielt und anschließend zum Nachspielen aufgefordert?",
-          "ergebnis": "Nein",
-          "begruendung": "Im vorliegenden Transkript ist keine eindeutige Aufforderung zum Nachspielen erkennbar.",
-          "fundstellen": []
+          "ergebnis": "Ja",
+          "begruendung": "Es werden konkrete musikalische Muster vorgemacht und der Lernende erhält Anweisungen, diese selbst anzuwenden.",
+          "fundstellen": [
+            {
+              "startzeit": 279.0,
+              "endzeit": 306.08,
+              "originaltext": "äh als Harmonie, dann kannst du jetzt sowas verwenden. Das ist im Grunde genommen nicht in dem Sinne eine Melodie. Es ist wie so ein Mix aus Harmonik, wo noch ein bisschen Melodie passiert"
+            }
+          ]
         },
         {
           "detailmerkmal": "1.2 Wird der Schüler aufgefordert, ein Intervall zu hören?",
           "ergebnis": "Nein",
-          "begruendung": "Intervalle werden nicht als Hör- oder Unterscheidungsaufgabe behandelt.",
+          "begruendung": "Terzen, Quinten und andere harmonische Zusammenhänge werden zwar erwähnt, aber es gibt keine Aufgabe zur hörenden Bestimmung oder Unterscheidung von Intervallen.",
           "fundstellen": []
         },
         {
           "detailmerkmal": "2.1 Wird erklärt, dass man auf den Rhythmus achten muss?",
-          "ergebnis": "Nein",
-          "begruendung": "Eine sprachliche Thematisierung des Rhythmus ist im vorliegenden Transkript nicht erkennbar.",
-          "fundstellen": []
+          "ergebnis": "Ja",
+          "begruendung": "Rhythmische Betonung, Achtelnoten und rhythmische Zählweisen werden ausdrücklich erklärt.",
+          "fundstellen": [
+            {
+              "startzeit": 39.44,
+              "endzeit": 53.84,
+              "originaltext": "dass du gewisse Töne betonen kannst, wenn du eine Melodie spielst. Und diese Art der Betonung kannst du natürlich noch verstärken"
+            },
+            {
+              "startzeit": 122.56,
+              "endzeit": 130.759,
+              "originaltext": "und dann spiele ich vier Achtelnoten nach unten, dann kriege ich solche Melodien"
+            }
+          ]
         },
         {
           "detailmerkmal": "2.2 Wird eine rhythmische Grundübung durchgeführt?",
-          "ergebnis": "Nein",
-          "begruendung": "Eine konkrete rhythmische Übung wird im vorliegenden Transkript nicht beschrieben.",
-          "fundstellen": []
+          "ergebnis": "Ja",
+          "begruendung": "Es werden konkrete rhythmische Muster auf dem Klavier geübt und mit Zählzeiten sowie Achtelnoten erläutert.",
+          "fundstellen": [
+            {
+              "startzeit": 122.56,
+              "endzeit": 130.759,
+              "originaltext": "und dann spiele ich vier Achtelnoten nach unten, dann kriege ich solche Melodien"
+            },
+            {
+              "startzeit": 232.2,
+              "endzeit": 258.759,
+              "originaltext": "Und zwei und dre 4 ein und zwei und dre und zwei und dre vier. Bisschen schneller. Ein und zwei und drei."
+            },
+            {
+              "startzeit": 266.479,
+              "endzeit": 273.759,
+              "originaltext": "Ich habe hier mit dem Daumen habe ich noch eine Achtelsynchrop hier gespielt auf die und noch mal den Ton."
+            }
+          ]
         },
         {
           "detailmerkmal": "3.1 Wird erklärt, wie man eine bestimmte Passage üben soll?",
-          "ergebnis": "Nein",
-          "begruendung": "Es wird das harmonische Prinzip von Dominantketten erklärt, aber keine konkrete Übemethode für eine bestimmte Passage vermittelt.",
-          "fundstellen": []
+          "ergebnis": "Ja",
+          "begruendung": "Für die technisch anspruchsvolle Passage wird empfohlen, langsam zu üben und sich schrittweise an die Ausführung heranzutasten.",
+          "fundstellen": [
+            {
+              "startzeit": 438.12,
+              "endzeit": 451.479,
+              "originaltext": "jetzt ist wichtig, dass du es langsam so übst. Da brauchst du vermutlich auch ein bisschen Geduld, ähm, bis es ganz technisch funktioniert."
+            }
+          ]
         },
         {
           "detailmerkmal": "3.2 Werden Hausaufgaben gegeben?",
-          "ergebnis": "Nein",
-          "begruendung": "Eine Aufforderung zum selbstständigen Üben außerhalb der Unterrichtssituation ist nicht erkennbar.",
-          "fundstellen": []
+          "ergebnis": "Ja",
+          "begruendung": "Der Lernende wird aufgefordert, die gezeigte Übung selbstständig zu üben. Im Kontext des Unterrichtsvideos ist dies eine Aufforderung zum Üben außerhalb der aktuellen Unterrichtssituation.",
+          "fundstellen": [
+            {
+              "startzeit": 438.12,
+              "endzeit": 448.08,
+              "originaltext": "jetzt ist wichtig, dass du es langsam so übst. Da brauchst du vermutlich auch ein bisschen Geduld"
+            }
+          ]
         },
         {
           "detailmerkmal": "3.3 Wird erklärt, wie man das Üben zu Hause aufbauen kann?",
           "ergebnis": "Nein",
-          "begruendung": "Eine Strukturierung des selbstständigen Übens wird nicht beschrieben.",
+          "begruendung": "Es wird zwar langsames Üben empfohlen, aber keine umfassendere Struktur für das Üben zu Hause erläutert.",
           "fundstellen": []
         },
         {
           "detailmerkmal": "4.1 Wird die Körperhaltung erklärt oder korrigiert?",
           "ergebnis": "Nein",
-          "begruendung": "Hinweise zur Körperhaltung sind nicht erkennbar.",
+          "begruendung": "Die Körperhaltung wird im Transkript nicht thematisiert.",
           "fundstellen": []
         },
         {
           "detailmerkmal": "4.2 Wird die Haltung der Hände erklärt oder korrigiert?",
-          "ergebnis": "Nein",
-          "begruendung": "Eine Erklärung oder Korrektur der Handhaltung ist nicht erkennbar.",
-          "fundstellen": []
+          "ergebnis": "Ja",
+          "begruendung": "Es wird ausdrücklich darauf hingewiesen, die rechte Hand locker zu halten und bei Schmerzen eine Pause zu machen.",
+          "fundstellen": [
+            {
+              "startzeit": 446.24,
+              "endzeit": 472.96,
+              "originaltext": "Wenn du merkst, dass du irgendwie ähm Schmerzen hast in der rechten Hand, dann musst du unbedingt eine Pause machen. Das ist rein vom technischen Standpunkt sicher das Schwierigste"
+            },
+            {
+              "startzeit": 466.72,
+              "endzeit": 472.96,
+              "originaltext": "Wichtig ist, dass du immer schön locker bleibst mit der rechten Hand."
+            }
+          ]
         },
         {
           "detailmerkmal": "4.3 Werden Fingersätze oder die Positionierung der Finger erklärt?",
-          "ergebnis": "Nein",
-          "begruendung": "Konkrete Fingersätze oder Fingerpositionen werden nicht erläutert.",
-          "fundstellen": []
+          "ergebnis": "Ja",
+          "begruendung": "Die Verwendung verschiedener Finger wird konkret beschrieben, darunter der fünfte und vierte Finger sowie der Daumen.",
+          "fundstellen": [
+            {
+              "startzeit": 78.24,
+              "endzeit": 91.0,
+              "originaltext": "dass wir die Melodien immer wieder mit dem fünften oder vierten Finger spielen und darunter mit diesen drei Fingern werden wir die Harmonien spielen oder vielleicht werden wir nur einen Finger benutzen."
+            },
+            {
+              "startzeit": 266.479,
+              "endzeit": 273.759,
+              "originaltext": "Ich habe hier mit dem Daumen habe ich noch eine Achtelsynchrop hier gespielt"
+            }
+          ]
         },
         {
           "detailmerkmal": "4.4 Wird eine instrumentenspezifische Spieltechnik erklärt oder vorgeführt?",
-          "ergebnis": "Nein",
-          "begruendung": "Es werden Akkordfolgen und deren harmonischer Zusammenhang erklärt. Eine konkrete instrumentenspezifische Spieltechnik wird im vorliegenden Transkript nicht eindeutig erläutert.",
-          "fundstellen": []
+          "ergebnis": "Ja",
+          "begruendung": "Es wird eine Klaviertechnik erklärt, bei der gleichzeitig eine Melodie und harmonische Begleitung mit unterschiedlichen Fingern gespielt werden.",
+          "fundstellen": [
+            {
+              "startzeit": 45.32,
+              "endzeit": 58.64,
+              "originaltext": "indem du gleichzeitig mit der rechten Hand eine Harmonie, ein Akkord darunter spielst."
+            },
+            {
+              "startzeit": 78.24,
+              "endzeit": 98.759,
+              "originaltext": "dass wir die Melodien immer wieder mit dem fünften oder vierten Finger spielen und darunter mit diesen drei Fingern werden wir die Harmonien spielen"
+            }
+          ]
         },
         {
           "detailmerkmal": "5.1 Werden Dynamik, Lautstärke oder Betonung erklärt?",
-          "ergebnis": "Nein",
-          "begruendung": "Eine sprachliche Thematisierung von Dynamik, Lautstärke oder Betonung ist nicht erkennbar.",
-          "fundstellen": []
+          "ergebnis": "Ja",
+          "begruendung": "Die Betonung einzelner Töne und die Verstärkung dieser Betonung werden ausdrücklich erklärt.",
+          "fundstellen": [
+            {
+              "startzeit": 39.44,
+              "endzeit": 53.84,
+              "originaltext": "dass du gewisse Töne betonen kannst, wenn du eine Melodie spielst. Und diese Art der Betonung kannst du natürlich noch verstärken"
+            },
+            {
+              "startzeit": 158.44,
+              "endzeit": 167.92,
+              "originaltext": "Also ich habe wie den ersten Slag, den habe ich ein bisschen mehr betont."
+            }
+          ]
         },
         {
           "detailmerkmal": "5.2 Wird die musikalische Interpretation eines Stückes erläutert?",
           "ergebnis": "Nein",
-          "begruendung": "Die harmonische Struktur von Dominantketten wird erklärt, aber keine musikalische Interpretation eines Stückes.",
+          "begruendung": "Es werden keine konkreten Stimmungen oder Interpretationen eines Stückes sprachlich erläutert.",
           "fundstellen": []
         },
         {
           "detailmerkmal": "5.3 Werden unterschiedliche Ausdrucksmöglichkeiten sprachlich erläutert oder vorgeschlagen?",
-          "ergebnis": "Nein",
-          "begruendung": "Unterschiedliche Ausdrucksmöglichkeiten werden nicht thematisiert.",
-          "fundstellen": []
+          "ergebnis": "Ja",
+          "begruendung": "Es werden unterschiedliche Möglichkeiten vorgeschlagen, eine musikalische Passage zu gestalten, etwa durch Weglassen eines Akkordtons oder durch Ergänzen einer melodischen Füllung.",
+          "fundstellen": [
+            {
+              "startzeit": 139.599,
+              "endzeit": 149.0,
+              "originaltext": "werde ich nicht immer den ganzen Akkord mitspielen, sondern manchmal werde ich den mittleren Ton außen vorlasten. Ich hebe einfach den Finger hier"
+            },
+            {
+              "startzeit": 298.28,
+              "endzeit": 310.08,
+              "originaltext": "sondern eher so wie so ein ein Füller hinzu, anstatt dass du nur einfach eine Pause so spielst"
+            }
+          ]
         },
         {
           "detailmerkmal": "5.4 Wird zum Experimentieren mit Ausdruck und Gestaltung aufgefordert?",
           "ergebnis": "Nein",
-          "begruendung": "Eine konkrete Aufforderung zum Experimentieren mit musikalischem Ausdruck ist nicht erkennbar.",
+          "begruendung": "Es werden zwar verschiedene Spielmöglichkeiten gezeigt, aber keine ausdrückliche Aufforderung zum Experimentieren mit musikalischem Ausdruck oder eigener Gestaltung gegeben.",
           "fundstellen": []
         },
         {
           "detailmerkmal": "5.5 Werden Phrasierung, Artikulation oder musikalischer Charakter thematisiert?",
           "ergebnis": "Nein",
-          "begruendung": "Phrasierung, Artikulation und musikalischer Charakter werden nicht erkennbar thematisiert.",
-          "fundstellen": []
-        }
-      ]
-    },
-    {
-      "video_id": 56,
-      "youtube_id": "InTXO0LB5UA",
-      "titel": "Klavier lernen - Improvisieren lernen am Klavier - freies Klavierspiel für Anfänger",
-      "regelwerk_version": "1.1",
-      "bewertungen": [
-        {
-          "detailmerkmal": "1.1 Wird vorgespielt und anschließend zum Nachspielen aufgefordert?",
-          "ergebnis": "Nein",
-          "begruendung": "Im vorliegenden Transkript ist keine eindeutige Aufforderung zum Nachspielen erkennbar.",
-          "fundstellen": []
-        },
-        {
-          "detailmerkmal": "1.2 Wird der Schüler aufgefordert, ein Intervall zu hören?",
-          "ergebnis": "Nein",
-          "begruendung": "Eine Aufgabe zur hörenden Wahrnehmung oder Bestimmung von Intervallen wird nicht beschrieben.",
-          "fundstellen": []
-        },
-        {
-          "detailmerkmal": "2.1 Wird erklärt, dass man auf den Rhythmus achten muss?",
-          "ergebnis": "Nein",
-          "begruendung": "Eine sprachliche Thematisierung des Rhythmus ist nicht erkennbar.",
-          "fundstellen": []
-        },
-        {
-          "detailmerkmal": "2.2 Wird eine rhythmische Grundübung durchgeführt?",
-          "ergebnis": "Nein",
-          "begruendung": "Eine konkrete rhythmische Übung wird nicht beschrieben.",
-          "fundstellen": []
-        },
-        {
-          "detailmerkmal": "3.1 Wird erklärt, wie man eine bestimmte Passage üben soll?",
-          "ergebnis": "Nein",
-          "begruendung": "Es wird allgemein erklärt, dass Improvisieren systematisch und gezielt erlernt werden kann. Konkrete methodische Schritte zum Üben einer bestimmten Passage fehlen im vorliegenden Transkript.",
-          "fundstellen": []
-        },
-        {
-          "detailmerkmal": "3.2 Werden Hausaufgaben gegeben?",
-          "ergebnis": "Nein",
-          "begruendung": "Eine konkrete Aufforderung zum selbstständigen Üben außerhalb der Unterrichtssituation ist nicht erkennbar.",
-          "fundstellen": []
-        },
-        {
-          "detailmerkmal": "3.3 Wird erklärt, wie man das Üben zu Hause aufbauen kann?",
-          "ergebnis": "Nein",
-          "begruendung": "Das systematische und gezielte Lernen wird allgemein angesprochen. Eine konkrete Struktur für das selbstständige Üben wird jedoch nicht vermittelt.",
-          "fundstellen": []
-        },
-        {
-          "detailmerkmal": "4.1 Wird die Körperhaltung erklärt oder korrigiert?",
-          "ergebnis": "Nein",
-          "begruendung": "Hinweise zur Körperhaltung sind nicht erkennbar.",
-          "fundstellen": []
-        },
-        {
-          "detailmerkmal": "4.2 Wird die Haltung der Hände erklärt oder korrigiert?",
-          "ergebnis": "Nein",
-          "begruendung": "Eine Erklärung oder Korrektur der Handhaltung ist nicht erkennbar.",
-          "fundstellen": []
-        },
-        {
-          "detailmerkmal": "4.3 Werden Fingersätze oder die Positionierung der Finger erklärt?",
-          "ergebnis": "Nein",
-          "begruendung": "Konkrete Fingersätze oder Fingerpositionen werden nicht erläutert.",
-          "fundstellen": []
-        },
-        {
-          "detailmerkmal": "4.4 Wird eine instrumentenspezifische Spieltechnik erklärt oder vorgeführt?",
-          "ergebnis": "Nein",
-          "begruendung": "Improvisation wird allgemein beschrieben. Eine konkrete Klaviertechnik wird im vorliegenden Transkript nicht erklärt.",
-          "fundstellen": []
-        },
-        {
-          "detailmerkmal": "5.1 Werden Dynamik, Lautstärke oder Betonung erklärt?",
-          "ergebnis": "Nein",
-          "begruendung": "Eine sprachliche Thematisierung von Dynamik, Lautstärke oder Betonung ist nicht erkennbar.",
-          "fundstellen": []
-        },
-        {
-          "detailmerkmal": "5.2 Wird die musikalische Interpretation eines Stückes erläutert?",
-          "ergebnis": "Nein",
-          "begruendung": "Es wird allgemein über freies Musizieren und Improvisieren gesprochen, aber keine konkrete Interpretation eines Stückes oder einer Passage erläutert.",
-          "fundstellen": []
-        },
-        {
-          "detailmerkmal": "5.3 Werden unterschiedliche Ausdrucksmöglichkeiten sprachlich erläutert oder vorgeschlagen?",
-          "ergebnis": "Nein",
-          "begruendung": "Es werden keine konkreten unterschiedlichen Ausdrucksmöglichkeiten beschrieben.",
-          "fundstellen": []
-        },
-        {
-          "detailmerkmal": "5.4 Wird zum Experimentieren mit Ausdruck und Gestaltung aufgefordert?",
-          "ergebnis": "Nein",
-          "begruendung": "Eine konkrete Aufforderung, mit unterschiedlichen Ausdrucksmöglichkeiten zu experimentieren, ist nicht erkennbar.",
-          "fundstellen": []
-        },
-        {
-          "detailmerkmal": "5.5 Werden Phrasierung, Artikulation oder musikalischer Charakter thematisiert?",
-          "ergebnis": "Nein",
-          "begruendung": "Phrasierung, Artikulation und musikalischer Charakter werden nicht erkennbar thematisiert.",
+          "begruendung": "Es gibt keine eindeutige sprachliche Erklärung zu Phrasierung, Artikulation oder musikalischem Charakter im Sinne des Kriteriums.",
           "fundstellen": []
         }
       ]

@@ -1296,8 +1296,16 @@ def analyse_ergebnisse_speichern(analyse_id, bewertungen):
     finally:
         verbindung.close()
 
-def analyse_import_transaktion(video_id, bewertungen):
-    """Importiert KI-Bewertungen und fragt bei Konflikten nach."""
+
+def analyse_import_transaktion(
+    video_id,
+    bewertungen,
+    instrument=None,
+    musikrichtung=None,
+    instrument_uebernehmen=False,
+    musikrichtung_uebernehmen=False
+):
+    """Importiert KI-Bewertungen und Kategorien in einer Transaktion."""
 
     gueltige_bewertungen, fehler = ki_antwort_validieren(
         bewertungen
@@ -1305,6 +1313,35 @@ def analyse_import_transaktion(video_id, bewertungen):
 
     if fehler:
         raise ValueError(f"KI-Antwort ungültig: {fehler}")
+
+    erlaubte_instrumente = [
+        "Geige",
+        "Banjo",
+        "Klavier / Keyboard",
+        "Gitarre",
+        "Ukulele"
+    ]
+
+    erlaubte_musikrichtungen = [
+        "Bluegrass",
+        "Country",
+        "Folk / Traditional",
+        "Klassik",
+        "Jazz",
+        "Blues",
+        "Pop / Rock",
+        "Sonstige"
+    ]
+
+    if instrument_uebernehmen and instrument is not None:
+        if instrument not in erlaubte_instrumente:
+            raise ValueError(f"Ungültiges Instrument: {instrument}")
+
+    if musikrichtung_uebernehmen:
+        if musikrichtung not in erlaubte_musikrichtungen:
+            raise ValueError(
+                f"Ungültige Musikrichtung: {musikrichtung}"
+            )
 
     kompetenzen = {
         "1.1": "Nach Gehör arbeiten",
@@ -1439,6 +1476,43 @@ def analyse_import_transaktion(video_id, bewertungen):
                     fundstelle["endzeit"]
                 ))
 
+        # Instrument nur ändern, wenn das Feld in der JSON-Datei vorhanden ist.
+        if instrument_uebernehmen:
+            cursor.execute("""
+                DELETE FROM video_instrumente
+                WHERE video_id = ?
+            """, (video_id,))
+
+            cursor.execute("""
+                UPDATE videos
+                SET instrument = ?
+                WHERE video_id = ?
+            """, (instrument, video_id))
+
+            if instrument is not None:
+                cursor.execute("""
+                    INSERT INTO video_instrumente (
+                        video_id,
+                        instrument
+                    )
+                    VALUES (?, ?)
+                """, (video_id, instrument))
+
+        # Musikrichtung nur ändern, wenn das Feld vorhanden ist.
+        if musikrichtung_uebernehmen:
+            cursor.execute("""
+                DELETE FROM video_musikrichtungen
+                WHERE video_id = ?
+            """, (video_id,))
+
+            cursor.execute("""
+                INSERT INTO video_musikrichtungen (
+                    video_id,
+                    musikrichtung
+                )
+                VALUES (?, ?)
+            """, (video_id, musikrichtung))
+
         cursor.execute("""
             UPDATE analysen
             SET status = 'erfolgreich',
@@ -1457,7 +1531,7 @@ def analyse_import_transaktion(video_id, bewertungen):
         raise
 
     finally:
-        verbindung.close()     
+        verbindung.close()
 
 def analyse_lauf_abschliessen(analyse_id, status, fehler=None):
     """Markiert einen Analyselauf als erfolgreich oder fehlgeschlagen."""
@@ -1859,8 +1933,28 @@ def ki_ergebnisse_json_einlesen(dateipfad="ki_analyse_ergebnisse.json"):
 
     return analysen
 
+
 def ki_ergebnisse_pruefen(analysen):
-    """Prüft die Bewertungen aller Videos und protokolliert Fehler."""
+    """Prüft Bewertungen und Kategorien aller Videos."""
+
+    erlaubte_instrumente = [
+        "Geige",
+        "Banjo",
+        "Klavier / Keyboard",
+        "Gitarre",
+        "Ukulele"
+    ]
+
+    erlaubte_musikrichtungen = [
+        "Bluegrass",
+        "Country",
+        "Folk / Traditional",
+        "Klassik",
+        "Jazz",
+        "Blues",
+        "Pop / Rock",
+        "Sonstige"
+    ]
 
     gueltige_analysen = []
     bereits_vorhandene_video_ids = set()
@@ -1892,6 +1986,36 @@ def ki_ergebnisse_pruefen(analysen):
                 video_id,
                 "Ungültige KI-Antwort",
                 "Die Liste 'bewertungen' fehlt oder ist ungültig."
+            )
+            continue
+
+        kategorien_fehler = []
+
+        if "instrument" in analyse:
+            instrument = analyse["instrument"]
+
+            if (
+                instrument is not None
+                and instrument not in erlaubte_instrumente
+            ):
+                kategorien_fehler.append(
+                    f"Ungültiges Instrument: {instrument}"
+                )
+
+        if "musikrichtung" in analyse:
+            musikrichtung = analyse["musikrichtung"]
+
+            if musikrichtung not in erlaubte_musikrichtungen:
+                kategorien_fehler.append(
+                    f"Ungültige Musikrichtung: {musikrichtung}"
+                )
+
+        if kategorien_fehler:
+            analyse_fehler_speichern(
+                video_id,
+                "Ungültige KI-Kategorie",
+                "; ".join(kategorien_fehler),
+                json.dumps(analyse, ensure_ascii=False)
             )
             continue
 
@@ -1985,7 +2109,11 @@ def ki_ergebnisse_importieren(
         try:
             analyse_import_transaktion(
                 video_id,
-                analyse["bewertungen"]
+                analyse["bewertungen"],
+                instrument=analyse.get("instrument"),
+                musikrichtung=analyse.get("musikrichtung"),
+                instrument_uebernehmen="instrument" in analyse,
+                musikrichtung_uebernehmen="musikrichtung" in analyse
             )
             erfolgreich += 1
 

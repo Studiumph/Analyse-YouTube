@@ -739,3 +739,98 @@ def test_analyse_import_transaktion_rollt_bei_fehler_zurueck(
     assert anzahl_analysen == 0
     assert anzahl_ergebnisse == 0
     assert anzahl_fundstellen == 0    
+
+def test_analyse_import_transaktion_speichert_kategorien(
+    tmp_path, monkeypatch
+):
+    db_pfad = tmp_path / "test.db"
+
+    monkeypatch.setattr(
+        database,
+        "datenbank_verbindung_herstellen",
+        lambda: sqlite3.connect(db_pfad)
+    )
+
+    verbindung = database.datenbank_verbindung_herstellen()
+
+    verbindung.executescript("""
+        CREATE TABLE videos (
+            video_id INTEGER PRIMARY KEY,
+            instrument TEXT
+        );
+
+        CREATE TABLE video_instrumente (
+            video_id INTEGER NOT NULL,
+            instrument TEXT NOT NULL,
+            UNIQUE (video_id, instrument)
+        );
+
+        CREATE TABLE video_musikrichtungen (
+            video_id INTEGER NOT NULL,
+            musikrichtung TEXT NOT NULL,
+            UNIQUE (video_id, musikrichtung)
+        );
+
+        CREATE TABLE analysen (
+            analyse_id INTEGER PRIMARY KEY AUTOINCREMENT,
+            video_id INTEGER NOT NULL,
+            regelwerk_version TEXT,
+            status TEXT,
+            anbieter TEXT,
+            modell TEXT,
+            gestartet_am TEXT,
+            abgeschlossen_am TEXT,
+            fehler TEXT
+        );
+
+        CREATE TABLE analyse_ergebnisse (
+            analyse_ergebnis_id INTEGER PRIMARY KEY AUTOINCREMENT,
+            analyse_id INTEGER NOT NULL,
+            kompetenz TEXT NOT NULL,
+            detailmerkmal TEXT NOT NULL,
+            ergebnis TEXT NOT NULL,
+            begruendung TEXT,
+            UNIQUE (analyse_id, detailmerkmal)
+        );
+
+        CREATE TABLE analyse_fundstellen (
+            fundstelle_id INTEGER PRIMARY KEY AUTOINCREMENT,
+            analyse_ergebnis_id INTEGER NOT NULL,
+            beleg_text TEXT NOT NULL,
+            startzeit REAL,
+            endzeit REAL
+        );
+
+        INSERT INTO videos (video_id) VALUES (1);
+    """)
+
+    verbindung.commit()
+    verbindung.close()
+
+    database.analyse_import_transaktion(
+        1,
+        gueltige_test_bewertungen(),
+        instrument="Klavier / Keyboard",
+        musikrichtung="Sonstige",
+        instrument_uebernehmen=True,
+        musikrichtung_uebernehmen=True
+    )
+
+    verbindung = database.datenbank_verbindung_herstellen()
+
+    instrument = verbindung.execute("""
+        SELECT instrument
+        FROM video_instrumente
+        WHERE video_id = 1
+    """).fetchone()[0]
+
+    musikrichtung = verbindung.execute("""
+        SELECT musikrichtung
+        FROM video_musikrichtungen
+        WHERE video_id = 1
+    """).fetchone()[0]
+
+    verbindung.close()
+
+    assert instrument == "Klavier / Keyboard"
+    assert musikrichtung == "Sonstige"
