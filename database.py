@@ -1710,8 +1710,9 @@ def datenbank_initialisieren():
     analyse_fehler_tabelle_erstellen()
 
 
+
 def transkripte_als_json_exportieren(video_ids, dateipfad="videos_fuer_ki.json"):
-    """Exportiert ausgewählte Videos mit ihren Transkripten als JSON."""
+    """Exportiert ausgewählte Videos mit Transkripten und Kategorien als JSON."""
 
     if not video_ids:
         print("Keine Videos ausgewählt.")
@@ -1729,6 +1730,7 @@ def transkripte_als_json_exportieren(video_ids, dateipfad="videos_fuer_ki.json")
                 v.video_id,
                 v.youtube_id,
                 v.titel,
+                v.instrument,
                 t.startzeit,
                 t.endzeit,
                 t.text
@@ -1742,15 +1744,55 @@ def transkripte_als_json_exportieren(video_ids, dateipfad="videos_fuer_ki.json")
         videos = {}
 
         for zeile in zeilen:
-            video_id, youtube_id, titel, startzeit, endzeit, text = zeile
+            (
+                video_id,
+                youtube_id,
+                titel,
+                instrument,
+                startzeit,
+                endzeit,
+                text
+            ) = zeile
 
             if video_id not in videos:
                 videos[video_id] = {
                     "video_id": video_id,
                     "youtube_id": youtube_id,
                     "titel": titel,
+                    "instrument": None,
+                    "musikrichtung": None,
                     "transkript": []
                 }
+
+                # Instrument aus der Zuordnungstabelle lesen
+                cursor.execute("""
+                    SELECT instrument
+                    FROM video_instrumente
+                    WHERE video_id = ?
+                    ORDER BY instrument
+                """, (video_id,))
+
+                instrumente = [
+                    eintrag[0] for eintrag in cursor.fetchall()
+                ]
+
+                if instrumente:
+                    videos[video_id]["instrument"] = instrumente[0]
+
+                # Musikrichtung aus der Zuordnungstabelle lesen
+                cursor.execute("""
+                    SELECT musikrichtung
+                    FROM video_musikrichtungen
+                    WHERE video_id = ?
+                    ORDER BY musikrichtung
+                """, (video_id,))
+
+                musikrichtungen = [
+                    eintrag[0] for eintrag in cursor.fetchall()
+                ]
+
+                if musikrichtungen:
+                    videos[video_id]["musikrichtung"] = musikrichtungen[0]
 
             videos[video_id]["transkript"].append({
                 "startzeit": startzeit,
@@ -1771,16 +1813,20 @@ def transkripte_als_json_exportieren(video_ids, dateipfad="videos_fuer_ki.json")
             )
 
         print(f"{len(videos)} Videos wurden exportiert.")
+
         fehlende_ids = sorted(set(video_ids) - set(videos))
+
         if fehlende_ids:
             print("Für diese Videos wurde kein Transkript gefunden:")
             print(", ".join(str(video_id) for video_id in fehlende_ids))
+
         print(f"Datei: {dateipfad.resolve()}")
 
         return len(videos)
 
     finally:
         verbindung.close()
+
  
 def ki_ergebnisse_json_einlesen(dateipfad="ki_analyse_ergebnisse.json"):
     """Liest die KI-Ergebnisse aus einer JSON-Datei ein."""

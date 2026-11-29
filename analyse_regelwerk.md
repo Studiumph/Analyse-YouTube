@@ -325,4 +325,42 @@ Für jedes Video sollen gespeichert werden:
 
 Die Auswertung muss später nachvollziehbar und reproduzierbar sein.
 
+## 7. Ermittlung von Instrument und Musikrichtung
+
+### 7.1 Instrument
+
+Das Instrument wird vorrangig anhand des Videotitels bestimmt.
+
+- Enthält der Titel eine eindeutige Instrumentenbezeichnung, wird diese übernommen.
+- Ist das Instrument aus dem Titel nicht eindeutig erkennbar, darf ergänzend das Transkript herangezogen werden.
+- Ist auch daraus keine zuverlässige Zuordnung möglich, bleibt das Instrument offen.
+- Es darf keine Instrumentenzuordnung geraten werden.
+
+### 7.2 Musikrichtung
+
+Die Musikrichtung wird anhand des Videotitels und des verfügbaren Transkripts bestimmt.
+
+- Wird eine Musikrichtung eindeutig genannt oder inhaltlich erkennbar beschrieben, wird sie der passenden Kategorie zugeordnet.
+- Ist keine Musikrichtung zuverlässig bestimmbar, wird die Kategorie „Sonstige“ eingetragen.
+- Es dürfen keine Musikrichtungen allein aufgrund des Instruments oder unbelegter Vermutungen abgeleitet werden.
+
+### 7.3 Verfügbare Kategorien
+
+**Instrumente:**
+- Geige
+- Banjo
+- Klavier / Keyboard
+- Gitarre
+- Ukulele
+
+**Musikrichtungen:**
+- Bluegrass
+- Country
+- Folk / Traditional
+- Klassik
+- Jazz
+- Blues
+- Pop / Rock
+- Sonstige
+
 **Ende des Regelwerks – Version 1.1**
