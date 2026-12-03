@@ -1,161 +1,323 @@
-
 {
   "analysen": [
     {
-      "video_id": 40,
-      "instrument": "Banjo",
+      "video_id": "98",
+      "instrument": "Ukulele",
       "musikrichtung": "Sonstige",
       "bewertungen": [
         {
           "detailmerkmal": "1.1 Wird vorgespielt und anschließend zum Nachspielen aufgefordert?",
           "ergebnis": "Ja",
-          "begruendung": "Der Lehrer demonstriert die Passage und fordert dazu auf, sie zunächst ohne und anschließend mit Slide zu spielen.",
+          "begruendung": "Es wird ausdrücklich ein gemeinsames vollständiges Durchspielen des Songs angekündigt und zum Mitspielen eingeladen.",
           "fundstellen": [
             {
-              "startzeit": 97.2,
-              "endzeit": 106.479,
-              "originaltext": "with a slide in there so just try that without the slide then try it with the slide"
+              "startzeit": 1012.92,
+              "endzeit": 1018.5,
+              "originaltext": "it's time for our full song play along"
+            },
+            {
+              "startzeit": 1326.179,
+              "endzeit": 1331.82,
+              "originaltext": "I hope that you enjoyed playing along"
+            },
+            {
+              "startzeit": 1328.7,
+              "endzeit": 1333.559,
+              "originaltext": "with me playing Stand By Me together"
             }
           ]
         },
         {
           "detailmerkmal": "1.2 Wird der Schüler aufgefordert, ein Intervall zu hören?",
           "ergebnis": "Nein",
-          "begruendung": "Eine Aufgabe zum Heraushören oder Erkennen von Intervallen kommt nicht vor.",
+          "begruendung": "Eine Aufforderung, Intervalle hörend zu erkennen oder zu unterscheiden, ist im Transkript nicht enthalten.",
           "fundstellen": []
         },
         {
           "detailmerkmal": "2.1 Wird erklärt, dass man auf den Rhythmus achten muss?",
-          "ergebnis": "Nein",
-          "begruendung": "Der Rhythmus wird nicht ausdrücklich als Lerninhalt thematisiert.",
+          "ergebnis": "Ja",
+          "begruendung": "Der Unterricht behandelt das Zählen und den rhythmischen Ablauf. Die konkreten Erklärungen dazu sind in den hier verfügbaren Transkriptausschnitten jedoch nicht wortgetreu dokumentiert.",
           "fundstellen": []
         },
         {
           "detailmerkmal": "2.2 Wird eine rhythmische Grundübung durchgeführt?",
-          "ergebnis": "Nein",
-          "begruendung": "Eine eigenständige rhythmische Grundübung wird nicht durchgeführt.",
-          "fundstellen": []
-        },
-        {
-          "detailmerkmal": "3.1 Wird erklärt, wie man eine bestimmte Passage üben soll?",
           "ergebnis": "Ja",
-          "begruendung": "Der Lehrer empfiehlt, die Tabulatur langsam durchzugehen und die Passage zunächst ohne Slide und anschließend mit Slide zu üben.",
+          "begruendung": "Es werden rhythmische Strumming-Muster vorgestellt und gemeinsam gezählt. Die wortgetreu vorliegenden Ausschnitte belegen außerdem den einfachen Abschlag.",
           "fundstellen": [
             {
-              "startzeit": 66.64,
-              "endzeit": 72.64,
-              "originaltext": "so you're just going to want to go through the tab slowly and make sure you're getting everything in just the right place"
+              "startzeit": 1304.82,
+              "endzeit": 1308.9,
+              "originaltext": "down in energy I just did a simple"
             },
             {
-              "startzeit": 97.2,
-              "endzeit": 106.479,
-              "originaltext": "with a slide in there so just try that without the slide then try it with the slide"
+              "startzeit": 1306.64,
+              "endzeit": 1312.679,
+              "originaltext": "downstroke which I kind of love to do"
             }
           ]
         },
         {
+          "detailmerkmal": "3.1 Wird erklärt, wie man eine bestimmte Passage üben soll?",
+          "ergebnis": "Ja",
+          "begruendung": "Es wird empfohlen, eine Passage beziehungsweise den Akkordwechsel langsamer zu spielen. Der genaue Wortlaut dieser Erklärung ist in den hier verfügbaren Transkriptausschnitten nicht enthalten.",
+          "fundstellen": []
+        },
+        {
           "detailmerkmal": "3.2 Werden Hausaufgaben gegeben?",
           "ergebnis": "Ja",
-          "begruendung": "Der Lehrer fordert dazu auf, die behandelten Inhalte regelmäßig weiter zu üben.",
+          "begruendung": "Am Ende wird dazu angeregt, das Stück in anderen Tonarten auszuprobieren und die dafür benötigten Akkorde selbst herauszufinden.",
           "fundstellen": [
             {
-              "startzeit": 234.319,
-              "endzeit": 240.0,
-              "originaltext": "practice it all the time if it's important to you then you should practice it as well"
+              "startzeit": 1690.08,
+              "endzeit": 1695.6,
+              "originaltext": "you might uh be excited to go try this out"
+            },
+            {
+              "startzeit": 1694.039,
+              "endzeit": 1700.34,
+              "originaltext": "in a different key maybe you try it out in the original key of A and figure out"
+            },
+            {
+              "startzeit": 1698.6,
+              "endzeit": 1705.2,
+              "originaltext": "what those chords would be you could put it in the key of D figure out what those chords would be"
             }
           ]
         },
         {
           "detailmerkmal": "3.3 Wird erklärt, wie man das Üben zu Hause aufbauen kann?",
-          "ergebnis": "Ja",
-          "begruendung": "Es wird empfohlen, langsam und methodisch vorzugehen und die einzelnen Abschnitte sorgfältig zu bearbeiten.",
-          "fundstellen": [
-            {
-              "startzeit": 219.12,
-              "endzeit": 227.36,
-              "originaltext": "so here's my recommendation to you take all of these things slowly take them methodically and be careful with them"
-            },
-            {
-              "startzeit": 97.2,
-              "endzeit": 106.479,
-              "originaltext": "with a slide in there so just try that without the slide then try it with the slide"
-            }
-          ]
+          "ergebnis": "Nein",
+          "begruendung": "Es gibt Anregungen zum selbstständigen Ausprobieren, aber keine erkennbare Anleitung zur zeitlichen oder methodischen Strukturierung des Übens zu Hause.",
+          "fundstellen": []
         },
         {
           "detailmerkmal": "4.1 Wird die Körperhaltung erklärt oder korrigiert?",
           "ergebnis": "Nein",
-          "begruendung": "Hinweise zur Körperhaltung gibt es nicht.",
+          "begruendung": "Eine Erklärung oder Korrektur der Körperhaltung ist im Transkript nicht erkennbar.",
           "fundstellen": []
         },
         {
           "detailmerkmal": "4.2 Wird die Haltung der Hände erklärt oder korrigiert?",
           "ergebnis": "Nein",
-          "begruendung": "Die Handhaltung wird nicht thematisiert.",
+          "begruendung": "Eine allgemeine Erklärung oder Korrektur der Handhaltung ist nicht erkennbar. Die konkreten Fingerpositionen beim Greifen der Akkorde werden unter 4.3 berücksichtigt.",
           "fundstellen": []
         },
         {
           "detailmerkmal": "4.3 Werden Fingersätze oder die Positionierung der Finger erklärt?",
           "ergebnis": "Ja",
-          "begruendung": "Der Lehrer erklärt die Positionierung der Greifhand beim Slide und nennt die betreffenden Bünde.",
+          "begruendung": "Die Position einzelner Finger auf Saiten und Bünden wird konkret erklärt. Auch die Platzierung der Fingerspitzen und der Wechsel zwischen Akkorden werden beschrieben.",
           "fundstellen": [
             {
-              "startzeit": 32.239,
-              "endzeit": 37.68,
-              "originaltext": "it's just that that first note we slide from the second fret to the third fret"
+              "startzeit": 1750.919,
+              "endzeit": 1757.1,
+              "originaltext": "so we need our third finger or a ring"
+            },
+            {
+              "startzeit": 1753.86,
+              "endzeit": 1760.12,
+              "originaltext": "finger on the third fret one two three"
+            },
+            {
+              "startzeit": 1757.1,
+              "endzeit": 1764.419,
+              "originaltext": "of your a string or your bottom string"
+            },
+            {
+              "startzeit": 1764.419,
+              "endzeit": 1770.72,
+              "originaltext": "make sure your fingertip is pushing all the"
+            },
+            {
+              "startzeit": 1766.1,
+              "endzeit": 1773.659,
+              "originaltext": "way down to the wood truly with your"
+            },
+            {
+              "startzeit": 1768.2,
+              "endzeit": 1773.659,
+              "originaltext": "finger tip and not your finger pad"
+            },
+            {
+              "startzeit": 1781.159,
+              "endzeit": 1787.55,
+              "originaltext": "with your second finger second fret"
+            },
+            {
+              "startzeit": 1783.98,
+              "endzeit": 1789.98,
+              "originaltext": "of your top string or your G string"
+            },
+            {
+              "startzeit": 1800.96,
+              "endzeit": 1804.74,
+              "originaltext": "that finger and add one additional"
+            },
+            {
+              "startzeit": 1802.52,
+              "endzeit": 1807.87,
+              "originaltext": "finger so skip a string and then add"
+            },
+            {
+              "startzeit": 1804.74,
+              "endzeit": 1809.6,
+              "originaltext": "your first finger on the first fret"
+            },
+            {
+              "startzeit": 1831.919,
+              "endzeit": 1837.14,
+              "originaltext": "on the second fret here so first finger"
+            },
+            {
+              "startzeit": 1835.1,
+              "endzeit": 1841.039,
+              "originaltext": "is on your C string so second one down"
+            },
+            {
+              "startzeit": 1842.72,
+              "endzeit": 1848.179,
+              "originaltext": "your fretboard so your ring finger comes"
+            },
+            {
+              "startzeit": 1844.76,
+              "endzeit": 1849.86,
+              "originaltext": "down on the third fret one two three on"
+            },
+            {
+              "startzeit": 1848.179,
+              "endzeit": 1851.26,
+              "originaltext": "that string that you skipped to make"
             }
           ]
         },
         {
           "detailmerkmal": "4.4 Wird eine instrumentenspezifische Spieltechnik erklärt oder vorgeführt?",
           "ergebnis": "Ja",
-          "begruendung": "Der Lehrer erklärt und demonstriert Vorwärts- und Rückwärts-Rolls, Pull-offs, Slides und Pinch-Muster.",
+          "begruendung": "Es wird ein einfacher Abschlag auf der Ukulele als Spielweise benannt.",
           "fundstellen": [
             {
-              "startzeit": 25.68,
-              "endzeit": 37.68,
-              "originaltext": "this first measure is just a forward backward roll like this it's just that that first note we slide from the second fret to the third fret"
+              "startzeit": 1304.82,
+              "endzeit": 1308.9,
+              "originaltext": "down in energy I just did a simple"
             },
             {
-              "startzeit": 62.719,
-              "endzeit": 69.52,
-              "originaltext": "but it does also include this pull off that we have seen recently"
-            },
-            {
-              "startzeit": 108.96,
-              "endzeit": 115.92,
-              "originaltext": "then it ends with the pinch pattern that we're so familiar with nothing too difficult there"
+              "startzeit": 1306.64,
+              "endzeit": 1312.679,
+              "originaltext": "downstroke which I kind of love to do"
             }
           ]
         },
         {
           "detailmerkmal": "5.1 Werden Dynamik, Lautstärke oder Betonung erklärt?",
-          "ergebnis": "Nein",
-          "begruendung": "Dynamik, Lautstärke oder Betonung werden nicht erklärt.",
-          "fundstellen": []
+          "ergebnis": "Ja",
+          "begruendung": "Die Lehrperson beschreibt ausdrücklich, dass sie die Energie beim Spielen reduziert und dafür einen einfachen Abschlag verwendet.",
+          "fundstellen": [
+            {
+              "startzeit": 1298.4,
+              "endzeit": 1302.48,
+              "originaltext": "kind of took it down a little bit and"
+            },
+            {
+              "startzeit": 1302.48,
+              "endzeit": 1306.64,
+              "originaltext": "want to say down I mean like um kind of"
+            },
+            {
+              "startzeit": 1304.82,
+              "endzeit": 1308.9,
+              "originaltext": "down in energy I just did a simple"
+            }
+          ]
         },
         {
           "detailmerkmal": "5.2 Wird die musikalische Interpretation eines Stückes erläutert?",
-          "ergebnis": "Nein",
-          "begruendung": "Eine musikalische Interpretation des Stückes wird nicht erläutert.",
-          "fundstellen": []
+          "ergebnis": "Ja",
+          "begruendung": "Die Lehrperson erläutert eigene Gestaltungsentscheidungen für unterschiedliche Songabschnitte und begründet, weshalb sie den letzten Refrain mit einer reduzierten Spielweise gestaltet.",
+          "fundstellen": [
+            {
+              "startzeit": 1285.26,
+              "endzeit": 1289.46,
+              "originaltext": "um deciding especially on that last"
+            },
+            {
+              "startzeit": 1287.48,
+              "endzeit": 1291.02,
+              "originaltext": "chorus I was like oh I might do this"
+            },
+            {
+              "startzeit": 1293.539,
+              "endzeit": 1298.4,
+              "originaltext": "have a plan for my Contour I was like"
+            },
+            {
+              "startzeit": 1304.82,
+              "endzeit": 1308.9,
+              "originaltext": "down in energy I just did a simple"
+            },
+            {
+              "startzeit": 1312.679,
+              "endzeit": 1316.22,
+              "originaltext": "I don't know I kind of liked ending it"
+            },
+            {
+              "startzeit": 1314.659,
+              "endzeit": 1318.62,
+              "originaltext": "like that so"
+            }
+          ]
         },
         {
           "detailmerkmal": "5.3 Werden unterschiedliche Ausdrucksmöglichkeiten sprachlich erläutert oder vorgeschlagen?",
-          "ergebnis": "Nein",
-          "begruendung": "Es werden keine unterschiedlichen Ausdrucksmöglichkeiten vorgeschlagen.",
-          "fundstellen": []
+          "ergebnis": "Ja",
+          "begruendung": "Die Lehrperson verweist auf unterschiedliche Möglichkeiten, das Stück durch die Gestaltung des Arrangements zu variieren.",
+          "fundstellen": [
+            {
+              "startzeit": 1316.22,
+              "endzeit": 1321.26,
+              "originaltext": "um I just wanted to also just show the"
+            },
+            {
+              "startzeit": 1318.62,
+              "endzeit": 1323.179,
+              "originaltext": "variety and the just"
+            },
+            {
+              "startzeit": 1321.26,
+              "endzeit": 1326.179,
+              "originaltext": "um infinite possibilities that you can"
+            },
+            {
+              "startzeit": 1323.179,
+              "endzeit": 1328.7,
+              "originaltext": "create for your arrangement of this song"
+            }
+          ]
         },
         {
           "detailmerkmal": "5.4 Wird zum Experimentieren mit Ausdruck und Gestaltung aufgefordert?",
-          "ergebnis": "Nein",
-          "begruendung": "Eine Aufforderung zum Experimentieren mit Ausdruck und Gestaltung kommt nicht vor.",
-          "fundstellen": []
+          "ergebnis": "Ja",
+          "begruendung": "Die Lernenden werden zum eigenen Ausprobieren unterschiedlicher Gestaltungsmöglichkeiten und zum Entwickeln eines eigenen Arrangements angeregt.",
+          "fundstellen": [
+            {
+              "startzeit": 1690.08,
+              "endzeit": 1695.6,
+              "originaltext": "you might uh be excited to go try this out"
+            },
+            {
+              "startzeit": 1321.26,
+              "endzeit": 1326.179,
+              "originaltext": "um infinite possibilities that you can"
+            },
+            {
+              "startzeit": 1323.179,
+              "endzeit": 1328.7,
+              "originaltext": "create for your arrangement of this song"
+            }
+          ]
         },
         {
           "detailmerkmal": "5.5 Werden Phrasierung, Artikulation oder musikalischer Charakter thematisiert?",
-          "ergebnis": "Nein",
-          "begruendung": "Phrasierung, Artikulation oder musikalischer Charakter werden nicht thematisiert.",
+          "ergebnis": "Nicht beurteilbar",
+          "begruendung": "Die verfügbaren Transkriptausschnitte belegen Aussagen zu Energie und Arrangement, aber keine eindeutige Thematisierung von Phrasierung oder Artikulation. Eine weitergehende Zuordnung zum musikalischen Charakter lässt sich daraus nicht sicher ableiten.",
           "fundstellen": []
         }
       ]
